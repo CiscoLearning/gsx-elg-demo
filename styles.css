@@ -544,7 +544,6 @@ h2 {
   stroke-width: 5;
   stroke-linecap: round;
   stroke-dasharray: 28 24;
-  animation: routeFlow 3.8s linear infinite;
 }
 
 .persona-grid {
@@ -577,9 +576,9 @@ h2 {
   color: var(--white);
   cursor: pointer;
   text-align: left;
+  will-change: transform;
   transition:
     border-color 220ms var(--ease-cisco),
-    box-shadow 220ms var(--ease-cisco),
     transform 220ms var(--ease-cisco);
 }
 
@@ -599,6 +598,7 @@ h2 {
   background: var(--gradient-route);
   content: "";
   opacity: 0;
+  will-change: opacity;
   transition: opacity 220ms var(--ease-cisco);
 }
 
@@ -606,10 +606,6 @@ h2 {
 .persona-card:focus-visible,
 .persona-card.is-pressed {
   border-color: transparent;
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.12) inset,
-    0 0 50px rgba(0, 188, 235, 0.28),
-    0 32px 80px rgba(13, 39, 77, 0.58);
   transform: scale(1.035);
 }
 
@@ -630,6 +626,7 @@ h2 {
   border-radius: 50%;
   box-shadow: 0 0 46px rgba(0, 188, 235, 0.2);
   transform: translate(-50%, -50%);
+  will-change: opacity, transform;
   animation: destinationPulse 5.4s var(--ease-cisco) infinite;
   animation-delay: var(--pulse-delay, 0s);
 }
@@ -650,6 +647,7 @@ h2 {
 .persona-card__visual img {
   width: auto;
   height: 202px;
+  will-change: transform;
   transition: transform 260ms var(--ease-cisco);
 }
 
@@ -1058,12 +1056,6 @@ h2 {
   }
 }
 
-@keyframes routeFlow {
-  to {
-    stroke-dashoffset: -44;
-  }
-}
-
 @keyframes destinationPulse {
   0%,
   72%,
@@ -1230,10 +1222,6 @@ h2 {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-
-  .journey-route__runner {
-    display: none;
   }
 
   .journey-route__flow {

@@ -7,8 +7,8 @@
     <meta name="color-scheme" content="dark" />
     <title>Cisco Leading Edge | GSX</title>
     <link rel="icon" href="visual-assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css" />
-    <script src="app.js" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20260715-2" />
+    <script src="app.js?v=20260715-2" defer></script>
   </head>
   <body>
     <div class="kiosk-shell">
@@ -59,13 +59,6 @@
                   <stop offset="0" stop-color="#00CCFF" />
                   <stop offset="1" stop-color="#0061FF" />
                 </linearGradient>
-                <filter id="route-glow" x="-30%" y="-80%" width="160%" height="260%">
-                  <feGaussianBlur stdDeviation="8" result="blur" />
-                  <feMerge>
-                    <feMergeNode in="blur" />
-                    <feMergeNode in="SourceGraphic" />
-                  </feMerge>
-                </filter>
               </defs>
               <path
                 class="journey-route__shadow"
@@ -79,13 +72,6 @@
                 class="journey-route__flow"
                 d="M -30 320 C 120 320 160 370 260 334 S 410 122 550 154 S 720 390 860 334 S 1040 92 1180 146 S 1370 342 1630 252"
               />
-              <circle class="journey-route__runner" r="7" fill="#FFFFFF" filter="url(#route-glow)">
-                <animateMotion
-                  dur="8s"
-                  repeatCount="indefinite"
-                  path="M -30 320 C 120 320 160 370 260 334 S 410 122 550 154 S 720 390 860 334 S 1040 92 1180 146 S 1370 342 1630 252"
-                />
-              </circle>
             </svg>
 
             <div class="persona-grid" id="persona-grid" aria-label="Leadership personas"></div>
