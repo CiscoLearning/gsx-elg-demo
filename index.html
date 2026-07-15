@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0D274D" />
+    <meta name="color-scheme" content="dark" />
+    <title>Cisco Leading Edge | GSX</title>
+    <link rel="icon" href="visual-assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="kiosk-shell">
+      <header class="brand-bar" aria-label="Cisco Leading Edge">
+        <img
+          class="brand-bar__leading-edge"
+          src="visual-assets/Leading Edge_SVG_light.svg"
+          alt="Leading Edge"
+        />
+        <img
+          class="brand-bar__partner"
+          src="visual-assets/Harvard Business Impact.png"
+          alt="In collaboration with Harvard Business Impact"
+        />
+      </header>
+
+      <main class="experience" id="experience">
+        <section
+          class="screen screen--journey is-active"
+          data-screen="journey"
+          aria-labelledby="journey-title"
+        >
+          <div class="journey-heading">
+            <div class="journey-heading__title">
+              <button
+                class="journey-shortcut journey-shortcut--video"
+                type="button"
+                data-action="play-video"
+              >
+                <span class="journey-shortcut__icon journey-shortcut__icon--play" aria-hidden="true"></span>
+                Play intro video
+              </button>
+              <p class="eyebrow">Choose your path</p>
+              <h1 id="journey-title">Where will you lead next?</h1>
+            </div>
+            <p>Tap a destination to explore a learning experience built for you.</p>
+          </div>
+
+          <div class="journey-stage">
+            <svg
+              class="journey-route"
+              viewBox="0 0 1600 520"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="route-gradient" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#00CCFF" />
+                  <stop offset="1" stop-color="#0061FF" />
+                </linearGradient>
+                <filter id="route-glow" x="-30%" y="-80%" width="160%" height="260%">
+                  <feGaussianBlur stdDeviation="8" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+              <path
+                class="journey-route__shadow"
+                d="M -30 320 C 120 320 160 370 260 334 S 410 122 550 154 S 720 390 860 334 S 1040 92 1180 146 S 1370 342 1630 252"
+              />
+              <path
+                class="journey-route__base"
+                d="M -30 320 C 120 320 160 370 260 334 S 410 122 550 154 S 720 390 860 334 S 1040 92 1180 146 S 1370 342 1630 252"
+              />
+              <path
+                class="journey-route__flow"
+                d="M -30 320 C 120 320 160 370 260 334 S 410 122 550 154 S 720 390 860 334 S 1040 92 1180 146 S 1370 342 1630 252"
+              />
+              <circle class="journey-route__runner" r="7" fill="#FFFFFF" filter="url(#route-glow)">
+                <animateMotion
+                  dur="8s"
+                  repeatCount="indefinite"
+                  path="M -30 320 C 120 320 160 370 260 334 S 410 122 550 154 S 720 390 860 334 S 1040 92 1180 146 S 1370 342 1630 252"
+                />
+              </circle>
+            </svg>
+
+            <div class="persona-grid" id="persona-grid" aria-label="Leadership personas"></div>
+          </div>
+
+          <div class="journey-footer">
+            <span class="journey-footer__pulse" aria-hidden="true"></span>
+            <span>Touch any destination to begin</span>
+            <button
+              class="journey-shortcut journey-shortcut--feedback"
+              type="button"
+              data-action="leave-feedback"
+            >
+              Leave feedback
+              <span class="journey-shortcut__arrow" aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </section>
+
+        <section
+          class="screen screen--persona"
+          data-screen="persona"
+          aria-labelledby="persona-title"
+          hidden
+        >
+          <button class="back-button" type="button" data-action="back-to-journey">
+            <span aria-hidden="true">←</span>
+            All paths
+          </button>
+
+          <div class="persona-preview">
+            <div class="persona-preview__art">
+              <div class="persona-preview__halo" aria-hidden="true"></div>
+              <img id="persona-image" src="" alt="" />
+            </div>
+            <div class="persona-preview__copy">
+              <p class="eyebrow">Your selected path</p>
+              <h1 id="persona-title"></h1>
+              <p id="persona-description"></p>
+              <div class="placeholder-panel">
+                <span class="status-chip">Demo placeholder</span>
+                <strong>Articulate learning experience</strong>
+                <span>
+                  This panel will hand off to the configured course URL in the final kiosk.
+                </span>
+              </div>
+              <div class="action-row">
+                <button
+                  class="button button--primary"
+                  type="button"
+                  data-action="continue-feedback"
+                >
+                  Preview completion
+                  <span class="button__arrow" aria-hidden="true">→</span>
+                </button>
+                <button class="button button--quiet" type="button" data-action="back-to-journey">
+                  Choose another path
+                </button>
+              </div>
+              <p class="route-status" id="route-status" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <dialog
+        class="experience-dialog experience-dialog--video"
+        id="video-dialog"
+        aria-labelledby="video-dialog-title"
+      >
+        <div class="dialog-header">
+          <div>
+            <p class="eyebrow">Welcome to Leading Edge</p>
+            <h2 id="video-dialog-title">Start with the GSX introduction</h2>
+          </div>
+          <button
+            class="dialog-close"
+            type="button"
+            data-action="close-dialog"
+            aria-label="Close intro video"
+          >
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+        <div class="video-placeholder" aria-label="Intro video placeholder">
+          <div class="video-placeholder__frame">
+            <div class="video-placeholder__orb" aria-hidden="true"></div>
+            <div class="video-placeholder__play" aria-hidden="true">
+              <span></span>
+            </div>
+            <div class="video-placeholder__caption">
+              <span class="status-chip">Placeholder</span>
+              <strong>Intro video</strong>
+              <span>16:9 media will appear here</span>
+            </div>
+          </div>
+        </div>
+      </dialog>
+
+      <dialog
+        class="experience-dialog experience-dialog--feedback"
+        id="feedback-dialog"
+        aria-labelledby="feedback-title"
+      >
+        <button
+          class="dialog-close dialog-close--floating"
+          type="button"
+          data-action="close-dialog"
+          aria-label="Close feedback"
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+          <div class="feedback-layout">
+            <div class="feedback-copy">
+              <p class="eyebrow">Share your perspective</p>
+              <h1 id="feedback-title">Help shape what comes next.</h1>
+              <p>
+                Your feedback will help shape future leadership experiences. The final survey
+                will appear here once the feedback service is connected.
+              </p>
+              <button class="button button--primary" type="button" data-action="close-dialog">
+                Back to all paths
+                <span class="button__arrow" aria-hidden="true">←</span>
+              </button>
+            </div>
+
+            <form class="feedback-placeholder" aria-label="Feedback form placeholder">
+              <div class="feedback-placeholder__header">
+                <div>
+                  <span class="status-chip">Placeholder</span>
+                  <h2>Share your feedback</h2>
+                </div>
+                <span class="feedback-placeholder__time">About 1 minute</span>
+              </div>
+              <fieldset disabled>
+                <legend>How useful was this experience?</legend>
+                <div class="rating-row" aria-hidden="true">
+                  <label><input type="radio" name="rating" />1</label>
+                  <label><input type="radio" name="rating" />2</label>
+                  <label><input type="radio" name="rating" />3</label>
+                  <label><input type="radio" name="rating" />4</label>
+                  <label><input type="radio" name="rating" />5</label>
+                </div>
+                <label class="feedback-placeholder__label" for="feedback-notes">
+                  What should we know?
+                </label>
+                <textarea
+                  id="feedback-notes"
+                  rows="3"
+                  placeholder="Feedback form integration coming soon"
+                ></textarea>
+                <button class="button button--disabled" type="button">Submit feedback</button>
+              </fieldset>
+            </form>
+          </div>
+      </dialog>
+
+      <div class="screen-status" id="screen-status" role="status" aria-live="polite"></div>
+    </div>
+  </body>
+</html>

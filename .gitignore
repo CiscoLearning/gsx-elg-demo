@@ -1,0 +1,17 @@
+.DS_Store
+.playwright-mcp/
+.tmp-*/
+context/
+
+# Local visual-review captures
+gsx-*.png
+
+# Source artwork retained locally but not required by the deployed kiosk
+visual-assets/Sticker-Sheet-Characters-06212022.ai
+visual-assets/Sticker-Sheet-Characters-06212022.pdf
+visual-assets/Edge Up BG 1.png
+visual-assets/Edge Up BG 2.png
+visual-assets/Edge Up BG Wide.png
+visual-assets/Leading Edge_SVG_dark.svg
+visual-assets/hbi_primary_outline_blk_rgb.svg
+visual-assets/personas/*.png
