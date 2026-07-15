@@ -7,8 +7,8 @@
     <meta name="color-scheme" content="dark" />
     <title>Cisco Leading Edge | GSX</title>
     <link rel="icon" href="visual-assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=20260715-2" />
-    <script src="app.js?v=20260715-2" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20260715-7" />
+    <script src="app.js?v=20260715-7" defer></script>
   </head>
   <body>
     <div class="kiosk-shell">
@@ -38,19 +38,31 @@
                 type="button"
                 data-action="play-video"
               >
-                <span class="journey-shortcut__icon journey-shortcut__icon--play" aria-hidden="true"></span>
-                Play intro video
+                <span
+                  class="journey-shortcut__visual journey-shortcut__visual--video"
+                  aria-hidden="true"
+                >
+                  <span class="journey-shortcut__icon journey-shortcut__icon--play"></span>
+                </span>
+                <span class="journey-shortcut__copy">
+                  <small>Start here</small>
+                  <strong>Play video</strong>
+                  <span>Welcome to Leading Edge</span>
+                </span>
+                <span class="journey-shortcut__arrow" aria-hidden="true">→</span>
               </button>
-              <p class="eyebrow">Choose your path</p>
-              <h1 id="journey-title">Where will you lead next?</h1>
+              <div class="journey-heading__copy">
+                <p class="eyebrow">Choose your persona</p>
+                <h1 id="journey-title">Where will you lead?</h1>
+              </div>
             </div>
-            <p>Tap a destination to explore a learning experience built for you.</p>
+            <p>Tap a persona to explore a learning experience built for you.</p>
           </div>
 
           <div class="journey-stage">
             <svg
               class="journey-route"
-              viewBox="0 0 1600 520"
+              viewBox="0 0 1600 790"
               preserveAspectRatio="none"
               aria-hidden="true"
             >
@@ -62,15 +74,15 @@
               </defs>
               <path
                 class="journey-route__shadow"
-                d="M -30 320 C 120 320 160 370 260 334 S 410 122 550 154 S 720 390 860 334 S 1040 92 1180 146 S 1370 342 1630 252"
+                d="M 150 54 L 150 260 C 150 360 190 488 260 488 S 410 276 550 308 S 720 544 860 488 S 1040 246 1180 300 C 1320 350 1475 430 1475 560 L 1475 766"
               />
               <path
                 class="journey-route__base"
-                d="M -30 320 C 120 320 160 370 260 334 S 410 122 550 154 S 720 390 860 334 S 1040 92 1180 146 S 1370 342 1630 252"
+                d="M 150 54 L 150 260 C 150 360 190 488 260 488 S 410 276 550 308 S 720 544 860 488 S 1040 246 1180 300 C 1320 350 1475 430 1475 560 L 1475 766"
               />
               <path
                 class="journey-route__flow"
-                d="M -30 320 C 120 320 160 370 260 334 S 410 122 550 154 S 720 390 860 334 S 1040 92 1180 146 S 1370 342 1630 252"
+                d="M 150 54 L 150 260 C 150 360 190 488 260 488 S 410 276 550 308 S 720 544 860 488 S 1040 246 1180 300 C 1320 350 1475 430 1475 560 L 1475 766"
               />
             </svg>
 
@@ -79,14 +91,22 @@
 
           <div class="journey-footer">
             <span class="journey-footer__pulse" aria-hidden="true"></span>
-            <span>Touch any destination to begin</span>
+            <span>Touch any persona to begin</span>
             <button
               class="journey-shortcut journey-shortcut--feedback"
               type="button"
               data-action="leave-feedback"
             >
-              Leave feedback
-              <span class="journey-shortcut__arrow" aria-hidden="true">↗</span>
+              <span
+                class="journey-shortcut__visual journey-shortcut__visual--feedback"
+                aria-hidden="true"
+              >
+                <span class="journey-shortcut__icon journey-shortcut__icon--feedback"></span>
+              </span>
+              <span class="journey-shortcut__copy">
+                <strong>Leave feedback</strong>
+              </span>
+              <span class="journey-shortcut__arrow" aria-hidden="true">→</span>
             </button>
           </div>
         </section>
@@ -99,7 +119,7 @@
         >
           <button class="back-button" type="button" data-action="back-to-journey">
             <span aria-hidden="true">←</span>
-            All paths
+            All personas
           </button>
 
           <div class="persona-preview">
@@ -108,7 +128,7 @@
               <img id="persona-image" src="" alt="" />
             </div>
             <div class="persona-preview__copy">
-              <p class="eyebrow">Your selected path</p>
+              <p class="eyebrow">Your selected persona</p>
               <h1 id="persona-title"></h1>
               <p id="persona-description"></p>
               <div class="placeholder-panel">
@@ -128,7 +148,7 @@
                   <span class="button__arrow" aria-hidden="true">→</span>
                 </button>
                 <button class="button button--quiet" type="button" data-action="back-to-journey">
-                  Choose another path
+                  Choose another persona
                 </button>
               </div>
               <p class="route-status" id="route-status" role="status" aria-live="polite"></p>
@@ -185,52 +205,98 @@
         >
           <span aria-hidden="true">×</span>
         </button>
-          <div class="feedback-layout">
-            <div class="feedback-copy">
-              <p class="eyebrow">Share your perspective</p>
-              <h1 id="feedback-title">Help shape what comes next.</h1>
-              <p>
-                Your feedback will help shape future leadership experiences. The final survey
-                will appear here once the feedback service is connected.
-              </p>
-              <button class="button button--primary" type="button" data-action="close-dialog">
-                Back to all paths
-                <span class="button__arrow" aria-hidden="true">←</span>
-              </button>
-            </div>
+        <div class="feedback-layout">
+          <div class="feedback-copy">
+            <p class="eyebrow" id="feedback-eyebrow">Share your perspective</p>
+            <h1 id="feedback-title">Help shape what comes next.</h1>
+            <p id="feedback-support">
+              Your feedback will help shape future leadership experiences. The final survey
+              will appear here once the feedback service is connected.
+            </p>
+            <section
+              class="completion-reflection"
+              id="completion-reflection"
+              aria-labelledby="completion-reflection-title"
+              hidden
+            >
+              <h2 id="completion-reflection-title">
+                What’s one leadership move you’ll make differently when you’re back in your role?
+              </h2>
+              <p>Carry this with you beyond GSX.</p>
+            </section>
+            <button class="button button--quiet" type="button" data-action="close-dialog">
+              <span class="button__arrow button__arrow--back" aria-hidden="true">←</span>
+              Back to all personas
+            </button>
+          </div>
 
-            <form class="feedback-placeholder" aria-label="Feedback form placeholder">
+          <form
+            class="feedback-placeholder"
+            id="feedback-form"
+            aria-label="Feedback form placeholder"
+            novalidate
+          >
+            <div id="feedback-form-content">
               <div class="feedback-placeholder__header">
                 <div>
-                  <span class="status-chip">Placeholder</span>
-                  <h2>Share your feedback</h2>
+                  <span class="status-chip" id="feedback-form-badge">Placeholder</span>
+                  <h2 id="feedback-form-title">Share your feedback</h2>
                 </div>
                 <span class="feedback-placeholder__time">About 1 minute</span>
               </div>
-              <fieldset disabled>
-                <legend>How useful was this experience?</legend>
-                <div class="rating-row" aria-hidden="true">
-                  <label><input type="radio" name="rating" />1</label>
-                  <label><input type="radio" name="rating" />2</label>
-                  <label><input type="radio" name="rating" />3</label>
-                  <label><input type="radio" name="rating" />4</label>
-                  <label><input type="radio" name="rating" />5</label>
-                </div>
-                <label class="feedback-placeholder__label" for="feedback-notes">
+              <fieldset id="feedback-fields" disabled>
+                <legend class="visually-hidden">Feedback response</legend>
+                <label
+                  class="feedback-placeholder__label"
+                  id="feedback-notes-label"
+                  for="feedback-notes"
+                >
                   What should we know?
                 </label>
                 <textarea
                   id="feedback-notes"
-                  rows="3"
+                  name="reflection"
+                  rows="4"
+                  maxlength="500"
                   placeholder="Feedback form integration coming soon"
+                  required
                 ></textarea>
-                <button class="button button--disabled" type="button">Submit feedback</button>
+                <p
+                  class="feedback-placeholder__label feedback-placeholder__rating-label"
+                  id="feedback-rating-label"
+                >
+                  How useful was this experience?
+                </p>
+                <div
+                  class="rating-row"
+                  role="radiogroup"
+                  aria-labelledby="feedback-rating-label"
+                >
+                  <label><input type="radio" name="rating" value="1" required />1</label>
+                  <label><input type="radio" name="rating" value="2" />2</label>
+                  <label><input type="radio" name="rating" value="3" />3</label>
+                  <label><input type="radio" name="rating" value="4" />4</label>
+                  <label><input type="radio" name="rating" value="5" />5</label>
+                </div>
+                <p class="feedback-form-status" id="feedback-form-status" role="status"></p>
+                <button class="button button--primary feedback-submit" type="submit">
+                  Submit
+                </button>
               </fieldset>
-            </form>
-          </div>
+            </div>
+            <section class="feedback-success" id="feedback-success" hidden>
+              <span class="status-chip">Reflection complete</span>
+              <h2>Carry this move forward.</h2>
+              <p>Your response is not stored in this prototype.</p>
+              <button class="button button--primary" type="button" data-action="close-dialog">
+                Back to all personas
+              </button>
+            </section>
+          </form>
+        </div>
       </dialog>
 
-      <div class="screen-status" id="screen-status" role="status" aria-live="polite"></div>
+      <div class="screen-status visually-hidden" id="screen-status" role="status" aria-live="polite"></div>
     </div>
   </body>
 </html>

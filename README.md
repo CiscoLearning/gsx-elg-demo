@@ -15,7 +15,7 @@ Then open `http://127.0.0.1:4173`.
 
 ## Prototype flow
 
-1. Animated journey home with four persona destinations
+1. Animated journey home with four persona choices
 2. Intro-video overlay opened from the top-left home action
 3. Feedback overlay opened from the bottom-right home action
 4. Local Articulate course placeholder for the selected persona
@@ -60,9 +60,11 @@ origin before the kiosk will open them.
 
 ### Feedback
 
-The form is visual-only and all controls are disabled. It is available directly from the journey
-home and after a course-completion return. Connect an approved Cisco survey service later without
-placing credentials or tokens in this static application.
+The journey-home feedback form remains a disabled placeholder. After a course-completion return,
+the reflection form accepts a leadership move and usefulness rating, validates both fields, and
+shows an on-screen confirmation. Responses remain in memory only long enough to complete that
+interaction and are not stored or transmitted. Connect an approved Cisco survey service later
+without placing credentials or tokens in this static application.
 
 ## Kiosk deployment assumptions
 
@@ -90,7 +92,7 @@ are intentionally excluded from Git because the running kiosk does not need them
 - Persona artwork: exported from pages 66, 31, 49, and 34 of the supplied Cisco character
   sticker sheet
 
-The character SVGs are cropped exports of official artwork with restrained Cisco primary-gradient
-accents applied to selected clothing shapes. They contain no scripts, external resources, or
+The character SVGs are cropped exports of official artwork with a Cisco blue gradient applied
+across each full shirt silhouette. They contain no scripts, external resources, or
 document type declarations. Cisco Brand Central currently prohibits using AI-generated art as
 final Cisco illustration; AI may only support brainstorming or storyboards.

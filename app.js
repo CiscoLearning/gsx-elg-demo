@@ -9,7 +9,7 @@
       Object.freeze({
         id: "individual-contributor",
         label: "Individual contributor",
-        prompt: "Build influence from where you are",
+        prompt: "Create and capture value with the Value Stick",
         description:
           "Strengthen the habits, conversations, and decisions that help you lead through your everyday work.",
         image: "visual-assets/personas/individual-contributor.svg",
@@ -18,7 +18,7 @@
       Object.freeze({
         id: "people-leader",
         label: "People leader",
-        prompt: "Create the conditions for others to thrive",
+        prompt: "Build decision discipline with data, creativity, and strategy",
         description:
           "Explore practical ways to coach, align, and support a team through change and opportunity.",
         image: "visual-assets/personas/people-leader.svg",
@@ -27,7 +27,7 @@
       Object.freeze({
         id: "aspiring-director",
         label: "Aspiring director",
-        prompt: "Expand your strategic perspective",
+        prompt: "Lead across the system and deliver through leaders",
         description:
           "Practice connecting priorities, influencing across teams, and leading beyond your immediate scope.",
         image: "visual-assets/personas/aspiring-director.svg",
@@ -36,7 +36,7 @@
       Object.freeze({
         id: "director",
         label: "Director",
-        prompt: "Lead the system, not just the moment",
+        prompt: "Translate strategy into value-driven execution and sustain performance through change",
         description:
           "Consider how direction, culture, and enterprise-wide choices come together to create lasting impact.",
         image: "visual-assets/personas/director.svg",
@@ -58,7 +58,19 @@
   const personaImage = document.querySelector("#persona-image");
   const personaTitle = document.querySelector("#persona-title");
   const personaDescription = document.querySelector("#persona-description");
+  const feedbackEyebrow = document.querySelector("#feedback-eyebrow");
   const feedbackTitle = document.querySelector("#feedback-title");
+  const feedbackSupport = document.querySelector("#feedback-support");
+  const completionReflection = document.querySelector("#completion-reflection");
+  const feedbackForm = document.querySelector("#feedback-form");
+  const feedbackFormContent = document.querySelector("#feedback-form-content");
+  const feedbackFormBadge = document.querySelector("#feedback-form-badge");
+  const feedbackFormTitle = document.querySelector("#feedback-form-title");
+  const feedbackFields = document.querySelector("#feedback-fields");
+  const feedbackNotes = document.querySelector("#feedback-notes");
+  const feedbackNotesLabel = document.querySelector("#feedback-notes-label");
+  const feedbackFormStatus = document.querySelector("#feedback-form-status");
+  const feedbackSuccess = document.querySelector("#feedback-success");
   const routeStatus = document.querySelector("#route-status");
   const screenStatus = document.querySelector("#screen-status");
   const videoDialog = document.querySelector("#video-dialog");
@@ -67,6 +79,7 @@
 
   let activeScreen = "journey";
   let selectedPersona = null;
+  let completionFeedbackActive = false;
   let idleTimer = null;
 
   function createElement(tagName, className, text) {
@@ -87,7 +100,7 @@
       const button = createElement("button", "persona-card");
       button.type = "button";
       button.dataset.persona = persona.id;
-      button.setAttribute("aria-label", `Explore the ${persona.label} learning path`);
+      button.setAttribute("aria-label", `Explore the ${persona.label} persona`);
       button.style.setProperty("--pulse-delay", `${index * 0.82}s`);
 
       const pulse = createElement("span", "persona-card__pulse");
@@ -105,7 +118,7 @@
       const label = createElement("strong", null, persona.label);
       const cue = createElement("span", "persona-card__cue");
       cue.append(
-        createElement("span", null, "Open this path"),
+        createElement("span", null, "Open this persona"),
         createElement("span", null, "→"),
       );
 
@@ -142,12 +155,79 @@
     announce(announcement);
   }
 
-  function openFeedback(isCompletion = false) {
+  function resetFeedbackForm() {
+    feedbackForm.reset();
+    feedbackFormContent.hidden = false;
+    feedbackSuccess.hidden = true;
+    feedbackFormStatus.textContent = "";
+  }
+
+  function configureFeedback(isCompletion) {
+    completionFeedbackActive = isCompletion;
+    resetFeedbackForm();
+    feedbackDialog.classList.toggle("is-completion", isCompletion);
+    feedbackEyebrow.textContent = isCompletion ? "Your leadership move" : "Share your perspective";
     feedbackTitle.textContent =
       isCompletion && selectedPersona
-        ? `Thanks for exploring the ${selectedPersona.label} path.`
+        ? `Thanks for exploring the ${selectedPersona.label} persona.`
         : "Help shape what comes next.";
-    openDialog(feedbackDialog, "Feedback placeholder displayed.");
+    feedbackSupport.hidden = isCompletion;
+    completionReflection.hidden = !isCompletion;
+    feedbackForm.setAttribute(
+      "aria-label",
+      isCompletion ? "Leadership reflection form" : "Feedback form placeholder",
+    );
+    feedbackFormBadge.textContent = isCompletion ? "Reflection" : "Placeholder";
+    feedbackFormTitle.textContent = isCompletion ? "Share your move" : "Share your feedback";
+    feedbackNotesLabel.textContent = isCompletion
+      ? "What leadership move will you make?"
+      : "What should we know?";
+    feedbackNotesLabel.classList.toggle("visually-hidden", isCompletion);
+    feedbackNotes.placeholder = isCompletion
+      ? "I will..."
+      : "Feedback form integration coming soon";
+    feedbackFields.disabled = !isCompletion;
+  }
+
+  function openFeedback(isCompletion = false) {
+    configureFeedback(isCompletion);
+    openDialog(
+      feedbackDialog,
+      isCompletion
+        ? "Completion reflection and feedback displayed."
+        : "Feedback placeholder displayed.",
+    );
+  }
+
+  function handleFeedbackSubmit(event) {
+    event.preventDefault();
+    if (!completionFeedbackActive) {
+      return;
+    }
+
+    const reflection = feedbackNotes.value.trim();
+    const rating = feedbackForm.elements.rating.value;
+
+    if (!reflection) {
+      feedbackFormStatus.textContent = "Share your leadership move to continue.";
+      feedbackNotes.focus();
+      return;
+    }
+
+    if (!rating) {
+      feedbackFormStatus.textContent = "Choose a usefulness rating to continue.";
+      feedbackForm.elements.rating[0].focus();
+      return;
+    }
+
+    feedbackFormStatus.textContent = "";
+    feedbackFields.disabled = true;
+    feedbackFormContent.hidden = true;
+    feedbackSuccess.hidden = false;
+    const successHeading = feedbackSuccess.querySelector("h2");
+    successHeading.tabIndex = -1;
+    successHeading.focus({ preventScroll: true });
+    announce("Reflection complete. Your response was not stored.");
   }
 
   function focusScreenHeading(screen) {
@@ -191,7 +271,7 @@
     personaImage.alt = `${persona.label} Cisco character illustration`;
     personaTitle.textContent = persona.label;
     personaDescription.textContent = persona.description;
-    feedbackTitle.textContent = `Thanks for exploring the ${persona.label} path.`;
+    feedbackTitle.textContent = `Thanks for exploring the ${persona.label} experience.`;
     routeStatus.textContent = "";
   }
 
@@ -213,7 +293,7 @@
   function selectPersona(personaId) {
     const persona = personaById.get(personaId);
     if (!persona) {
-      announce("That learning path is not available.");
+      announce("That persona is not available.");
       return;
     }
 
@@ -226,7 +306,7 @@
     }
 
     showScreen("persona", {
-      announce: `${persona.label} path selected. Course placeholder displayed.`,
+      announce: `${persona.label} persona selected. Course placeholder displayed.`,
     });
 
     routeStatus.textContent = persona.destination
@@ -249,7 +329,7 @@
     removeCompletionQuery();
     closeDialogs();
     showScreen("journey", {
-      announce: "Returned to all leadership paths.",
+      announce: "Returned to all leadership personas.",
     });
   }
 
@@ -263,7 +343,7 @@
         closeDialogs();
         showScreen("journey", {
           focus: false,
-          announce: "The kiosk reset to all leadership paths after inactivity.",
+          announce: "The kiosk reset to all leadership personas after inactivity.",
         });
       }
     }, CONFIG.idleTimeoutMs);
@@ -282,7 +362,7 @@
         break;
       case "back-to-journey":
         showScreen("journey", {
-          announce: "Returned to all leadership paths.",
+          announce: "Returned to all leadership personas.",
         });
         break;
       case "continue-feedback":
@@ -333,7 +413,7 @@
 
     updatePersonaPreview(persona);
     openFeedback(true);
-    announce(`${persona.label} learning path completed. Feedback placeholder displayed.`);
+    announce(`${persona.label} learning experience completed. Reflection and feedback displayed.`);
   }
 
   function honorReducedMotion() {
@@ -353,7 +433,13 @@
   document.addEventListener("pointerdown", handlePointerDown, { passive: true });
   document.addEventListener("pointerdown", resetIdleTimer, { passive: true });
   document.addEventListener("keydown", resetIdleTimer);
-  feedbackDialog?.addEventListener("close", removeCompletionQuery);
+  feedbackForm?.addEventListener("submit", handleFeedbackSubmit);
+  feedbackDialog?.addEventListener("close", () => {
+    completionFeedbackActive = false;
+    feedbackFields.disabled = true;
+    resetFeedbackForm();
+    removeCompletionQuery();
+  });
 
   showCompletionFromQuery();
   honorReducedMotion();

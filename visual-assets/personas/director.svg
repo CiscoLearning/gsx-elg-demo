@@ -5,10 +5,8 @@
 <path transform="matrix(1,0,0,-1,0,1080)" d="M0 1080H600V0H0Z"/>
 </clipPath>
 <linearGradient id="persona-accent" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#ffffff"/>
-<stop offset=".42" stop-color="#ffffff"/>
-<stop offset=".68" stop-color="#59d5ff"/>
-<stop offset="1" stop-color="#d946ef"/>
+<stop offset="0" stop-color="#0A60FF"/>
+<stop offset="1" stop-color="#02C8FF"/>
 </linearGradient>
 <path id="font_2_20" d="M.3849945 0H.2899933V.6000061L.1329956 .5189972V.6179962L.29100038 .69999697H.3849945V0Z"/>
 <path id="font_2_66" d="M.5700073-.13000489H.02999878V-.04499817H.5700073V-.13000489Z"/>
