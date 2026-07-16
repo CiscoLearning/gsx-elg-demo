@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0D274D" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self'; media-src 'self'; style-src 'self'; script-src 'self'; frame-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <title>Director | Leading Edge</title>
+    <link rel="icon" href="../../visual-assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../shared/course.css?v=20260716-1" />
+    <script src="../shared/course.js?v=20260716-1" defer></script>
+  </head>
+  <body>
+    <div
+      class="course-shell"
+      data-course-shell
+      data-initial-step="video"
+      data-home-url="../../"
+      data-completion-url="../../?complete=director"
+    >
+      <header class="course-header">
+        <div class="course-brand">
+          <img
+            class="course-brand__leading-edge"
+            src="../../visual-assets/Leading Edge_SVG_light.svg"
+            alt="Leading Edge"
+          />
+          <img
+            class="course-brand__partner"
+            src="../../visual-assets/Harvard Business Impact.png"
+            alt="In collaboration with Harvard Business Impact"
+          />
+        </div>
+        <a class="course-home-link" href="../../" data-action="return-home">
+          <span aria-hidden="true">←</span>
+          All personas
+        </a>
+      </header>
+
+      <main class="course-main">
+        <section
+          class="course-step course-intro"
+          data-course-step="video"
+          data-step-label="Director introduction"
+          aria-labelledby="director-video-title"
+        >
+          <div class="course-copy">
+            <p class="course-eyebrow">Director · Educate</p>
+            <h1 id="director-video-title">Translate strategy into value-driven execution</h1>
+            <p class="course-copy__summary">
+              Start with a short briefing, then take command of a portfolio under pressure.
+              Your choices will test how you focus, prioritize, mobilize, and adapt.
+            </p>
+            <div class="course-meta" aria-label="Experience details">
+              <span class="course-chip">Video briefing</span>
+              <span class="course-chip">Interactive simulation</span>
+            </div>
+            <div class="course-actions">
+              <button
+                class="course-button"
+                type="button"
+                data-action="show-step"
+                data-target-step="simulation"
+              >
+                Continue to simulation
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="course-panel">
+            <video
+              class="course-video"
+              controls
+              playsinline
+              preload="metadata"
+              poster="media/director-educate-poster.jpg"
+            >
+              <source src="media/director-educate.mp4" type="video/mp4" />
+              <track
+                kind="captions"
+                src="media/director-educate.vtt"
+                srclang="en"
+                label="English"
+                default
+              />
+              Your browser does not support HTML5 video.
+            </video>
+            <p class="course-video-note">
+              Captions are available from the video controls. You may continue without watching.
+            </p>
+          </div>
+        </section>
+
+        <section
+          class="course-step"
+          data-course-step="simulation"
+          data-step-label="Portfolio Lead Simulation"
+          aria-labelledby="director-simulation-title"
+          hidden
+        >
+          <div class="course-step__header">
+            <div>
+              <p class="course-eyebrow">Director’s command board</p>
+              <h1 id="director-simulation-title">The Portfolio Lead Simulation</h1>
+            </div>
+            <p>
+              Make four portfolio decisions. The execution HUD shows how each move affects value
+              and team capacity.
+            </p>
+          </div>
+
+          <iframe
+            class="course-frame"
+            src="interactive/simulation.html"
+            title="Portfolio Lead Simulation"
+            sandbox="allow-scripts"
+          ></iframe>
+
+          <div class="course-step__footer">
+            <p>Your choices remain in this browser session and are not stored or transmitted.</p>
+            <div class="course-actions">
+              <button
+                class="course-button course-button--quiet"
+                type="button"
+                data-action="show-step"
+                data-target-step="video"
+              >
+                <span aria-hidden="true">←</span>
+                Back to video
+              </button>
+              <button class="course-button" type="button" data-action="complete-course">
+                Finish experience
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <p class="course-status visually-hidden" id="course-status" role="status" aria-live="polite"></p>
+      </main>
+    </div>
+  </body>
+</html>

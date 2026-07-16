@@ -16,13 +16,14 @@ Then open `http://127.0.0.1:4173`.
 ## Prototype flow
 
 1. Animated journey home with four persona choices
-2. Intro-video overlay opened from the top-left home action
+2. GSX introduction video opened from the top-left home action
 3. Feedback overlay opened from the bottom-right home action
-4. Local Articulate course placeholder for the selected persona
+4. Curated learning experiences for Individual Contributor and Director
 5. Home action or automatic reset to the journey after two minutes of inactivity
 
-The current prototype does not submit data, authenticate users, load analytics, or connect to
-external services.
+The current prototype does not submit data, authenticate users, load analytics, or require an
+LMS. The Individual Contributor experience optionally opens a fixed Harvard Business Publishing
+video URL, which may require Cisco authentication.
 
 ## Connect the final content
 
@@ -30,33 +31,41 @@ All runtime configuration is at the top of [`app.js`](app.js).
 
 ### Intro video
 
-`introVideoUrl` is reserved for the final approved video. The current experience intentionally
-shows a non-playing overlay placeholder when the visitor selects **Play intro video**. When video
-is added, keep the close action visible and provide captions or a transcript.
+`introVideoUrl` points to the optimized deployment copy at
+`media/leading-edge-gsx-intro.mp4`. The 1920×1080 source master remains under
+`learning-content/Intro video/` and is excluded from deployment. The video uses native controls,
+does not autoplay, and resets when its dialog closes or the kiosk idles.
 
-### Articulate modules
+An approved English WebVTT caption file is still required. When supplied, store it at
+`media/leading-edge-gsx-intro.vtt` and add it to the video as a `kind="captions"` track.
 
-For each persona:
+### Curated learning routes
 
-1. Add the module's HTTPS origin to `allowedCourseOrigins`.
-2. Add the complete HTTPS URL to that persona's `destination`.
-3. Publish the module using Articulate's mobile-friendly setting.
-4. Configure the module's Home action to return to the kiosk URL.
-5. Configure its completion action to return to:
+The kiosk uses selected assets from the supplied Articulate Rise SCORM exports rather than
+deploying the complete courses:
 
-```text
-https://<kiosk-host>/?complete=<persona-id>
-```
+- Individual Contributor: `courses/individual-contributor/`
+  - Fixed HBP Value Stick video link with an explicit skip path
+  - Self-contained Value Stick slider extracted from the Customer Orientation lesson
+  - Completion returns to `?complete=individual-contributor`
+- Director: `courses/director/`
+  - Bundled captioned Educate video
+  - Self-contained Portfolio Lead Simulation
+  - Completion returns to `?complete=director`
 
-Supported persona IDs are:
+Both wrappers retain the kiosk's two-minute idle reset. The interactives run in sandboxed iframes,
+make no network requests, and do not persist or transmit choices. The original SCORM packages and
+working proposal files remain under the ignored `learning-content/` directory as source artifacts.
 
-- `individual-contributor`
-- `people-leader`
-- `aspiring-director`
-- `director`
+The current Individual Contributor package does **not** include the proposal's Deal Strategy or
+Renewal & Expansion scenarios. Exact proposal fidelity requires a newly authored/re-published IC
+micro-lesson or separately supplied scenario content.
 
-Course navigation is deny-by-default: URLs must use HTTPS and match an explicitly approved
-origin before the kiosk will open them.
+People Leader and Aspiring Director continue to use the local placeholder until approved content
+is supplied.
+
+Course navigation remains deny-by-default: configured destinations must be same-origin and HTTPS.
+Localhost HTTP is accepted only for local development.
 
 ### Feedback
 
@@ -68,10 +77,12 @@ without placing credentials or tokens in this static application.
 
 ## Kiosk deployment assumptions
 
-- Host the shell and Articulate packages on a Cisco-accessible HTTPS server.
+- Host the shell and curated learning assets on a Cisco-accessible HTTPS server.
 - Configure Webex Board kiosk mode to auto-launch the shell URL and provide browser fullscreen.
-- Keep the shell URL and completion-return URLs on the firewall allowlist.
+- Keep the shell, completion-return, and HBP URLs on the firewall allowlist.
 - Test the real device at 1920×1080 before GSX, including touch input and idle reset.
+- Verify that the Webex Board browser permits the HBP link to open and has an authenticated Cisco
+  session. The Value Stick remains available if the video cannot open.
 
 The HTML intentionally does not disable browser zoom; kiosk-level controls should provide the
 fixed full-screen presentation without removing accessibility features.

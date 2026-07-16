@@ -1,0 +1,1531 @@
+<!doctype html>
+<!-- Extracted from the Director Articulate package, block cmoj1i1v4000035dfgkce4e98. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Portfolio Lead Simulation</title>
+<style>html,body{margin:0;min-height:100%;background:#07182d}/* Paste this entire block into the CSS tab */
+.pls {
+    --pls-bg: #07182d;
+    --pls-white: #ffffff;
+    --pls-cisco: #02c8ff;
+    --pls-medium: #0a60ff;
+    --pls-magenta: #ff007f;
+    --pls-orange: #ff9000;
+    --pls-radius: 12px;
+    --pls-font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    box-sizing: border-box;
+    font-family: var(--pls-font);
+    color: var(--pls-white);
+    background: var(--pls-bg);
+    min-height: 360px;
+    padding: 12px 12px 18px;
+    line-height: 1.45;
+}
+
+.pls *,
+.pls *::before,
+.pls *::after {
+    box-sizing: border-box;
+}
+
+.pls-shell {
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+/* —— Compact header —— */
+.pls-header {
+    position: relative;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(2, 200, 255, 0.2);
+}
+
+.pls-header--standby .pls-hud-strip {
+    opacity: 0.7;
+}
+
+.pls-header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 4px;
+}
+
+.pls-header-glyph {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    border: 1px solid rgba(2, 200, 255, 0.45);
+    background:
+        linear-gradient(145deg, rgba(2, 200, 255, 0.2), transparent 55%),
+        radial-gradient(circle at 30% 30%, rgba(255, 0, 127, 0.15), transparent 55%);
+    box-shadow: 0 0 18px rgba(2, 200, 255, 0.25);
+}
+
+.pls-kicker {
+    margin: 0 0 2px;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.pls-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    background: linear-gradient(95deg, var(--pls-white), var(--pls-cisco));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.pls-hud-status {
+    margin: 0 0 10px;
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.68);
+}
+
+/* Reference-style HUD strip */
+.pls-hud-strip {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pls-hud-strip-label {
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+    flex-shrink: 0;
+}
+
+.pls-hud-metrics {
+    display: flex;
+    flex: 1;
+    gap: 20px;
+    min-width: 0;
+}
+
+.pls-hud-metric {
+    flex: 1;
+    min-width: 0;
+}
+
+.pls-hud-metric-name {
+    display: block;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(2, 200, 255, 0.85);
+    margin-bottom: 2px;
+}
+
+.pls-hud-metric-val {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--pls-white);
+    text-shadow: 0 0 14px rgba(2, 200, 255, 0.35);
+    margin-bottom: 4px;
+}
+
+.pls-micro-track {
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+.pls-micro-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pls-fill-value {
+    background: linear-gradient(90deg, var(--pls-medium), var(--pls-cisco));
+    box-shadow: 0 0 12px rgba(2, 200, 255, 0.55);
+}
+
+.pls-fill-cap.pls-cap-green {
+    background: linear-gradient(90deg, #047a5c, var(--pls-cisco));
+    box-shadow: 0 0 10px rgba(2, 200, 255, 0.35);
+}
+
+.pls-fill-cap.pls-cap-yellow {
+    background: linear-gradient(90deg, #a65f00, var(--pls-orange));
+}
+
+.pls-fill-cap.pls-cap-red {
+    background: linear-gradient(90deg, #8b0022, var(--pls-magenta));
+    box-shadow: 0 0 12px rgba(255, 0, 127, 0.35);
+}
+
+.pls-hud-capline {
+    margin: 6px 0 0;
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+/* —— Cards —— */
+.pls-main {
+    position: relative;
+}
+
+.pls-card {
+    position: relative;
+    background: rgba(10, 96, 255, 0.06);
+    border: 1px solid rgba(2, 200, 255, 0.22);
+    border-radius: var(--pls-radius);
+    padding: 14px 14px 16px;
+    box-shadow: 0 10px 36px rgba(0, 0, 0, 0.22);
+}
+
+.pls-card--home::after {
+    content: "";
+    position: absolute;
+    inset: auto -20% -25% -20%;
+    height: 45%;
+    background: radial-gradient(ellipse at 50% 100%, rgba(255, 0, 127, 0.08), transparent 55%);
+    pointer-events: none;
+}
+
+.pls-mission-pill {
+    display: inline-block;
+    margin: 0 0 8px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pls-cisco);
+    border: 1px solid rgba(2, 200, 255, 0.55);
+    background: rgba(2, 200, 255, 0.08);
+}
+
+.pls-mission-pill--dim {
+    color: rgba(255, 255, 255, 0.75);
+    border-color: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.pls-hero-title {
+    margin: 0 0 8px;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: var(--pls-cisco);
+    text-shadow: 0 0 24px rgba(2, 200, 255, 0.25);
+}
+
+.pls-hero-lead {
+    margin: 0 0 10px;
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+/* Scroll only the dense briefing (reference: single view + internal scroll) */
+.pls-home-scroll {
+    max-height: min(40vh, 300px);
+    overflow-y: auto;
+    margin-bottom: 12px;
+    padding-right: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(2, 200, 255, 0.4) transparent;
+}
+
+.pls-home-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.pls-home-scroll::-webkit-scrollbar-thumb {
+    background: rgba(2, 200, 255, 0.35);
+    border-radius: 999px;
+}
+
+.pls-why {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(2, 200, 255, 0.22);
+    background: rgba(2, 200, 255, 0.06);
+}
+
+.pls-why-title {
+    margin: 0 0 6px;
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.pls-why-body {
+    margin: 0;
+    font-size: 0.84rem;
+    color: rgba(255, 255, 255, 0.86);
+}
+
+.pls-section-label {
+    margin: 10px 0 6px;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.pls-rules-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+@media (max-width: 520px) {
+    .pls-rules-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.pls-rule-card {
+    padding: 10px 10px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.pls-rule-icon {
+    display: block;
+    font-size: 1rem;
+    color: var(--pls-cisco);
+    margin-bottom: 6px;
+    text-shadow: 0 0 12px rgba(2, 200, 255, 0.4);
+}
+
+.pls-rule-text {
+    margin: 0;
+    font-size: 0.76rem;
+    color: rgba(255, 255, 255, 0.82);
+    line-height: 1.4;
+}
+
+.pls-lede {
+    margin: 0;
+    font-size: 0.86rem;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.pls-hidden {
+    display: none !important;
+}
+
+.pls-screen:focus {
+    outline: 2px solid var(--pls-cisco);
+    outline-offset: 2px;
+}
+
+/* —— Round / step —— */
+.pls-step-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.pls-progress {
+    flex: 1;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+.pls-progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--pls-medium), var(--pls-cisco));
+    box-shadow: 0 0 12px rgba(2, 200, 255, 0.55);
+    transition: width 0.45s ease;
+}
+
+.pls-step-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.55);
+    white-space: nowrap;
+}
+
+.pls-round-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.pls-avatar {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--pls-white);
+    border: 2px solid rgba(2, 200, 255, 0.65);
+    background: rgba(7, 24, 45, 0.9);
+    box-shadow: 0 0 20px rgba(2, 200, 255, 0.45);
+}
+
+.pls-pillar-headline {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--pls-cisco);
+    line-height: 1.1;
+}
+
+.pls-pillar-sub {
+    margin: 2px 0 0;
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 0.04em;
+}
+
+.pls-scenario-scroll {
+    max-height: min(34vh, 240px);
+    overflow-y: auto;
+    margin-bottom: 10px;
+    padding: 10px 10px 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(0, 0, 0, 0.25);
+    border-left: 4px solid var(--pls-cisco);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(2, 200, 255, 0.35) transparent;
+}
+
+.pls-scenario-scroll::-webkit-scrollbar {
+    width: 5px;
+}
+
+.pls-scenario-scroll::-webkit-scrollbar-thumb {
+    background: rgba(2, 200, 255, 0.3);
+    border-radius: 999px;
+}
+
+.pls-pillar-lens {
+    margin: 0 0 10px;
+    padding: 0;
+    border: none;
+    background: none;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.88);
+    line-height: 1.45;
+}
+
+.pls-challenge {
+    margin: 0;
+    font-size: 0.84rem;
+    color: rgba(255, 255, 255, 0.9);
+    white-space: pre-line;
+    line-height: 1.45;
+}
+
+.pls-choose-prompt {
+    margin: 0 0 8px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(2, 200, 255, 0.9);
+}
+
+.pls-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Reference: solid cyan response blocks, dark text */
+.pls-choice {
+    text-align: left;
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: linear-gradient(180deg, #7ee8ff 0%, #3ad0f5 45%, #1eb8e0 100%);
+    color: #030f18;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.pls-choice:hover,
+.pls-choice:focus-visible {
+    outline: none;
+    filter: brightness(1.04);
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.5),
+        0 0 28px rgba(58, 208, 245, 0.65),
+        0 6px 20px rgba(0, 0, 0, 0.25);
+    transform: translateY(-1px);
+}
+
+.pls-choice:active {
+    transform: translateY(0);
+}
+
+/* Launch / primary CTAs (reference: cyan pill, dark label) */
+.pls-btn {
+    font: inherit;
+    cursor: pointer;
+    border-radius: 999px;
+    padding: 12px 22px;
+    font-weight: 800;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.pls-btn-launch {
+    width: 100%;
+    margin-top: 4px;
+    background: linear-gradient(180deg, #7ee8ff, #2cb4e8);
+    color: #030f18;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.pls-btn-glow {
+    box-shadow: 0 0 20px rgba(58, 208, 245, 0.35);
+    transition: box-shadow 0.25s ease, transform 0.15s ease, filter 0.2s ease;
+}
+
+.pls-btn-glow:hover,
+.pls-btn-glow:focus-visible {
+    outline: none;
+    filter: brightness(1.06);
+    box-shadow:
+        0 0 36px rgba(58, 208, 245, 0.75),
+        0 0 56px rgba(2, 200, 255, 0.35);
+    transform: translateY(-1px);
+}
+
+.pls-btn-secondary {
+    width: 100%;
+    background: transparent;
+    color: var(--pls-cisco);
+    border: 1px solid rgba(2, 200, 255, 0.5);
+    letter-spacing: 0.08em;
+}
+
+.pls-btn-secondary:hover,
+.pls-btn-secondary:focus-visible {
+    outline: none;
+    background: rgba(2, 200, 255, 0.1);
+    box-shadow: 0 0 24px rgba(2, 200, 255, 0.3);
+}
+
+.pls-results-heading {
+    margin: 8px 0 8px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--pls-cisco);
+}
+
+.pls-results-tier {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--pls-white);
+    margin: 0 0 6px;
+}
+
+.pls-results-body {
+    margin: 0 0 12px;
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 0.88rem;
+    white-space: pre-line;
+}
+
+.pls-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 0 0 12px;
+    padding: 10px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 520px) {
+    .pls-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+.pls-stats dt {
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.5);
+    margin: 0 0 2px;
+}
+
+.pls-stats dd {
+    margin: 0;
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.pls-footnote {
+    margin: 0 0 12px;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.62);
+    line-height: 1.45;
+}
+
+.pls-results-actions {
+    margin-top: 4px;
+}
+
+/* —— Modal (feedback layer) —— */
+.pls-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(7, 24, 45, 0.9);
+    backdrop-filter: blur(8px);
+}
+
+.pls-modal-panel {
+    max-width: 420px;
+    width: 100%;
+    padding: 18px 18px 16px;
+    border-radius: 18px;
+    background: linear-gradient(165deg, #0e2f4d, #07182d 50%);
+    border: 1px solid rgba(2, 200, 255, 0.4);
+    box-shadow: 0 0 48px rgba(0, 0, 0, 0.45);
+    text-align: center;
+}
+
+.pls-modal-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.pls-chip {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.pls-chip--up {
+    border-color: rgba(46, 204, 140, 0.65);
+    color: #7dffc8;
+    background: rgba(46, 204, 140, 0.1);
+}
+
+.pls-chip--down {
+    border-color: rgba(255, 107, 138, 0.65);
+    color: #ffb3c0;
+    background: rgba(255, 107, 138, 0.1);
+}
+
+.pls-chip--neutral {
+    border-color: rgba(255, 255, 255, 0.25);
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.pls-modal-sub {
+    margin: 0 0 4px;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(2, 200, 255, 0.75);
+}
+
+.pls-modal-title {
+    margin: 0 0 10px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--pls-cisco);
+    text-shadow: 0 0 18px rgba(2, 200, 255, 0.3);
+}
+
+.pls-modal-overload {
+    margin: 0 auto 10px;
+    max-width: 100%;
+    text-align: left;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border-left: 3px solid var(--pls-orange);
+    background: rgba(255, 144, 0, 0.12);
+    color: #ffe0bf;
+    font-size: 0.82rem;
+}
+
+.pls-modal-body {
+    margin: 0 0 12px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.88rem;
+    line-height: 1.45;
+    text-align: left;
+}
+
+.pls-modal-insight {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin: 0 0 14px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    text-align: left;
+    border: 1px solid rgba(2, 200, 255, 0.22);
+    background: rgba(2, 200, 255, 0.06);
+}
+
+.pls-modal-insight-icon {
+    flex-shrink: 0;
+    font-size: 1rem;
+    line-height: 1.2;
+}
+
+.pls-modal-insight-text {
+    margin: 0;
+    font-size: 0.8rem;
+    font-style: italic;
+    color: rgba(190, 235, 255, 0.92);
+    line-height: 1.45;
+}
+
+.pls-btn-modal-cta {
+    width: 100%;
+    margin-top: 0;
+}</style>
+</head>
+<body>
+<!-- Paste this entire block into the HTML tab -->
+<div
+    id="pls-root"
+    class="pls"
+    role="application"
+    aria-label="The Portfolio Lead Simulation"
+>
+    <div class="pls-shell">
+        <header
+            id="pls-header"
+            class="pls-header pls-header--standby"
+        >
+            <div class="pls-header-top">
+                <div>
+                    <p class="pls-kicker">Educate</p>
+                    <h1 class="pls-title">Director’s command board</h1>
+                </div>
+                <div
+                    class="pls-header-glyph"
+                    aria-hidden="true"
+                ></div>
+            </div>
+            <p
+                id="pls-hud-status"
+                class="pls-hud-status"
+            >
+                Standby — HUD activates when you launch.
+            </p>
+
+            <div
+                class="pls-hud-strip"
+                aria-live="polite"
+            >
+                <span class="pls-hud-strip-label">Execution HUD</span>
+                <div class="pls-hud-metrics">
+                    <div class="pls-hud-metric">
+                        <span class="pls-hud-metric-name">Value</span>
+                        <span
+                            id="pls-value-pct"
+                            class="pls-hud-metric-val"
+                            >0%</span
+                        >
+                        <div class="pls-micro-track">
+                            <div
+                                id="pls-value-bar"
+                                class="pls-micro-fill pls-fill-value"
+                            ></div>
+                        </div>
+                    </div>
+                    <div class="pls-hud-metric">
+                        <span class="pls-hud-metric-name">Capacity</span>
+                        <span
+                            id="pls-cap-readout"
+                            class="pls-hud-metric-val"
+                            >58%</span
+                        >
+                        <div class="pls-micro-track">
+                            <div
+                                id="pls-cap-bar"
+                                class="pls-micro-fill pls-fill-cap pls-cap-yellow"
+                            ></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p
+                id="pls-cap-label"
+                class="pls-hud-capline"
+            >
+                Awaiting first move
+            </p>
+        </header>
+
+        <main
+            id="pls-main"
+            class="pls-main"
+        >
+            <section
+                id="pls-screen-intro"
+                class="pls-card pls-screen pls-card--home"
+                tabindex="-1"
+            >
+                <span class="pls-mission-pill">Mission briefing</span>
+                <h2 class="pls-hero-title">The Portfolio Lead Simulation</h2>
+                <p class="pls-hero-lead">
+                    Rehearse brutal trade-offs on a live board—same pressure,
+                    none of the career blast radius.
+                </p>
+
+                <div
+                    id="pls-home-scroll"
+                    class="pls-home-scroll"
+                >
+                    <div class="pls-why">
+                        <h3 class="pls-why-title">Why this matters</h3>
+                        <p class="pls-why-body">
+                            Leaders rarely crash from laziness—they crash from
+                            <strong>strategic overload</strong>. This is your
+                            safe runway to feel the flywheel:
+                            <strong
+                                >Focus · Prioritize · Mobilize · Adapt</strong
+                            >—with telemetry that tells the truth.
+                        </p>
+                    </div>
+
+                    <h3 class="pls-section-label">The rules</h3>
+                    <div class="pls-rules-grid">
+                        <div class="pls-rule-card">
+                            <span
+                                class="pls-rule-icon"
+                                aria-hidden="true"
+                                >◎</span
+                            >
+                            <p class="pls-rule-text">
+                                <strong>Value index</strong> rises when your
+                                choices compound outcomes—not activity.
+                            </p>
+                        </div>
+                        <div class="pls-rule-card">
+                            <span
+                                class="pls-rule-icon"
+                                aria-hidden="true"
+                                >⇄</span
+                            >
+                            <p class="pls-rule-text">
+                                <strong>Capacity</strong> is finite. Trade-offs
+                                are real; the HUD shows the cost of “just push
+                                harder.”
+                            </p>
+                        </div>
+                    </div>
+
+                    <h3 class="pls-section-label">Your mission</h3>
+                    <p class="pls-lede">
+                        You own a critical Cisco business unit. The roadmap is
+                        at <strong>150% load</strong>, morale is fraying, and
+                        you have <strong>four quarters</strong> to stabilize the
+                        team while still proving execution.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    id="pls-btn-start"
+                    class="pls-btn pls-btn-launch pls-btn-glow"
+                >
+                    Enter Simulation
+                </button>
+            </section>
+
+            <section
+                id="pls-screen-round"
+                class="pls-card pls-screen pls-hidden"
+                tabindex="-1"
+                aria-hidden="true"
+            >
+                <div class="pls-step-row">
+                    <div
+                        class="pls-progress"
+                        aria-hidden="true"
+                    >
+                        <div
+                            id="pls-progress-fill"
+                            class="pls-progress-fill"
+                        ></div>
+                    </div>
+                    <span
+                        id="pls-round-badge"
+                        class="pls-step-label"
+                        >Round 1 of 4</span
+                    >
+                </div>
+
+                <div class="pls-round-head">
+                    <div
+                        class="pls-avatar"
+                        aria-hidden="true"
+                    >
+                        <span id="pls-avatar-letter">F</span>
+                    </div>
+                    <div class="pls-round-head-text">
+                        <p
+                            id="pls-pillar-headline"
+                            class="pls-pillar-headline"
+                        >
+                            Focus
+                        </p>
+                        <p class="pls-pillar-sub">
+                            Strategy Execution Flywheel · Quarter
+                            <span id="pls-quarter-num">1</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div
+                    id="pls-scenario-scroll"
+                    class="pls-scenario-scroll"
+                >
+                    <div
+                        id="pls-pillar-lens"
+                        class="pls-pillar-lens"
+                    ></div>
+                    <div
+                        id="pls-challenge-text"
+                        class="pls-challenge"
+                    ></div>
+                </div>
+
+                <p
+                    id="pls-choose-prompt"
+                    class="pls-choose-prompt"
+                >
+                    Select your move
+                </p>
+                <div
+                    id="pls-choices"
+                    class="pls-choices"
+                    role="group"
+                    aria-labelledby="pls-choose-prompt"
+                ></div>
+            </section>
+
+            <section
+                id="pls-screen-results"
+                class="pls-card pls-screen pls-hidden"
+                tabindex="-1"
+                aria-hidden="true"
+            >
+                <span class="pls-mission-pill pls-mission-pill--dim"
+                    >Simulation complete</span
+                >
+                <h2 class="pls-results-heading">After-action review</h2>
+                <p
+                    id="pls-results-tier"
+                    class="pls-results-tier"
+                ></p>
+                <p
+                    id="pls-results-body"
+                    class="pls-results-body"
+                ></p>
+                <dl class="pls-stats">
+                    <div>
+                        <dt>Execution score</dt>
+                        <dd id="pls-stat-points">— / 12</dd>
+                    </div>
+                    <div>
+                        <dt>Pacesetter picks</dt>
+                        <dd id="pls-stat-wins">— / 4</dd>
+                    </div>
+                    <div>
+                        <dt>Pacesetter index</dt>
+                        <dd id="pls-stat-engage">—%</dd>
+                    </div>
+                </dl>
+                <p class="pls-footnote">
+                    Your choices remain in this browser session. They are not
+                    stored or sent to a learning management system.
+                </p>
+                <div class="pls-results-actions">
+                    <button
+                        type="button"
+                        id="pls-btn-restart"
+                        class="pls-btn pls-btn-secondary"
+                    >
+                        Restart simulation
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div
+        id="pls-modal"
+        class="pls-modal pls-hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="pls-modal-title"
+    >
+        <div class="pls-modal-panel">
+            <div
+                id="pls-modal-chips"
+                class="pls-modal-chips"
+            ></div>
+            <p
+                id="pls-modal-sub"
+                class="pls-modal-sub"
+            ></p>
+            <h3
+                id="pls-modal-title"
+                class="pls-modal-title"
+            ></h3>
+            <p
+                id="pls-modal-overload"
+                class="pls-modal-overload pls-hidden"
+            ></p>
+            <p
+                id="pls-modal-body"
+                class="pls-modal-body"
+            ></p>
+            <div
+                id="pls-modal-insight"
+                class="pls-modal-insight pls-hidden"
+            >
+                <span
+                    class="pls-modal-insight-icon"
+                    aria-hidden="true"
+                    >i</span
+                >
+                <p
+                    id="pls-modal-insight-text"
+                    class="pls-modal-insight-text"
+                ></p>
+            </div>
+            <button
+                type="button"
+                id="pls-modal-ok"
+                class="pls-btn pls-btn-launch pls-btn-glow pls-btn-modal-cta"
+            >
+                Continue
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>/* Paste this entire block into the Javascript tab */
+(function () {
+    "use strict";
+
+    var ROUNDS = [
+        {
+            round: 1,
+            pillar: "Focus",
+            pillarLens:
+                "This quarter tests **Focus**: saying “yes” with intent. A Pacesetter portfolio lead protects the core roadmap from randomization, especially when a shiny new bet appears late in the cycle.",
+            challenge:
+                "Your Challenge\n\nIt is Week 6 of the quarter. Sales just closed a lighthouse customer who expects an AI copilot experience similar to what they saw on the keynote stage. Product leadership wants a visible win in 30 days.\n\nYour platform team is already committed to reliability hardening and a contractual milestone. Engineering estimates the AI slice will take six weeks of focused work, if nothing else slips. Your skip-level asks for a Friday readout with a crisp plan.\n\nThe room is watching whether you will absorb more work into the same capacity or refocus the portfolio around the outcome that actually protects revenue and trust.",
+            choices: [
+                {
+                    tier: "fail",
+                    text: "Tell the team to absorb the AI scope by running a two-week sprint within a sprint, including nights and weekends, while keeping every existing commitment on the slide deck unchanged.",
+                    points: 1,
+                },
+                {
+                    tier: "sat",
+                    text: "Announce a blanket slip: push every non-customer milestone by two weeks so you can staff a small AI team without admitting trade-offs to executives.",
+                    points: 2,
+                },
+                {
+                    tier: "win",
+                    text: "Re-sequence the portfolio: pause two exploratory bets, re-scope the platform milestone to an outcome customers can see sooner, and redirect that capacity to ship a thin, credible AI path tied to the lighthouse use case.",
+                    points: 3,
+                },
+            ],
+        },
+        {
+            round: 2,
+            pillar: "Prioritize",
+            pillarLens:
+                "This quarter tests **Prioritize**: courage under scarcity. Budget cuts force you to decide what stops, not what “feels busy.” The portfolio signal is whether you protect the few bets that compound.",
+            challenge:
+                "Your Challenge\n\nFinance delivers a hard message: your division must reduce run-rate spending by twenty percent next quarter. Legal, HR, and IT partners are already negotiating exceptions. Your PMO inbox is a wall of do not cut tags.\n\nMeanwhile, three legacy programs still consume senior engineers, mostly for maintenance theater, and two new initiatives are competing for the same design partners. Your leadership team is split: half want “fair” cuts, half want “strategic” cuts, but nobody wants to be the villain in the staff meeting.\n\nYou need a portfolio narrative that is defensible to the board and survivable for the teams doing the work.",
+            choices: [
+                {
+                    tier: "fail",
+                    text: "Apply a flat ten percent cut to every workstream and require each team lead to find efficiencies without naming which customer outcomes will slip.",
+                    points: 1,
+                },
+                {
+                    tier: "sat",
+                    text: "Trim headcount on contractors first, then reduce scope by ten percent across all active projects so every sponsor still gets a checkbox, just slower.",
+                    points: 2,
+                },
+                {
+                    tier: "win",
+                    text: "Sunset the two lowest-value legacy programs, consolidate overlapping roadmaps, and reinvest a thin slice of savings into instrumentation so you can prove what you cut and why it will not return as emergency work later.",
+                    points: 3,
+                },
+            ],
+        },
+        {
+            round: 3,
+            pillar: "Mobilize",
+            pillarLens:
+                "This quarter tests **Mobilize**: turning strategy into coordinated motion. Confusion is expensive. Your job is not to broadcast tasks, it is to create shared intent so teams can act without waiting for another approval layer.",
+            challenge:
+                "Your Challenge\n\nAfter the pivot, your channels are noisy: Two teams built overlapping prototypes and a third team is frozen because “leadership has not decided.” Customer Success is escalating because delivery dates no longer line up with what was promised in Quarterly Business Reviews.\n\nYou have forty-eight hours before a cross-functional war room. People are not asking for more detail; they are asking what matters now, what can wait, and what “done” looks like for customers.\n\nYour response will either unlock momentum or deepen the culture that is already burning your best people.",
+            choices: [
+                {
+                    tier: "fail",
+                    text: "Send a long email with revised work breakdown structures, ask everyone to read it by Monday, and require sign-off on each line item before work resumes.",
+                    points: 1,
+                },
+                {
+                    tier: "sat",
+                    text: "Run a two-hour status meeting where each workstream presents slides; end with a generic “alignment” message and a promise to follow up offline.",
+                    points: 2,
+                },
+                {
+                    tier: "win",
+                    text: "Host a single Outcome Session: name the customer journeys at risk, show the evidence, decide three non-negotiable outcomes for the next thirty days, assign one accountable owner per outcome, and remove two approval gates that slow shipping.",
+                    points: 3,
+                },
+            ],
+        },
+        {
+            round: 4,
+            pillar: "Adapt",
+            pillarLens:
+                "This quarter tests **Adapt**: learning faster than the market pushes you. The portfolio signal is whether you treat new evidence as a steering input, not a threat to your ego or your slide title.",
+            challenge:
+                "Your Challenge\n\nYour flagship initiative looked brilliant in the business case: strong sponsor, clean narrative, impressive pilot logos. Twelve weeks post-launch, telemetry tells a different story: activation is half of what was planned, support tickets are clustering around the same three workflows, and sales is quietly discounting to keep deals moving.\n\nThe program manager argues for more runway, “just one more quarter of awareness.” Finance wants a hard answer before the forecast locks. Your team is tired, but they are also proud and pride can make teams defend a plan past its sell-by date.\n\nYou need a decision that protects credibility with customers without trapping the org in sunk-cost theater.",
+            choices: [
+                {
+                    tier: "fail",
+                    text: "Publicly recommit to the original launch narrative, increase marketing spend, and ask the team to “push harder” on adoption while deferring any scope reconsideration until next quarter.",
+                    points: 1,
+                },
+                {
+                    tier: "sat",
+                    text: "Commission another analytics deep dive and pause customer commitments until you have a ninety-second answer; while the current experience continues to underdeliver in production.",
+                    points: 2,
+                },
+                {
+                    tier: "win",
+                    text: "Declare a controlled pivot: narrow the target segment, ship fixes for the top failure workflows within two weeks, re-price or re-package where needed, and retire vanity metrics that hide weak engagement.",
+                    points: 3,
+                },
+            ],
+        },
+    ];
+
+    var FEEDBACK = {
+        fail: {
+            sub: "Telemetry update",
+            title: "Capacity Red alert",
+            body:
+                "You're adding noise, not value. Your team's capacity is hitting a wall.",
+            overload: "Execution stalled: Too many competing priorities.",
+            insight:
+                "When the board flashes red, ask what you will stop—not what you will stack. Noise reads as leadership in the moment, but it taxes the system for quarters.",
+        },
+        sat: {
+            sub: "Telemetry update",
+            title: "Capacity Yellow alert",
+            body:
+                "You're keeping the lights on, but you're not moving the needle. A Pacesetter doesn't just manage—they accelerate.",
+            insight:
+                "Yellow is the danger of 'reasonable.' If every stakeholder gets a little, no customer gets a memorable outcome—protect one narrative and ship it.",
+        },
+        win: {
+            sub: "Telemetry update",
+            title: "Capacity Green alert",
+            body:
+                "That's a 2X move. You're protecting your team's energy while driving real outcomes.",
+            insight:
+                "Green signals disciplined trade-offs: fewer bets, clearer ownership, faster learning loops. That is how portfolios compound.",
+        },
+    };
+
+    var root = document.getElementById("pls-root");
+    if (!root) return;
+
+    var el = {
+        header: document.getElementById("pls-header"),
+        hudStatus: document.getElementById("pls-hud-status"),
+        valuePct: document.getElementById("pls-value-pct"),
+        valueBar: document.getElementById("pls-value-bar"),
+        capBar: document.getElementById("pls-cap-bar"),
+        capReadout: document.getElementById("pls-cap-readout"),
+        capLabel: document.getElementById("pls-cap-label"),
+        intro: document.getElementById("pls-screen-intro"),
+        round: document.getElementById("pls-screen-round"),
+        results: document.getElementById("pls-screen-results"),
+        roundBadge: document.getElementById("pls-round-badge"),
+        progressFill: document.getElementById("pls-progress-fill"),
+        avatarLetter: document.getElementById("pls-avatar-letter"),
+        pillarHeadline: document.getElementById("pls-pillar-headline"),
+        quarterNum: document.getElementById("pls-quarter-num"),
+        pillarLens: document.getElementById("pls-pillar-lens"),
+        challengeText: document.getElementById("pls-challenge-text"),
+        choices: document.getElementById("pls-choices"),
+        modal: document.getElementById("pls-modal"),
+        modalChips: document.getElementById("pls-modal-chips"),
+        modalSub: document.getElementById("pls-modal-sub"),
+        modalTitle: document.getElementById("pls-modal-title"),
+        modalBody: document.getElementById("pls-modal-body"),
+        modalOverload: document.getElementById("pls-modal-overload"),
+        modalInsight: document.getElementById("pls-modal-insight"),
+        modalInsightText: document.getElementById("pls-modal-insight-text"),
+        modalOk: document.getElementById("pls-modal-ok"),
+        btnStart: document.getElementById("pls-btn-start"),
+        btnRestart: document.getElementById("pls-btn-restart"),
+        resultsTier: document.getElementById("pls-results-tier"),
+        resultsBody: document.getElementById("pls-results-body"),
+        statPoints: document.getElementById("pls-stat-points"),
+        statWins: document.getElementById("pls-stat-wins"),
+        statEngage: document.getElementById("pls-stat-engage"),
+    };
+
+    var state = {
+        index: 0,
+        totalPoints: 0,
+        pacesetterCount: 0,
+        capacity: 58,
+    };
+
+    function notifyParent(type) {
+        if (window.parent === window) return;
+        window.parent.postMessage({ type: type }, window.location.origin);
+    }
+
+    function clamp(n, min, max) {
+        return Math.max(min, Math.min(max, n));
+    }
+
+    /** Fisher–Yates shuffle of a shallow copy (keeps original ROUNDS data unchanged). */
+    function shuffleChoices(items) {
+        var a = items.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var t = a[i];
+            a[i] = a[j];
+            a[j] = t;
+        }
+        return a;
+    }
+
+    /** Fixes mission briefing clipped after Restart: inner scroll + block top. */
+    function resetIntroViewScroll() {
+        var home = document.getElementById("pls-home-scroll");
+        if (home) home.scrollTop = 0;
+        var scen = document.getElementById("pls-scenario-scroll");
+        if (scen) scen.scrollTop = 0;
+        requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+                var root = document.getElementById("pls-root");
+                if (root && typeof root.scrollIntoView === "function") {
+                    try {
+                        root.scrollIntoView({ block: "start", behavior: "auto" });
+                    } catch (e) { }
+                }
+            });
+        });
+    }
+
+    function capacityAfterChoice(tier) {
+        var delta = tier === "win" ? 14 : tier === "sat" ? 4 : -18;
+        state.capacity = clamp(state.capacity + delta, 5, 100);
+    }
+
+    function capacityBand() {
+        if (state.capacity >= 66) return "green";
+        if (state.capacity >= 40) return "yellow";
+        return "red";
+    }
+
+    function renderMeters() {
+        var valuePct = clamp(Math.round((state.totalPoints / 12) * 100), 0, 100);
+        el.valuePct.textContent = valuePct + "%";
+        el.valueBar.style.width = valuePct + "%";
+
+        el.capBar.style.width = state.capacity + "%";
+        el.capReadout.textContent = Math.round(state.capacity) + "%";
+        el.capBar.classList.remove("pls-cap-green", "pls-cap-yellow", "pls-cap-red");
+        var band = capacityBand();
+        el.capBar.classList.add(
+            band === "green" ? "pls-cap-green" : band === "yellow" ? "pls-cap-yellow" : "pls-cap-red"
+        );
+        el.capLabel.textContent =
+            band === "green"
+                ? "Capacity: healthy band"
+                : band === "yellow"
+                    ? "Capacity: stretched — watch overload"
+                    : "Capacity: critical — execution risk";
+    }
+
+    function formatPillarLens(htmlish) {
+        var parts = htmlish.split(/\*\*(.+?)\*\*/g);
+        var frag = document.createDocumentFragment();
+        for (var i = 0; i < parts.length; i++) {
+            if (i % 2 === 1) {
+                var strong = document.createElement("strong");
+                strong.textContent = parts[i];
+                frag.appendChild(strong);
+            } else if (parts[i]) {
+                frag.appendChild(document.createTextNode(parts[i]));
+            }
+        }
+        return frag;
+    }
+
+    function showScreen(name) {
+        el.intro.classList.toggle("pls-hidden", name !== "intro");
+        el.round.classList.toggle("pls-hidden", name !== "round");
+        el.results.classList.toggle("pls-hidden", name !== "results");
+        el.intro.setAttribute("aria-hidden", name !== "intro" ? "true" : "false");
+        el.round.setAttribute("aria-hidden", name !== "round" ? "true" : "false");
+        el.results.setAttribute("aria-hidden", name !== "results" ? "true" : "false");
+
+        if (el.header) {
+            el.header.classList.toggle("pls-header--standby", name === "intro");
+        }
+        if (el.hudStatus) {
+            if (name === "intro") {
+                el.hudStatus.textContent = "Standby — HUD activates when you launch.";
+            } else if (name === "round") {
+                el.hudStatus.textContent = "Live — each move updates Value and Capacity.";
+            } else {
+                el.hudStatus.textContent = "Complete — debrief below.";
+            }
+        }
+        if (name === "intro") {
+            resetIntroViewScroll();
+        }
+    }
+
+    function renderModalChips(dVal, dCap) {
+        if (!el.modalChips) return;
+        el.modalChips.replaceChildren();
+        var v = document.createElement("span");
+        v.className =
+            "pls-chip " + (dVal > 0 ? "pls-chip--up" : "pls-chip--neutral");
+        v.textContent = "Value " + (dVal > 0 ? "+" : "") + dVal + "%";
+        el.modalChips.appendChild(v);
+        var c = document.createElement("span");
+        var cClass =
+            dCap > 0 ? "pls-chip--up" : dCap < 0 ? "pls-chip--down" : "pls-chip--neutral";
+        c.className = "pls-chip " + cClass;
+        c.textContent = "Capacity " + (dCap > 0 ? "+" : "") + dCap + "%";
+        el.modalChips.appendChild(c);
+    }
+
+    function openModal(fb, dVal, dCap, showOverload) {
+        renderModalChips(dVal, dCap);
+        if (el.modalSub) el.modalSub.textContent = fb.sub || "Telemetry update";
+        el.modalTitle.textContent = fb.title;
+        el.modalBody.textContent = fb.body;
+        if (showOverload) {
+            el.modalOverload.textContent = fb.overload || FEEDBACK.fail.overload;
+            el.modalOverload.classList.remove("pls-hidden");
+        } else {
+            el.modalOverload.classList.add("pls-hidden");
+        }
+        if (fb.insight && el.modalInsight && el.modalInsightText) {
+            el.modalInsightText.textContent = fb.insight;
+            el.modalInsight.classList.remove("pls-hidden");
+        } else if (el.modalInsight) {
+            el.modalInsight.classList.add("pls-hidden");
+        }
+        el.modal.classList.remove("pls-hidden");
+        el.modalOk.focus();
+    }
+
+    function closeModal() {
+        el.modal.classList.add("pls-hidden");
+    }
+
+    function renderRound() {
+        var r = ROUNDS[state.index];
+        var scen = document.getElementById("pls-scenario-scroll");
+        if (scen) scen.scrollTop = 0;
+        el.roundBadge.textContent = "Round " + r.round + " of 4";
+        if (el.progressFill) {
+            el.progressFill.style.width =
+                (state.index / ROUNDS.length) * 100 + "%";
+        }
+        if (el.avatarLetter) {
+            el.avatarLetter.textContent = (r.pillar || "?").charAt(0).toUpperCase();
+        }
+        if (el.pillarHeadline) el.pillarHeadline.textContent = r.pillar;
+        if (el.quarterNum) el.quarterNum.textContent = String(r.round);
+        el.pillarLens.replaceChildren();
+        el.pillarLens.appendChild(formatPillarLens(r.pillarLens));
+        el.challengeText.textContent = r.challenge;
+        el.choices.replaceChildren();
+        shuffleChoices(r.choices).forEach(function (c) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "pls-choice";
+            btn.textContent = c.text;
+            btn.addEventListener("click", function () {
+                onChoose(c);
+            });
+            el.choices.appendChild(btn);
+        });
+        el.round.focus();
+    }
+
+    function onChoose(choice) {
+        var prevPts = state.totalPoints;
+        var prevCap = Math.round(state.capacity);
+        var prevValPct = clamp(Math.round((prevPts / 12) * 100), 0, 100);
+
+        state.totalPoints += choice.points;
+        if (choice.tier === "win") state.pacesetterCount += 1;
+        capacityAfterChoice(choice.tier);
+        renderMeters();
+
+        var newValPct = clamp(Math.round((state.totalPoints / 12) * 100), 0, 100);
+        var dVal = newValPct - prevValPct;
+        var dCap = Math.round(state.capacity) - prevCap;
+
+        var fb = FEEDBACK[choice.tier];
+        var overload = choice.tier === "fail";
+        openModal(fb, dVal, dCap, overload);
+
+        el.modalOk.onclick = function () {
+            closeModal();
+            state.index += 1;
+            if (state.index >= ROUNDS.length) {
+                finish();
+            } else {
+                renderRound();
+            }
+        };
+    }
+
+    function tierCopy(points) {
+        if (points <= 6) {
+            return {
+                title: 'The "Manager" tier',
+                body:
+                    "You're managing tasks, not strategy. Your team is likely feeling the weight of Strategic Overload. Let's fix that in the Lab.",
+            };
+        }
+        if (points <= 10) {
+            return {
+                title: 'The "Operator" tier',
+                body:
+                    "You're solid, but you're playing it safe. You're avoiding the big mistakes, but you're missing the big opportunities. Let's push for 2X impact.",
+            };
+        }
+        return {
+            title: 'The "Pacesetter" tier',
+            body:
+                "You're leading at the next level. You've mastered the trade-offs. Now, let's apply that same discipline to your real-world roadmap.",
+        };
+    }
+
+    function finish() {
+        showScreen("results");
+        var copy = tierCopy(state.totalPoints);
+        el.resultsTier.textContent = copy.title;
+        el.resultsBody.textContent = copy.body;
+        el.statPoints.textContent = state.totalPoints + " / 12";
+        el.statWins.textContent = state.pacesetterCount + " / 4";
+        var engage = (state.pacesetterCount / 4) * 100;
+        el.statEngage.textContent = Math.round(engage) + "%";
+
+        notifyParent("course:interactive-complete");
+        el.results.focus();
+    }
+
+    function resetRunStateOnly() {
+        state.index = 0;
+        state.totalPoints = 0;
+        state.pacesetterCount = 0;
+        state.capacity = 58;
+    }
+
+    el.btnStart.addEventListener("click", function () {
+        resetRunStateOnly();
+        renderMeters();
+        showScreen("round");
+        renderRound();
+    });
+
+    el.btnRestart.addEventListener("click", function () {
+        resetRunStateOnly();
+        renderMeters();
+        showScreen("intro");
+        if (el.btnStart) {
+            el.btnStart.focus();
+        }
+    });
+
+    document.addEventListener("pointerdown", function () {
+        notifyParent("course:activity");
+    }, { passive: true });
+    document.addEventListener("keydown", function () {
+        notifyParent("course:activity");
+    });
+
+    renderMeters();
+    showScreen("intro");
+})();</script>
+</body>
+</html>

@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<!-- Extracted from the IC source package's Customer Orientation lesson, block cmqcx5gcr0000358oujhcemed. -->
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+        />
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+        />
+        <title>Interactive Value Stick</title>
+        <style>
+            :root {
+              --bg-page: #07182d;
+              --card: #0a1931;
+              --text: #e8eaed;
+              --muted: #e8eaed;
+              --border: rgba(0, 170, 255, 0.28);
+              --field-fill: #051024;
+              --primary: #007bff;
+              --primary-dark: #3395ff;
+              --green: #10b981;
+              --green-bg: rgba(16, 185, 129, 0.12);
+              --green-border: rgba(16, 185, 129, 0.4);
+              --wtp-color: #00c3ff;
+              --wts-color: #ff9900;
+              --value-color: #10b981;
+              --card-border-gradient: linear-gradient(135deg, #007bff 0%, #ff9900 34%, #00c3ff 66%, #ff007f 100%);
+              --radius: 12px;
+              --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+
+            * { box-sizing: border-box; margin: 0; padding: 0; }
+
+            body {
+              font-family: Inter, Arial, sans-serif;
+              background: var(--bg-page);
+              color: var(--text);
+              padding: 24px;
+              line-height: 1.6;
+            }
+
+            .page {
+              max-width: 920px;
+              margin: 0 auto;
+              border-radius: 16px;
+              padding: 28px 24px;
+              border: 2px solid transparent;
+              background:
+                linear-gradient(var(--card), var(--card)) padding-box,
+                var(--card-border-gradient) border-box;
+              box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+            }
+
+            .section-badge {
+              display: inline-block;
+              font-size: 11px;
+              font-weight: 700;
+              letter-spacing: 0.1em;
+              text-transform: uppercase;
+              color: var(--primary);
+              margin-bottom: 8px;
+            }
+
+            .page-title {
+              font-size: 24px;
+              font-weight: 800;
+              margin-bottom: 6px;
+              line-height: 1.25;
+            }
+
+            .page-lead {
+              color: var(--muted);
+              font-size: 14.5px;
+              margin-bottom: 28px;
+              max-width: 700px;
+            }
+
+            /* --- LAYOUT --- */
+            .main-grid {
+              display: grid;
+              grid-template-columns: 1fr 280px;
+              gap: 32px;
+              align-items: start;
+            }
+
+            /* --- LEFT: SLIDERS + INSIGHT --- */
+            .controls-panel {
+              display: flex;
+              flex-direction: column;
+              gap: 20px;
+            }
+
+            .lever-card {
+              background: var(--field-fill);
+              border: 1px solid var(--border);
+              border-radius: var(--radius);
+              padding: 20px;
+              transition: border-color var(--transition);
+            }
+
+            .lever-card:hover {
+              border-color: var(--primary);
+            }
+
+            .lever-header {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              margin-bottom: 6px;
+            }
+
+            .lever-label {
+              font-size: 15px;
+              font-weight: 700;
+              display: flex;
+              align-items: center;
+              gap: 8px;
+            }
+
+            .lever-label .dot {
+              width: 10px;
+              height: 10px;
+              border-radius: 50%;
+            }
+
+            .lever-label .dot.wtp { background: var(--wtp-color); }
+            .lever-label .dot.wts { background: var(--wts-color); }
+
+            .lever-value {
+              font-size: 20px;
+              font-weight: 800;
+            }
+
+            .lever-value.wtp { color: var(--wtp-color); }
+            .lever-value.wts { color: var(--wts-color); }
+
+            .lever-description {
+              font-size: 13px;
+              color: var(--muted);
+              margin-bottom: 14px;
+              line-height: 1.5;
+            }
+
+            .lever-endpoints {
+              display: flex;
+              justify-content: space-between;
+              font-size: 11px;
+              color: var(--muted);
+              text-transform: uppercase;
+              letter-spacing: 0.04em;
+              margin-top: 8px;
+            }
+
+            input[type="range"] {
+              -webkit-appearance: none;
+              appearance: none;
+              width: 100%;
+              height: 6px;
+              border-radius: 3px;
+              background: var(--border);
+              outline: none;
+              cursor: pointer;
+            }
+
+            input[type="range"].wtp-slider::-webkit-slider-thumb {
+              -webkit-appearance: none;
+              appearance: none;
+              width: 22px;
+              height: 22px;
+              border-radius: 50%;
+              background: var(--wtp-color);
+              border: 3px solid var(--card);
+              box-shadow: 0 0 8px rgba(0, 195, 255, 0.4);
+              transition: transform 0.15s ease;
+            }
+
+            input[type="range"].wtp-slider::-webkit-slider-thumb:hover {
+              transform: scale(1.2);
+            }
+
+            input[type="range"].wtp-slider::-moz-range-thumb {
+              width: 22px;
+              height: 22px;
+              border-radius: 50%;
+              background: var(--wtp-color);
+              border: 3px solid var(--card);
+              box-shadow: 0 0 8px rgba(0, 195, 255, 0.4);
+              cursor: pointer;
+            }
+
+            input[type="range"].wts-slider::-webkit-slider-thumb {
+              -webkit-appearance: none;
+              appearance: none;
+              width: 22px;
+              height: 22px;
+              border-radius: 50%;
+              background: var(--wts-color);
+              border: 3px solid var(--card);
+              box-shadow: 0 0 8px rgba(255, 153, 0, 0.4);
+              transition: transform 0.15s ease;
+            }
+
+            input[type="range"].wts-slider::-webkit-slider-thumb:hover {
+              transform: scale(1.2);
+            }
+
+            input[type="range"].wts-slider::-moz-range-thumb {
+              width: 22px;
+              height: 22px;
+              border-radius: 50%;
+              background: var(--wts-color);
+              border: 3px solid var(--card);
+              box-shadow: 0 0 8px rgba(255, 153, 0, 0.4);
+              cursor: pointer;
+            }
+
+            input[type="range"]:focus-visible {
+              outline: 2px solid var(--primary-dark);
+              outline-offset: 4px;
+              border-radius: 4px;
+            }
+
+            /* --- INSIGHT CARD --- */
+            .insight-card {
+              background: var(--green-bg);
+              border: 1px solid var(--green-border);
+              border-radius: var(--radius);
+              padding: 18px 20px;
+              transition: opacity var(--transition), transform var(--transition);
+            }
+
+            .insight-title {
+              font-size: 14px;
+              font-weight: 700;
+              color: var(--value-color);
+              margin-bottom: 6px;
+              display: flex;
+              align-items: center;
+              gap: 8px;
+            }
+
+            .insight-text {
+              font-size: 13.5px;
+              color: var(--muted);
+              line-height: 1.65;
+            }
+
+            .insight-text strong {
+              color: var(--text);
+            }
+
+            /* --- RIGHT: VALUE STICK --- */
+            .stick-panel {
+              position: sticky;
+              top: 24px;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+            }
+
+            .stick-title {
+              font-size: 13px;
+              font-weight: 700;
+              text-transform: uppercase;
+              letter-spacing: 0.06em;
+              color: var(--muted);
+              margin-bottom: 16px;
+            }
+
+            .stick-container {
+              position: relative;
+              width: 90px;
+              height: 340px;
+              background: var(--field-fill);
+              border: 1px solid var(--border);
+              border-radius: 10px;
+              overflow: hidden;
+            }
+
+            .stick-wtp-zone {
+              position: absolute;
+              top: 0;
+              left: 0;
+              right: 0;
+              height: 50%;
+              background: rgba(0, 195, 255, 0.08);
+              border-bottom: 2px solid var(--wtp-color);
+              transition: height 0.4s ease;
+              display: flex;
+              align-items: flex-start;
+              justify-content: center;
+              padding-top: 10px;
+            }
+
+            .stick-wtp-label {
+              font-size: 11px;
+              font-weight: 700;
+              color: var(--wtp-color);
+              text-transform: uppercase;
+              letter-spacing: 0.05em;
+            }
+
+            .stick-wts-zone {
+              position: absolute;
+              bottom: 0;
+              left: 0;
+              right: 0;
+              height: 50%;
+              background: rgba(255, 153, 0, 0.08);
+              border-top: 2px solid var(--wts-color);
+              transition: height 0.4s ease;
+              display: flex;
+              align-items: flex-end;
+              justify-content: center;
+              padding-bottom: 10px;
+            }
+
+            .stick-wts-label {
+              font-size: 11px;
+              font-weight: 700;
+              color: var(--wts-color);
+              text-transform: uppercase;
+              letter-spacing: 0.05em;
+            }
+
+            .stick-value-zone {
+              position: absolute;
+              left: 10px;
+              right: 10px;
+              background: rgba(16, 185, 129, 0.18);
+              border: 1px solid var(--green-border);
+              border-radius: 6px;
+              transition: top 0.4s ease, bottom 0.4s ease;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+              gap: 2px;
+            }
+
+            .stick-value-number {
+              font-size: 22px;
+              font-weight: 800;
+              color: var(--value-color);
+            }
+
+            .stick-value-tag {
+              font-size: 9px;
+              text-transform: uppercase;
+              letter-spacing: 0.06em;
+              color: var(--green);
+              font-weight: 700;
+            }
+
+            /* --- SCORE SUMMARY --- */
+            .score-summary {
+              margin-top: 20px;
+              width: 100%;
+              display: flex;
+              flex-direction: column;
+              gap: 8px;
+            }
+
+            .score-row {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              padding: 8px 12px;
+              background: var(--field-fill);
+              border: 1px solid var(--border);
+              border-radius: 6px;
+            }
+
+            .score-label {
+              font-size: 12px;
+              color: var(--muted);
+              font-weight: 600;
+              display: flex;
+              align-items: center;
+              gap: 6px;
+            }
+
+            .score-label .dot {
+              width: 8px;
+              height: 8px;
+              border-radius: 50%;
+            }
+
+            .score-num {
+              font-size: 15px;
+              font-weight: 800;
+            }
+
+            .score-num.wtp { color: var(--wtp-color); }
+            .score-num.wts { color: var(--wts-color); }
+            .score-num.value { color: var(--value-color); }
+
+            /* --- RESPONSIVE --- */
+            @media (max-width: 700px) {
+              body { padding: 14px; }
+              .page { padding: 20px 14px; }
+              .main-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+              }
+              .stick-panel {
+                position: static;
+                order: -1;
+              }
+              .stick-container { width: 70px; height: 260px; }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="page">
+            <h1 class="page-title">The Value Stick</h1>
+            <p class="page-lead"></p>
+
+            <div class="main-grid">
+                <!-- LEFT: LEVERS + INSIGHT -->
+                <div class="controls-panel">
+                    <div class="lever-card">
+                        <div class="lever-header">
+                            <span class="lever-label"
+                                ><span class="dot wtp"></span> Willingness to
+                                Pay (WTP)</span
+                            >
+                            <span
+                                class="lever-value wtp"
+                                id="wtpDisplay"
+                                >50</span
+                            >
+                        </div>
+                        <div class="lever-description">
+                            How much customers value your product or service.
+                            Raise this by improving outcomes, speed, experience,
+                            or tailoring to their needs.
+                        </div>
+                        <input
+                            type="range"
+                            class="wtp-slider"
+                            id="wtpSlider"
+                            min="10"
+                            max="95"
+                            value="50"
+                            aria-label="Willingness to Pay: drag to set customer value from low to high"
+                        />
+                        <div class="lever-endpoints">
+                            <span>Low perceived value</span
+                            ><span>High perceived value</span>
+                        </div>
+                    </div>
+
+                    <div class="lever-card">
+                        <div class="lever-header">
+                            <span class="lever-label"
+                                ><span class="dot wts"></span> Willingness to
+                                Sell (WTS)</span
+                            >
+                            <span
+                                class="lever-value wts"
+                                id="wtsDisplay"
+                                >50</span
+                            >
+                        </div>
+                        <div class="lever-description">
+                            The lowest amount of money a supplier is willing to
+                            accept for materials or employees are willing to
+                            accept in exchange for labor. Lower this by making
+                            work easier, more meaningful, or better supported —
+                            not by asking people to accept less.
+                        </div>
+                        <input
+                            type="range"
+                            class="wts-slider"
+                            id="wtsSlider"
+                            min="10"
+                            max="95"
+                            value="50"
+                            aria-label="Willingness to Sell: drag to set operational cost from high to low"
+                        />
+                        <div class="lever-endpoints">
+                            <span>Easy &amp; efficient</span
+                            ><span>Difficult &amp; costly</span>
+                        </div>
+                    </div>
+
+                    <div
+                        class="insight-card"
+                        id="insightCard"
+                    >
+                        <div class="insight-title">
+                            Insight
+                        </div>
+                        <div
+                            class="insight-text"
+                            id="insightText"
+                        >
+                            Drag either lever to see how your strategic choices
+                            shift the value equation. The green zone in the
+                            stick represents the total value your organisation
+                            creates.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: VALUE STICK -->
+                <div class="stick-panel">
+                    <div class="stick-title">Value Stick</div>
+                    <div
+                        class="stick-container"
+                        role="img"
+                        aria-label="Value Stick showing WTP at top, WTS at bottom, and total value created in the green zone between them"
+                    >
+                        <div
+                            class="stick-wtp-zone"
+                            id="wtpZone"
+                        >
+                            <span class="stick-wtp-label">WTP</span>
+                        </div>
+                        <div
+                            class="stick-wts-zone"
+                            id="wtsZone"
+                        >
+                            <span class="stick-wts-label">WTS</span>
+                        </div>
+                        <div
+                            class="stick-value-zone"
+                            id="valueZone"
+                        >
+                            <span
+                                class="stick-value-number"
+                                id="valueNumber"
+                                >0</span
+                            >
+                            <span class="stick-value-tag">Value</span>
+                        </div>
+                    </div>
+
+                    <div class="score-summary">
+                        <div class="score-row">
+                            <span class="score-label"
+                                ><span
+                                    class="dot wtp"
+                                    style="background: var(--wtp-color);"
+                                ></span>
+                                WTP</span
+                            >
+                            <span
+                                class="score-num wtp"
+                                id="scoreWtp"
+                                >50</span
+                            >
+                        </div>
+                        <div class="score-row">
+                            <span class="score-label"
+                                ><span
+                                    class="dot wts"
+                                    style="background: var(--wts-color);"
+                                ></span>
+                                WTS</span
+                            >
+                            <span
+                                class="score-num wts"
+                                id="scoreWts"
+                                >50</span
+                            >
+                        </div>
+                        <div class="score-row">
+                            <span class="score-label"
+                                ><span
+                                    class="dot value"
+                                    style="background: var(--value-color);"
+                                ></span>
+                                Total Value</span
+                            >
+                            <span
+                                class="score-num value"
+                                id="scoreValue"
+                                >0</span
+                            >
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            (function () {
+              var wtpSlider = document.getElementById("wtpSlider");
+              var wtsSlider = document.getElementById("wtsSlider");
+              var wtpDisplay = document.getElementById("wtpDisplay");
+              var wtsDisplay = document.getElementById("wtsDisplay");
+              var insightText = document.getElementById("insightText");
+              var interactionStarted = false;
+
+              function notifyParent(type) {
+                if (window.parent === window) return;
+                window.parent.postMessage({ type: type }, window.location.origin);
+              }
+
+              var insights = {
+                highWtpLowWts: {
+                  title: "Durable Growth Zone",
+                  text: "<strong>This is the sweet spot.</strong> High customer value combined with efficient, sustainable operations. You're creating maximum value by delighting customers while keeping your team engaged and costs lean. This is where durable growth lives."
+                },
+                highWtpHighWts: {
+                  title: "High Value, High Cost",
+                  text: "<strong>You're delivering great outcomes — but at a high operational cost.</strong> This can work short-term, but margins are thin and your team may burn out. Consider: what processes could you simplify or automate to lower WTS without sacrificing the customer experience?"
+                },
+                lowWtpLowWts: {
+                  title: "Efficient but Undifferentiated",
+                  text: "<strong>Operations are lean, but customers see limited value.</strong> You're running efficiently but haven't given customers a compelling reason to choose you. Consider: what outcomes, features, or experiences would make your offering stand apart?"
+                },
+                lowWtpHighWts: {
+                  title: "Value Squeeze",
+                  text: "<strong>Low customer value and high delivery costs — the most difficult position.</strong> There's little room to grow because you're not creating enough value for anyone. The path forward: identify one quick win on either lever — even a small WTP gain or WTS reduction starts the flywheel."
+                },
+                balanced: {
+                  title: "Balanced — Room to Grow",
+                  text: "You're in a neutral position. <strong>The opportunity is to choose your growth lever.</strong> Will you lead by raising WTP (invest in customer outcomes) or by lowering WTS (invest in team efficiency and shared tooling)? Either direction creates value — the best strategies eventually do both."
+                }
+              };
+
+              function getInsightKey(wtp, wts) {
+                var high = 62;
+                var low = 38;
+
+                if (wtp >= high && wts <= low) return "highWtpLowWts";
+                if (wtp >= high && wts > low) return "highWtpHighWts";
+                if (wtp < high && wts <= low) return "lowWtpLowWts";
+                if (wtp <= low && wts >= high) return "lowWtpHighWts";
+                return "balanced";
+              }
+
+              function update() {
+                var wtp = parseInt(wtpSlider.value, 10);
+                var wts = parseInt(wtsSlider.value, 10);
+                var totalValue = wtp - wts;
+
+                wtpDisplay.textContent = wtp;
+                wtsDisplay.textContent = wts;
+
+                var wtpTop = 5 + ((100 - wtp) / 100) * 40;
+                var wtsBottom = 5 + ((100 - wts) / 100) * 40;
+
+                var wtpZoneEl = document.getElementById("wtpZone");
+                var wtsZoneEl = document.getElementById("wtsZone");
+                wtpZoneEl.style.height = wtpTop + "%";
+                wtsZoneEl.style.height = wtsBottom + "%";
+
+                var valueZone = document.getElementById("valueZone");
+                valueZone.style.top = wtpTop + "%";
+                valueZone.style.bottom = wtsBottom + "%";
+
+                document.getElementById("valueNumber").textContent = totalValue;
+                document.getElementById("scoreWtp").textContent = wtp;
+                document.getElementById("scoreWts").textContent = wts;
+                document.getElementById("scoreValue").textContent = totalValue;
+
+                var key = getInsightKey(wtp, wts);
+                var insight = insights[key];
+                var titleEl = document.querySelector(".insight-title");
+                titleEl.textContent = insight.title;
+                insightText.textContent = insight.text
+                  .replaceAll("<strong>", "")
+                  .replaceAll("</strong>", "");
+              }
+
+              function handleInput() {
+                update();
+                notifyParent("course:activity");
+                if (!interactionStarted) {
+                  interactionStarted = true;
+                  notifyParent("course:interactive-complete");
+                }
+              }
+
+              wtpSlider.addEventListener("input", handleInput);
+              wtsSlider.addEventListener("input", handleInput);
+
+              var style = document.createElement("style");
+              style.textContent = ".rise-block-app-heading { display: none !important; }";
+              document.head.appendChild(style);
+
+              update();
+            })();
+        </script>
+    </body>
+</html>

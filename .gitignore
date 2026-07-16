@@ -2,6 +2,7 @@
 .playwright-mcp/
 .tmp-*/
 context/
+learning-content/
 
 # Local visual-review captures
 gsx-*.png

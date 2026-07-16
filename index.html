@@ -7,8 +7,8 @@
     <meta name="color-scheme" content="dark" />
     <title>Cisco Leading Edge | GSX</title>
     <link rel="icon" href="visual-assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=20260715-7" />
-    <script src="app.js?v=20260715-7" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20260716-1" />
+    <script src="app.js?v=20260716-1" defer></script>
   </head>
   <body>
     <div class="kiosk-shell">
@@ -177,17 +177,26 @@
             <span aria-hidden="true">×</span>
           </button>
         </div>
-        <div class="video-placeholder" aria-label="Intro video placeholder">
-          <div class="video-placeholder__frame">
-            <div class="video-placeholder__orb" aria-hidden="true"></div>
-            <div class="video-placeholder__play" aria-hidden="true">
-              <span></span>
-            </div>
-            <div class="video-placeholder__caption">
-              <span class="status-chip">Placeholder</span>
-              <strong>Intro video</strong>
-              <span>16:9 media will appear here</span>
-            </div>
+        <div class="intro-video-shell">
+          <video
+            class="intro-video"
+            id="intro-video"
+            controls
+            playsinline
+            preload="metadata"
+            poster="media/leading-edge-gsx-intro-poster.jpg"
+            aria-describedby="intro-video-status"
+          >
+            <source src="media/leading-edge-gsx-intro.mp4" type="video/mp4" />
+            <!-- Add media/leading-edge-gsx-intro.vtt here as a captions track when approved. -->
+            Your browser does not support HTML5 video.
+          </video>
+          <div class="intro-video-meta">
+            <span class="status-chip">1 minute 18 seconds</span>
+            <p id="intro-video-status" role="status" aria-live="polite">
+              Press play when you are ready. Captions will be added when the approved file is
+              available.
+            </p>
           </div>
         </div>
       </dialog>

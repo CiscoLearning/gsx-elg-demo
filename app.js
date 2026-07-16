@@ -3,8 +3,8 @@
 
   const CONFIG = Object.freeze({
     idleTimeoutMs: 120_000,
-    introVideoUrl: null,
-    allowedCourseOrigins: new Set(),
+    introVideoUrl: "media/leading-edge-gsx-intro.mp4",
+    allowedCourseOrigins: new Set([window.location.origin]),
     personas: Object.freeze([
       Object.freeze({
         id: "individual-contributor",
@@ -13,7 +13,7 @@
         description:
           "Strengthen the habits, conversations, and decisions that help you lead through your everyday work.",
         image: "visual-assets/personas/individual-contributor.svg",
-        destination: null,
+        destination: "courses/individual-contributor/",
       }),
       Object.freeze({
         id: "people-leader",
@@ -40,7 +40,7 @@
         description:
           "Consider how direction, culture, and enterprise-wide choices come together to create lasting impact.",
         image: "visual-assets/personas/director.svg",
-        destination: null,
+        destination: "courses/director/",
       }),
     ]),
   });
@@ -74,6 +74,8 @@
   const routeStatus = document.querySelector("#route-status");
   const screenStatus = document.querySelector("#screen-status");
   const videoDialog = document.querySelector("#video-dialog");
+  const introVideo = document.querySelector("#intro-video");
+  const introVideoStatus = document.querySelector("#intro-video-status");
   const feedbackDialog = document.querySelector("#feedback-dialog");
   const dialogs = [videoDialog, feedbackDialog].filter(Boolean);
 
@@ -143,6 +145,19 @@
         dialog.close();
       }
     });
+  }
+
+  function resetIntroVideo() {
+    if (!introVideo) {
+      return;
+    }
+
+    introVideo.pause();
+    if (introVideo.readyState > HTMLMediaElement.HAVE_NOTHING) {
+      introVideo.currentTime = 0;
+    }
+    introVideoStatus.textContent =
+      "Press play when you are ready. Captions will be added when the approved file is available.";
   }
 
   function openDialog(dialog, announcement) {
@@ -281,8 +296,11 @@
     }
 
     try {
-      const url = new URL(persona.destination);
-      const isHttps = url.protocol === "https:";
+      const url = new URL(persona.destination, window.location.href);
+      const isLocalDevelopment =
+        url.origin === window.location.origin &&
+        (url.hostname === "127.0.0.1" || url.hostname === "localhost");
+      const isHttps = url.protocol === "https:" || isLocalDevelopment;
       const isAllowed = CONFIG.allowedCourseOrigins.has(url.origin);
       return isHttps && isAllowed ? url : null;
     } catch {
@@ -352,7 +370,7 @@
   function handleAction(action) {
     switch (action) {
       case "play-video":
-        openDialog(videoDialog, "Intro video placeholder displayed.");
+        openDialog(videoDialog, "GSX introduction video displayed.");
         break;
       case "leave-feedback":
         openFeedback(false);
@@ -428,6 +446,31 @@
     }
   }
 
+  function configureIntroVideo() {
+    if (!introVideo || !CONFIG.introVideoUrl) {
+      return;
+    }
+
+    const source = introVideo.querySelector("source");
+    if (source) {
+      source.src = new URL(CONFIG.introVideoUrl, window.location.href).href;
+      introVideo.load();
+    }
+
+    introVideo.addEventListener("play", resetIdleTimer);
+    introVideo.addEventListener("ended", () => {
+      introVideoStatus.textContent = "Video complete. Close this window to choose a persona.";
+      announce("GSX introduction video complete.");
+      resetIdleTimer();
+    });
+    introVideo.addEventListener("error", () => {
+      introVideoStatus.textContent =
+        "The introduction video could not load. Close this window and try again.";
+      announce("The GSX introduction video could not load.");
+    });
+    videoDialog?.addEventListener("close", resetIntroVideo);
+  }
+
   renderPersonaCards();
   document.addEventListener("click", handleClick);
   document.addEventListener("pointerdown", handlePointerDown, { passive: true });
@@ -442,6 +485,7 @@
   });
 
   showCompletionFromQuery();
+  configureIntroVideo();
   honorReducedMotion();
   resetIdleTimer();
 })();

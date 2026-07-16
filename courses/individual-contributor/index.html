@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0D274D" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self'; media-src 'self'; style-src 'self'; script-src 'self'; frame-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <title>Individual Contributor | Leading Edge</title>
+    <link rel="icon" href="../../visual-assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../shared/course.css?v=20260716-1" />
+    <script src="../shared/course.js?v=20260716-1" defer></script>
+  </head>
+  <body>
+    <div
+      class="course-shell"
+      data-course-shell
+      data-initial-step="video"
+      data-home-url="../../"
+      data-completion-url="../../?complete=individual-contributor"
+    >
+      <header class="course-header">
+        <div class="course-brand">
+          <img
+            class="course-brand__leading-edge"
+            src="../../visual-assets/Leading Edge_SVG_light.svg"
+            alt="Leading Edge"
+          />
+          <img
+            class="course-brand__partner"
+            src="../../visual-assets/Harvard Business Impact.png"
+            alt="In collaboration with Harvard Business Impact"
+          />
+        </div>
+        <a class="course-home-link" href="../../" data-action="return-home">
+          <span aria-hidden="true">←</span>
+          All personas
+        </a>
+      </header>
+
+      <main class="course-main">
+        <section
+          class="course-step"
+          data-course-step="video"
+          data-step-label="Value Stick introduction"
+          aria-labelledby="ic-video-title"
+        >
+          <div class="course-step__header">
+            <div>
+              <p class="course-eyebrow">Individual contributor · Educate</p>
+              <h1 id="ic-video-title">Create and capture value with the Value Stick</h1>
+            </div>
+            <p>
+              Start with Harvard’s Value Stick framework, then explore how customer value and
+              operational effort shape the value you create.
+            </p>
+          </div>
+
+          <div class="course-panel video-choice">
+            <div class="video-choice__icon" aria-hidden="true">▶</div>
+            <h2>Watch the Value Stick introduction</h2>
+            <p>
+              The video opens on Harvard Business Publishing and may require Cisco authentication
+              and event-network access. If it does not open, continue directly to the interactive.
+            </p>
+            <div class="course-actions">
+              <a
+                class="course-button course-button--external"
+                href="https://cisco.myhbp.org/hbpcollection/video/5365AV-VIF-ENG"
+                target="_blank"
+                rel="noopener noreferrer"
+                referrerpolicy="no-referrer"
+                data-external-learning
+              >
+                Watch HBP video
+                <span aria-hidden="true">↗</span>
+              </a>
+              <button
+                class="course-button course-button--quiet"
+                type="button"
+                data-action="show-step"
+                data-target-step="value-stick"
+              >
+                Continue without video
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <p class="course-support">
+              Return to this tab after the video, then choose Continue without video to keep going.
+            </p>
+          </div>
+        </section>
+
+        <section
+          class="course-step"
+          data-course-step="value-stick"
+          data-step-label="Value Stick interactive"
+          aria-labelledby="value-stick-title"
+          hidden
+        >
+          <div class="course-step__header">
+            <div>
+              <p class="course-eyebrow">Explore the framework</p>
+              <h1 id="value-stick-title">Move the value levers</h1>
+            </div>
+            <p>
+              Adjust willingness to pay and willingness to sell. Watch how each choice changes the
+              total value created.
+            </p>
+          </div>
+
+          <iframe
+            class="course-frame course-frame--value-stick"
+            src="interactive/value-stick.html"
+            title="Interactive Value Stick"
+            sandbox="allow-scripts"
+          ></iframe>
+
+          <div class="course-step__footer">
+            <p>Your slider choices remain in this browser session and are not stored or transmitted.</p>
+            <div class="course-actions">
+              <button
+                class="course-button course-button--quiet"
+                type="button"
+                data-action="show-step"
+                data-target-step="video"
+              >
+                <span aria-hidden="true">←</span>
+                Back to video
+              </button>
+              <button class="course-button" type="button" data-action="complete-course">
+                Finish experience
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <p class="course-status visually-hidden" id="course-status" role="status" aria-live="polite"></p>
+      </main>
+    </div>
+  </body>
+</html>
