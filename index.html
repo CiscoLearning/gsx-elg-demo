@@ -7,8 +7,8 @@
     <meta name="color-scheme" content="dark" />
     <title>Cisco Leading Edge | GSX</title>
     <link rel="icon" href="visual-assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=20260716-1" />
-    <script src="app.js?v=20260716-1" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20260717-2" />
+    <script src="app.js?v=20260717-2" defer></script>
   </head>
   <body>
     <div class="kiosk-shell">
@@ -219,8 +219,8 @@
             <p class="eyebrow" id="feedback-eyebrow">Share your perspective</p>
             <h1 id="feedback-title">Help shape what comes next.</h1>
             <p id="feedback-support">
-              Your feedback will help shape future leadership experiences. The final survey
-              will appear here once the feedback service is connected.
+              Use this quick survey to share what is working and what would make the experience
+              stronger.
             </p>
             <section
               class="completion-reflection"
@@ -245,6 +245,40 @@
             aria-label="Feedback form placeholder"
             novalidate
           >
+            <section
+              class="qualtrics-survey"
+              id="qualtrics-survey"
+              aria-labelledby="qualtrics-survey-title"
+              hidden
+            >
+              <div class="feedback-placeholder__header">
+                <div>
+                  <span class="status-chip">Survey</span>
+                  <h2 id="qualtrics-survey-title">Feedback survey</h2>
+                </div>
+                <span class="feedback-placeholder__time">About 1 minute</span>
+              </div>
+              <div class="qualtrics-survey__frame">
+                <iframe
+                  id="qualtrics-survey-frame"
+                  title="General feedback survey"
+                  src="about:blank"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                ></iframe>
+              </div>
+              <p class="qualtrics-survey__fallback">
+                If the survey does not load,
+                <a
+                  id="qualtrics-survey-link"
+                  href="https://ciscocx.qualtrics.com/jfe/form/SV_ebqub48tVxwyFLg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  open it in a new tab
+                </a>.
+              </p>
+            </section>
             <div id="feedback-form-content">
               <div class="feedback-placeholder__header">
                 <div>

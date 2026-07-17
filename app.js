@@ -4,6 +4,10 @@
   const CONFIG = Object.freeze({
     idleTimeoutMs: 120_000,
     introVideoUrl: "media/leading-edge-gsx-intro.mp4",
+    feedbackSurveys: Object.freeze({
+      general: "https://ciscocx.qualtrics.com/jfe/form/SV_ebqub48tVxwyFLg",
+      completion: "https://ciscocx.qualtrics.com/jfe/form/SV_5iGFbFto9ZIYKPk",
+    }),
     allowedCourseOrigins: new Set([window.location.origin]),
     personas: Object.freeze([
       Object.freeze({
@@ -71,6 +75,10 @@
   const feedbackNotesLabel = document.querySelector("#feedback-notes-label");
   const feedbackFormStatus = document.querySelector("#feedback-form-status");
   const feedbackSuccess = document.querySelector("#feedback-success");
+  const qualtricsSurvey = document.querySelector("#qualtrics-survey");
+  const qualtricsSurveyTitle = document.querySelector("#qualtrics-survey-title");
+  const qualtricsSurveyFrame = document.querySelector("#qualtrics-survey-frame");
+  const qualtricsSurveyLink = document.querySelector("#qualtrics-survey-link");
   const routeStatus = document.querySelector("#route-status");
   const screenStatus = document.querySelector("#screen-status");
   const videoDialog = document.querySelector("#video-dialog");
@@ -175,6 +183,22 @@
     feedbackFormContent.hidden = false;
     feedbackSuccess.hidden = true;
     feedbackFormStatus.textContent = "";
+    qualtricsSurvey.hidden = true;
+    qualtricsSurveyFrame.src = "about:blank";
+    qualtricsSurveyLink.href = CONFIG.feedbackSurveys.general;
+  }
+
+  function getFeedbackSurveyUrl(isCompletion) {
+    const url = new URL(
+      isCompletion ? CONFIG.feedbackSurveys.completion : CONFIG.feedbackSurveys.general,
+    );
+    url.searchParams.set("source", "gsx-kiosk");
+    url.searchParams.set("entry", isCompletion ? "completion" : "leave-feedback");
+    if (selectedPersona) {
+      url.searchParams.set("persona", selectedPersona.id);
+      url.searchParams.set("personaLabel", selectedPersona.label);
+    }
+    return url.href;
   }
 
   function configureFeedback(isCompletion) {
@@ -186,14 +210,23 @@
       isCompletion && selectedPersona
         ? `Thanks for exploring the ${selectedPersona.label} persona.`
         : "Help shape what comes next.";
+    feedbackSupport.textContent = isCompletion
+      ? ""
+      : "Use this quick survey to share what is working and what would make the experience stronger.";
     feedbackSupport.hidden = isCompletion;
     completionReflection.hidden = !isCompletion;
+    qualtricsSurvey.hidden = false;
+    feedbackFormContent.hidden = true;
     feedbackForm.setAttribute(
       "aria-label",
-      isCompletion ? "Leadership reflection form" : "Feedback form placeholder",
+      isCompletion ? "Post-learning Qualtrics survey" : "General Qualtrics feedback survey",
     );
+    qualtricsSurveyTitle.textContent = isCompletion ? "Post-learning survey" : "Feedback survey";
+    qualtricsSurveyFrame.title = isCompletion
+      ? "Post-learning feedback survey"
+      : "General feedback survey";
     feedbackFormBadge.textContent = isCompletion ? "Reflection" : "Placeholder";
-    feedbackFormTitle.textContent = isCompletion ? "Share your move" : "Share your feedback";
+    feedbackFormTitle.textContent = isCompletion ? "Post-learning survey" : "Share your feedback";
     feedbackNotesLabel.textContent = isCompletion
       ? "What leadership move will you make?"
       : "What should we know?";
@@ -201,7 +234,10 @@
     feedbackNotes.placeholder = isCompletion
       ? "I will..."
       : "Feedback form integration coming soon";
-    feedbackFields.disabled = !isCompletion;
+    feedbackFields.disabled = true;
+    const surveyUrl = getFeedbackSurveyUrl(isCompletion);
+    qualtricsSurveyFrame.src = surveyUrl;
+    qualtricsSurveyLink.href = surveyUrl;
   }
 
   function openFeedback(isCompletion = false) {
@@ -210,7 +246,7 @@
       feedbackDialog,
       isCompletion
         ? "Completion reflection and feedback displayed."
-        : "Feedback placeholder displayed.",
+        : "General feedback survey displayed.",
     );
   }
 

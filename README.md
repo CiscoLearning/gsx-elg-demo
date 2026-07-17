@@ -21,9 +21,8 @@ Then open `http://127.0.0.1:4173`.
 4. Curated learning experiences for Individual Contributor and Director
 5. Home action or automatic reset to the journey after two minutes of inactivity
 
-The current prototype does not submit data, authenticate users, load analytics, or require an
-LMS. The Individual Contributor experience optionally opens a fixed Harvard Business Publishing
-video URL, which may require Cisco authentication.
+The current prototype does not authenticate users, load analytics, or require an LMS. Feedback
+responses submit directly to the configured public Qualtrics survey links.
 
 ## Connect the final content
 
@@ -45,7 +44,7 @@ The kiosk uses selected assets from the supplied Articulate Rise SCORM exports r
 deploying the complete courses:
 
 - Individual Contributor: `courses/individual-contributor/`
-  - Fixed HBP Value Stick video link with an explicit skip path
+  - Bundled Harvard Value Stick video at `media/Strategy_ A Plan to Create Value.mp4`
   - Self-contained Value Stick slider extracted from the Customer Orientation lesson
   - Completion returns to `?complete=individual-contributor`
 - Director: `courses/director/`
@@ -69,20 +68,23 @@ Localhost HTTP is accepted only for local development.
 
 ### Feedback
 
-The journey-home feedback form remains a disabled placeholder. After a course-completion return,
-the reflection form accepts a leadership move and usefulness rating, validates both fields, and
-shows an on-screen confirmation. Responses remain in memory only long enough to complete that
-interaction and are not stored or transmitted. Connect an approved Cisco survey service later
-without placing credentials or tokens in this static application.
+The journey-home feedback panel embeds the configured general Qualtrics survey. After a
+course-completion return, the same panel embeds the configured post-learning Qualtrics survey and
+passes non-sensitive persona context through URL parameters. Fallback links open the active survey
+in a new tab if browser or tenant settings block iframe embedding. Do not place Qualtrics API
+credentials or tokens in this static application.
+
+- General feedback survey: `SV_ebqub48tVxwyFLg`
+- Post-learning survey: `SV_5iGFbFto9ZIYKPk`
 
 ## Kiosk deployment assumptions
 
 - Host the shell and curated learning assets on a Cisco-accessible HTTPS server.
 - Configure Webex Board kiosk mode to auto-launch the shell URL and provide browser fullscreen.
-- Keep the shell, completion-return, and HBP URLs on the firewall allowlist.
+- Keep the shell, completion-return, and Qualtrics survey URLs on the firewall allowlist.
 - Test the real device at 1920×1080 before GSX, including touch input and idle reset.
-- Verify that the Webex Board browser permits the HBP link to open and has an authenticated Cisco
-  session. The Value Stick remains available if the video cannot open.
+- Verify that the Webex Board browser permits Qualtrics iframe embedding. The fallback links remain
+  available if the surveys cannot load inline.
 
 The HTML intentionally does not disable browser zoom; kiosk-level controls should provide the
 fixed full-screen presentation without removing accessibility features.

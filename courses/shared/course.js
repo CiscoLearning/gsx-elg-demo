@@ -50,6 +50,98 @@
     videos.forEach((video) => video.pause());
   }
 
+  function formatTime(seconds) {
+    if (!Number.isFinite(seconds) || seconds < 0) {
+      return "--:--";
+    }
+
+    const wholeSeconds = Math.floor(seconds);
+    const minutes = Math.floor(wholeSeconds / 60);
+    const remainder = String(wholeSeconds % 60).padStart(2, "0");
+    return `${minutes}:${remainder}`;
+  }
+
+  function configureSeekControls(video, index) {
+    const controls = document.createElement("div");
+    controls.className = "course-video-seek";
+    controls.setAttribute("aria-label", "Video seek controls");
+
+    const backButton = document.createElement("button");
+    backButton.className = "course-video-seek__button";
+    backButton.type = "button";
+    backButton.textContent = "−15s";
+    backButton.setAttribute("aria-label", "Skip back 15 seconds");
+
+    const scrubber = document.createElement("input");
+    scrubber.className = "course-video-seek__range";
+    scrubber.id = `course-video-position-${index}`;
+    scrubber.type = "range";
+    scrubber.min = "0";
+    scrubber.max = "1000";
+    scrubber.step = "1";
+    scrubber.value = "0";
+    scrubber.disabled = true;
+    scrubber.setAttribute("aria-label", "Video position");
+
+    const time = document.createElement("output");
+    time.className = "course-video-seek__time";
+    time.htmlFor = scrubber.id;
+    time.textContent = "0:00 / --:--";
+
+    const forwardButton = document.createElement("button");
+    forwardButton.className = "course-video-seek__button";
+    forwardButton.type = "button";
+    forwardButton.textContent = "+15s";
+    forwardButton.setAttribute("aria-label", "Skip forward 15 seconds");
+
+    controls.append(backButton, scrubber, time, forwardButton);
+    video.insertAdjacentElement("afterend", controls);
+
+    function syncControls() {
+      const hasDuration = Number.isFinite(video.duration) && video.duration > 0;
+      scrubber.disabled = !hasDuration;
+      scrubber.value = hasDuration
+        ? String(Math.round((video.currentTime / video.duration) * 1000))
+        : "0";
+      scrubber.setAttribute(
+        "aria-valuetext",
+        `${formatTime(video.currentTime)} of ${formatTime(video.duration)}`,
+      );
+      time.textContent = `${formatTime(video.currentTime)} / ${formatTime(video.duration)}`;
+    }
+
+    function skipBy(seconds) {
+      if (video.readyState < HTMLMediaElement.HAVE_METADATA) {
+        return;
+      }
+
+      const targetTime = Math.max(video.currentTime + seconds, 0);
+      video.currentTime = Number.isFinite(video.duration)
+        ? Math.min(targetTime, video.duration)
+        : targetTime;
+      syncControls();
+      resetIdleTimer();
+      announce(seconds > 0 ? "Skipped forward 15 seconds." : "Skipped back 15 seconds.");
+    }
+
+    backButton.addEventListener("click", () => skipBy(-15));
+    forwardButton.addEventListener("click", () => skipBy(15));
+    scrubber.addEventListener("input", () => {
+      if (!Number.isFinite(video.duration) || video.duration <= 0) {
+        return;
+      }
+
+      video.currentTime = (Number(scrubber.value) / 1000) * video.duration;
+      syncControls();
+      resetIdleTimer();
+    });
+
+    video.addEventListener("loadedmetadata", syncControls);
+    video.addEventListener("durationchange", syncControls);
+    video.addEventListener("timeupdate", syncControls);
+    syncControls();
+  }
+
   function focusStep(step) {
     const heading = step.querySelector("h1, h2");
     if (!heading) {
@@ -123,10 +215,6 @@
       return;
     }
 
-    const externalLink = event.target.closest("[data-external-learning]");
-    if (externalLink) {
-      announce("The Harvard Business Publishing video opened in a new tab.");
-    }
   }
 
   function handleFrameMessage(event) {
@@ -146,7 +234,8 @@
   }
 
   function configureMedia() {
-    videos.forEach((video) => {
+    videos.forEach((video, index) => {
+      configureSeekControls(video, index);
       video.addEventListener("play", resetIdleTimer);
       video.addEventListener("ended", () => {
         resetIdleTimer();
