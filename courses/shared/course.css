@@ -284,60 +284,6 @@ button {
   object-fit: contain;
 }
 
-.course-video-seek {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: auto minmax(140px, 1fr) auto auto;
-  align-items: center;
-  gap: var(--space-3);
-  margin-top: var(--space-3);
-}
-
-.course-video-seek__button {
-  min-width: 64px;
-  min-height: 48px;
-  padding: 0 var(--space-4);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--white);
-  font-weight: 700;
-}
-
-.course-video-seek__button:hover {
-  border-color: var(--sky-blue);
-  background: rgba(0, 188, 235, 0.14);
-}
-
-.course-video-seek__range {
-  width: 100%;
-  min-height: 44px;
-  accent-color: var(--sky-blue);
-  cursor: pointer;
-}
-
-.course-video-seek__range:disabled {
-  cursor: wait;
-  opacity: 0.5;
-}
-
-.course-video-seek__time {
-  min-width: 92px;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 0.82rem;
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-  white-space: nowrap;
-}
-
-.course-video-seek__button:focus-visible,
-.course-video-seek__range:focus-visible {
-  outline: 3px solid var(--white);
-  outline-offset: 3px;
-  box-shadow: 0 0 0 6px rgba(0, 188, 235, 0.5);
-}
-
 .course-video-note,
 .course-support {
   position: relative;
@@ -570,17 +516,6 @@ button {
   .course-step__footer .course-actions,
   .course-button {
     width: 100%;
-  }
-
-  .course-video-seek {
-    grid-template-columns: auto 1fr auto;
-  }
-
-  .course-video-seek__time {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    justify-self: center;
-    text-align: center;
   }
 
 }
