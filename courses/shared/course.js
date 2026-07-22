@@ -15,6 +15,7 @@
 
   let activeStep = shell?.dataset.initialStep || steps.keys().next().value;
   let idleTimer = null;
+  let autoplayTimer = null;
 
   function announce(message) {
     if (!status) {
@@ -50,6 +51,46 @@
     videos.forEach((video) => video.pause());
   }
 
+  function cancelScheduledAutoplay() {
+    window.clearTimeout(autoplayTimer);
+    autoplayTimer = null;
+  }
+
+  function playVideo(video) {
+    // Browsers block unmuted autoplay without a user gesture. Attempt sound-on
+    // playback first, then fall back to muted so the intro still starts.
+    const attempt = video.play();
+    if (attempt && typeof attempt.catch === "function") {
+      attempt.catch(() => {
+        video.muted = true;
+        const mutedAttempt = video.play();
+        if (mutedAttempt && typeof mutedAttempt.catch === "function") {
+          mutedAttempt.catch(() => {});
+        }
+      });
+    }
+  }
+
+  function scheduleAutoplay(step) {
+    cancelScheduledAutoplay();
+    const delay = Number.parseInt(step.dataset.autoplayDelay || "", 10);
+    if (!Number.isFinite(delay)) {
+      return;
+    }
+
+    const video = step.querySelector("video");
+    if (!video) {
+      return;
+    }
+
+    autoplayTimer = window.setTimeout(() => {
+      autoplayTimer = null;
+      if (!step.hidden) {
+        playVideo(video);
+      }
+    }, delay);
+  }
+
   function focusStep(step) {
     const heading = step.querySelector("h1, h2");
     if (!heading) {
@@ -68,6 +109,7 @@
     }
 
     pauseVideos();
+    cancelScheduledAutoplay();
     steps.forEach((step, stepName) => {
       const isTarget = stepName === name;
       step.hidden = !isTarget;
@@ -79,6 +121,7 @@
     window.scrollTo({ top: 0, behavior: "auto" });
     window.requestAnimationFrame(() => focusStep(target));
     announce(`${target.dataset.stepLabel || name} displayed.`);
+    scheduleAutoplay(target);
   }
 
   function resetIdleTimer() {
@@ -106,10 +149,19 @@
         pauseVideos();
         navigateLocal(shell.dataset.completionUrl);
         break;
-      case "return-home":
+      case "return-home": {
         pauseVideos();
-        navigateLocal(shell.dataset.homeUrl);
+        const homeUrl = getSafeLocalUrl(shell.dataset.homeUrl);
+        if (homeUrl) {
+          // Signal the landing page to open the persona grid directly
+          // instead of restarting the inactivity intro loop.
+          homeUrl.searchParams.set("view", "personas");
+          window.location.assign(homeUrl.href);
+        } else {
+          navigateLocal(shell.dataset.homeUrl);
+        }
         break;
+      }
       default:
         break;
     }
@@ -173,6 +225,7 @@
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
       window.clearTimeout(idleTimer);
+      cancelScheduledAutoplay();
     } else {
       resetIdleTimer();
     }

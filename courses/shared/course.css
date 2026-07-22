@@ -162,6 +162,13 @@ button {
   box-shadow: 0 0 0 6px rgba(0, 188, 235, 0.5);
 }
 
+/* Headings receive programmatic focus so keyboard and screen-reader users land
+   in the right place. Hide that outline for mouse/touch focus while still
+   showing it for genuine keyboard navigation (:focus-visible). */
+[tabindex="-1"]:focus:not(:focus-visible) {
+  outline: none;
+}
+
 .course-button--quiet {
   color: var(--white);
   border-color: rgba(255, 255, 255, 0.22);

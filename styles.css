@@ -209,6 +209,13 @@ h2 {
   box-shadow: 0 0 0 6px rgba(0, 188, 235, 0.5);
 }
 
+/* Headings/regions receive programmatic focus so keyboard and screen-reader
+   users land in the right place. Hide that outline for mouse/touch focus while
+   still showing it for genuine keyboard navigation (:focus-visible). */
+[tabindex="-1"]:focus:not(:focus-visible) {
+  outline: none;
+}
+
 .button--primary {
   color: var(--cisco-midnight-blue);
   background: var(--cisco-sky-blue);
@@ -627,22 +634,29 @@ h2 {
 }
 
 .journey-route__shadow {
-  stroke: rgba(0, 0, 0, 0.24);
-  stroke-width: 28;
-  transform: translateY(8px);
-  filter: blur(8px);
+  stroke: rgba(0, 0, 0, 0.26);
+  stroke-width: 38;
+  transform: translateY(9px);
+  filter: blur(9px);
 }
 
 .journey-route__base {
-  stroke: rgba(255, 255, 255, 0.24);
-  stroke-width: 12;
+  stroke: rgba(255, 255, 255, 0.26);
+  stroke-width: 20;
 }
 
 .journey-route__flow {
   stroke: url("#route-gradient");
-  stroke-width: 5;
+  stroke-width: 11;
   stroke-linecap: round;
-  stroke-dasharray: 28 24;
+  stroke-dasharray: 30 34;
+  animation: routeFlow 1.15s linear infinite;
+}
+
+@keyframes routeFlow {
+  to {
+    stroke-dashoffset: -64;
+  }
 }
 
 .persona-grid {
@@ -941,6 +955,188 @@ h2 {
   margin: 20px 0 0;
   color: var(--cisco-sky-blue);
   font-size: 0.9rem;
+}
+
+/* Attract / hero */
+
+.attract {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  display: grid;
+  align-items: center;
+  padding:
+    clamp(118px, 11vh, 136px)
+    clamp(56px, 5vw, 96px)
+    clamp(28px, 3.4vh, 46px);
+  background:
+    linear-gradient(90deg, rgba(13, 39, 77, 0.5), rgba(13, 39, 77, 0.08)),
+    url("visual-assets/Edge Up BG 2.webp") center / cover no-repeat,
+    var(--cisco-midnight-blue);
+  opacity: 1;
+  transition: opacity 620ms var(--ease-cisco);
+  will-change: opacity;
+}
+
+.attract.is-collapsing {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.attract__stage {
+  display: grid;
+  width: min(1600px, 100%);
+  height: min(72vh, 760px);
+  grid-template-columns: 2fr 1fr;
+  gap: clamp(20px, 2vw, 40px);
+  margin: 0 auto;
+  transform-origin: top left;
+  transition: transform 620ms var(--ease-cisco);
+  will-change: transform;
+}
+
+.attract__video-wrap {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: clamp(22px, 2.1vw, 36px);
+  background: var(--cisco-midnight-blue);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 30px 90px rgba(0, 0, 0, 0.42),
+    0 0 60px rgba(0, 188, 235, 0.14);
+}
+
+.attract__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--cisco-midnight-blue);
+  object-fit: contain;
+}
+
+.attract__enter {
+  position: relative;
+  display: grid;
+  align-content: center;
+  overflow: hidden;
+  padding: clamp(24px, 2.4vw, 44px);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: clamp(22px, 2.1vw, 36px);
+  background:
+    linear-gradient(160deg, rgba(30, 68, 113, 0.9), rgba(13, 39, 77, 0.96)),
+    var(--cisco-midnight-blue);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 28px 70px rgba(13, 39, 77, 0.5);
+  color: var(--white);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    border-color 220ms var(--ease-cisco),
+    transform 220ms var(--ease-cisco),
+    box-shadow 220ms var(--ease-cisco);
+  animation: attractPulse 3.6s var(--ease-cisco) infinite;
+}
+
+.attract__enter:hover {
+  border-color: var(--cisco-sky-blue);
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 46px rgba(0, 188, 235, 0.3),
+    0 28px 70px rgba(13, 39, 77, 0.5);
+}
+
+.attract__enter:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.attract__enter-pulse {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border: 1px solid rgba(0, 188, 235, 0.5);
+  border-radius: inherit;
+  opacity: 0;
+  animation: attractRing 3.6s var(--ease-cisco) infinite;
+  pointer-events: none;
+}
+
+.attract__enter-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: start;
+  gap: clamp(10px, 1vw, 16px);
+}
+
+.attract__enter .eyebrow {
+  margin: 0;
+}
+
+.attract__enter-title {
+  font-size: clamp(1.7rem, 2.4vw, 2.9rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+.attract__enter-sub {
+  max-width: 24ch;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: clamp(0.98rem, 1.05vw, 1.2rem);
+  line-height: 1.4;
+}
+
+.attract__enter-cue {
+  display: inline-grid;
+  width: clamp(56px, 4vw, 68px);
+  aspect-ratio: 1;
+  place-items: center;
+  margin-top: clamp(6px, 0.8vw, 12px);
+  border-radius: 50%;
+  background: var(--cisco-sky-blue);
+  box-shadow: 0 0 30px rgba(0, 188, 235, 0.4);
+}
+
+.attract__enter-arrow {
+  color: var(--cisco-midnight-blue);
+  font-size: 1.6rem;
+  font-weight: 700;
+  transition: transform 180ms var(--ease-cisco);
+}
+
+.attract__enter:hover .attract__enter-arrow {
+  transform: translateX(4px);
+}
+
+@keyframes attractPulse {
+  0%,
+  100% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      0 28px 70px rgba(13, 39, 77, 0.5),
+      0 0 0 rgba(0, 188, 235, 0);
+  }
+  50% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 28px 70px rgba(13, 39, 77, 0.5),
+      0 0 44px rgba(0, 188, 235, 0.26);
+  }
+}
+
+@keyframes attractRing {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.992);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.006);
+  }
 }
 
 /* Home overlays */
@@ -1477,6 +1673,19 @@ h2 {
     min-height: 92px;
   }
 
+  .attract {
+    padding: 98px 38px 20px;
+  }
+
+  .attract__stage {
+    height: min(74vh, 620px);
+    gap: 18px;
+  }
+
+  .attract__enter-title {
+    font-size: clamp(1.4rem, 2.2vw, 2.2rem);
+  }
+
   .experience-dialog {
     width: min(1160px, calc(100vw - 56px));
     max-height: calc(100vh - 40px);
@@ -1563,6 +1772,20 @@ h2 {
   .persona-grid {
     position: relative;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .attract {
+    align-items: stretch;
+  }
+
+  .attract__stage {
+    height: auto;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .attract__video-wrap {
+    aspect-ratio: 16 / 9;
   }
 
   .persona-card:nth-child(n) {

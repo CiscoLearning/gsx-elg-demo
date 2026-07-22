@@ -3,6 +3,7 @@
 
   const CONFIG = Object.freeze({
     idleTimeoutMs: 120_000,
+    attractLoopPauseMs: 5_000,
     introVideoUrl: "media/leading-edge-gsx-intro.mp4",
     feedbackSurveys: Object.freeze({
       general: "https://ciscocx.qualtrics.com/jfe/form/SV_ebqub48tVxwyFLg",
@@ -12,7 +13,7 @@
     personas: Object.freeze([
       Object.freeze({
         id: "individual-contributor",
-        label: "Individual contributor",
+        label: "Individual Contributor",
         prompt: "Create and capture value with the Value Stick",
         description:
           "Strengthen the habits, conversations, and decisions that help you lead through your everyday work.",
@@ -21,7 +22,7 @@
       }),
       Object.freeze({
         id: "people-leader",
-        label: "People leader",
+        label: "People Leader",
         prompt: "Build decision discipline with data, creativity, and strategy",
         description:
           "Explore practical ways to coach, align, and support a team through change and opportunity.",
@@ -30,7 +31,7 @@
       }),
       Object.freeze({
         id: "aspiring-director",
-        label: "Aspiring director",
+        label: "Aspiring Director",
         prompt: "Lead across the system and deliver through leaders",
         description:
           "Practice connecting priorities, influencing across teams, and leading beyond your immediate scope.",
@@ -86,11 +87,20 @@
   const introVideoStatus = document.querySelector("#intro-video-status");
   const feedbackDialog = document.querySelector("#feedback-dialog");
   const dialogs = [videoDialog, feedbackDialog].filter(Boolean);
+  const experienceEl = document.querySelector("#experience");
+  const attract = document.querySelector("#attract");
+  const attractStage = document.querySelector("#attract-stage");
+  const attractVideo = document.querySelector("#attract-video");
+  const videoShortcut = document.querySelector(".journey-shortcut--video");
 
   let activeScreen = "journey";
   let selectedPersona = null;
   let completionFeedbackActive = false;
   let idleTimer = null;
+  let attractActive = false;
+  let attractTransitionTimer = null;
+  let attractLoopTimer = null;
+  let attractAudioBlocked = false;
 
   function createElement(tagName, className, text) {
     const element = document.createElement(tagName);
@@ -132,7 +142,7 @@
         createElement("span", null, "→"),
       );
 
-      copy.append(prompt, label, cue);
+      copy.append(label, prompt, cue);
       button.append(pulse, visual, copy);
       fragment.append(button);
     });
@@ -390,21 +400,18 @@
   function resetIdleTimer() {
     window.clearTimeout(idleTimer);
     idleTimer = window.setTimeout(() => {
-      const hasOpenDialog = dialogs.some((dialog) => dialog.open);
-      if (activeScreen !== "journey" || hasOpenDialog) {
-        selectedPersona = null;
-        removeCompletionQuery();
-        closeDialogs();
-        showScreen("journey", {
-          focus: false,
-          announce: "The kiosk reset to all leadership personas after inactivity.",
-        });
+      if (attractActive) {
+        return;
       }
+      goToAttract();
     }, CONFIG.idleTimeoutMs);
   }
 
   function handleAction(action) {
     switch (action) {
+      case "enter-experience":
+        exitAttract();
+        break;
       case "play-video":
         openDialog(videoDialog, "GSX introduction video displayed.");
         break;
@@ -462,12 +469,13 @@
     showScreen("journey", { focus: false });
 
     if (!persona) {
-      return;
+      return false;
     }
 
     updatePersonaPreview(persona);
     openFeedback(true);
     announce(`${persona.label} learning experience completed. Reflection and feedback displayed.`);
+    return true;
   }
 
   function honorReducedMotion() {
@@ -507,6 +515,199 @@
     videoDialog?.addEventListener("close", resetIntroVideo);
   }
 
+  function playAttractVideo() {
+    if (!attractVideo) {
+      return;
+    }
+
+    window.clearTimeout(attractLoopTimer);
+
+    try {
+      attractVideo.currentTime = 0;
+    } catch {
+      /* readyState may be too low to seek yet */
+    }
+
+    // Prefer playing with sound. If the browser blocks autoplay-with-audio,
+    // fall back to a muted loop so the video still runs on the board.
+    attractVideo.muted = attractAudioBlocked;
+    const played = attractVideo.play();
+    if (played && typeof played.catch === "function") {
+      played.catch(() => {
+        attractAudioBlocked = true;
+        attractVideo.muted = true;
+        attractVideo.play().catch(() => {
+          /* Poster remains visible until a user gesture allows playback. */
+        });
+      });
+    }
+  }
+
+  function pauseAttractVideo() {
+    window.clearTimeout(attractLoopTimer);
+    if (attractVideo) {
+      attractVideo.pause();
+    }
+  }
+
+  function enableAttractAudio() {
+    if (!attractVideo || !attractAudioBlocked) {
+      return;
+    }
+
+    attractAudioBlocked = false;
+    if (attractActive) {
+      attractVideo.muted = false;
+      attractVideo.play().catch(() => {
+        /* Keep looping muted if the gesture still is not enough. */
+      });
+    }
+  }
+
+  function getCollapseTransform() {
+    if (!attractStage || !videoShortcut) {
+      return null;
+    }
+
+    const previous = attractStage.style.transform;
+    attractStage.style.transform = "none";
+    const start = attractStage.getBoundingClientRect();
+    attractStage.style.transform = previous;
+    const target = videoShortcut.getBoundingClientRect();
+
+    if (!start.width || !start.height) {
+      return null;
+    }
+
+    const scale = Math.min(target.width / start.width, target.height / start.height);
+    const translateX = target.left - start.left;
+    const translateY = target.top - start.top;
+    return `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+  }
+
+  function finalizeAttractTransition(callback) {
+    window.clearTimeout(attractTransitionTimer);
+    let done = false;
+    const finish = () => {
+      if (done) {
+        return;
+      }
+      done = true;
+      attract.removeEventListener("transitionend", onEnd);
+      callback();
+    };
+    const onEnd = (event) => {
+      if (event.target === attract && event.propertyName === "opacity") {
+        finish();
+      }
+    };
+    attract.addEventListener("transitionend", onEnd);
+    attractTransitionTimer = window.setTimeout(finish, 720);
+  }
+
+  function enterAttract({ animate = true } = {}) {
+    if (!attract) {
+      return;
+    }
+
+    attractActive = true;
+    shell.dataset.attract = "true";
+    if (experienceEl) {
+      experienceEl.inert = true;
+    }
+
+    window.clearTimeout(attractTransitionTimer);
+    attract.hidden = false;
+    playAttractVideo();
+
+    if (!animate) {
+      attract.classList.remove("is-collapsing");
+      attractStage.style.transition = "";
+      attractStage.style.transform = "";
+      return;
+    }
+
+    const collapsed = getCollapseTransform();
+    attractStage.style.transition = "none";
+    attract.classList.add("is-collapsing");
+    if (collapsed) {
+      attractStage.style.transform = collapsed;
+    }
+    // Force reflow so the starting (collapsed) state is committed before animating.
+    void attractStage.offsetWidth;
+    attractStage.style.transition = "";
+    attract.classList.remove("is-collapsing");
+    attractStage.style.transform = "";
+  }
+
+  function exitAttract() {
+    if (!attract || !attractActive) {
+      return;
+    }
+
+    attractActive = false;
+    shell.dataset.attract = "false";
+    if (experienceEl) {
+      experienceEl.inert = false;
+    }
+
+    const collapsed = getCollapseTransform();
+    attractStage.style.transition = "";
+    if (collapsed) {
+      attractStage.style.transform = collapsed;
+    }
+    attract.classList.add("is-collapsing");
+
+    finalizeAttractTransition(() => {
+      attract.hidden = true;
+      attract.classList.remove("is-collapsing");
+      attractStage.style.transform = "";
+      pauseAttractVideo();
+    });
+
+    const journeyScreen = screenByName.get("journey");
+    if (journeyScreen) {
+      window.requestAnimationFrame(() => focusScreenHeading(journeyScreen));
+    }
+    announce("Entering the Leading Edge experience. Choose your persona.");
+    resetIdleTimer();
+  }
+
+  function goToAttract() {
+    selectedPersona = null;
+    removeCompletionQuery();
+    closeDialogs();
+    showScreen("journey", { focus: false });
+    enterAttract({ animate: true });
+    announce("Returned to the Leading Edge welcome loop after inactivity.");
+  }
+
+  function configureAttract() {
+    if (!attractVideo) {
+      return;
+    }
+
+    attractVideo.addEventListener("ended", () => {
+      if (!attractActive) {
+        return;
+      }
+      window.clearTimeout(attractLoopTimer);
+      attractLoopTimer = window.setTimeout(() => {
+        if (attractActive) {
+          playAttractVideo();
+        }
+      }, CONFIG.attractLoopPauseMs);
+    });
+
+    attractVideo.addEventListener("error", () => {
+      announce("The welcome video could not load.");
+    });
+
+    // If the browser blocked audio on load, unmute on the first user gesture.
+    document.addEventListener("pointerdown", enableAttractAudio, { passive: true });
+    document.addEventListener("keydown", enableAttractAudio);
+  }
+
   renderPersonaCards();
   document.addEventListener("click", handleClick);
   document.addEventListener("pointerdown", handlePointerDown, { passive: true });
@@ -520,8 +721,35 @@
     removeCompletionQuery();
   });
 
-  showCompletionFromQuery();
+  function consumePersonasView() {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("view") !== "personas") {
+      return false;
+    }
+
+    url.searchParams.delete("view");
+    window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+    return true;
+  }
+
+  const requestedPersonas = consumePersonasView();
+  const startedInCompletion = showCompletionFromQuery();
   configureIntroVideo();
+  configureAttract();
   honorReducedMotion();
+  if (!startedInCompletion && !requestedPersonas) {
+    enterAttract({ animate: false });
+  } else {
+    // Arriving on the persona grid or completion screen: the intro video must
+    // stay silent and paused until attract (inactivity) mode is entered.
+    pauseAttractVideo();
+    if (requestedPersonas && !startedInCompletion) {
+      const journeyScreen = screenByName.get("journey");
+      if (journeyScreen) {
+        window.requestAnimationFrame(() => focusScreenHeading(journeyScreen));
+      }
+      announce("All leadership personas displayed.");
+    }
+  }
   resetIdleTimer();
 })();

@@ -7,8 +7,8 @@
     <meta name="color-scheme" content="dark" />
     <title>Cisco Leading Edge | GSX</title>
     <link rel="icon" href="visual-assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=20260717-2" />
-    <script src="app.js?v=20260717-2" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20260722-8" />
+    <script src="app.js?v=20260722-8" defer></script>
   </head>
   <body>
     <div class="kiosk-shell">
@@ -74,15 +74,15 @@
               </defs>
               <path
                 class="journey-route__shadow"
-                d="M 150 54 L 150 260 C 150 360 190 488 260 488 S 410 276 550 308 S 720 544 860 488 S 1040 246 1180 300 C 1320 350 1475 430 1475 560 L 1475 766"
+                d="M 150 40 L 150 200 C 150 336 232 476 352 476 S 566 316 688 358 S 866 566 986 502 S 1166 276 1286 330 S 1444 520 1475 560 L 1475 772"
               />
               <path
                 class="journey-route__base"
-                d="M 150 54 L 150 260 C 150 360 190 488 260 488 S 410 276 550 308 S 720 544 860 488 S 1040 246 1180 300 C 1320 350 1475 430 1475 560 L 1475 766"
+                d="M 150 40 L 150 200 C 150 336 232 476 352 476 S 566 316 688 358 S 866 566 986 502 S 1166 276 1286 330 S 1444 520 1475 560 L 1475 772"
               />
               <path
                 class="journey-route__flow"
-                d="M 150 54 L 150 260 C 150 360 190 488 260 488 S 410 276 550 308 S 720 544 860 488 S 1040 246 1180 300 C 1320 350 1475 430 1475 560 L 1475 766"
+                d="M 150 40 L 150 200 C 150 336 232 476 352 476 S 566 316 688 358 S 866 566 986 502 S 1166 276 1286 330 S 1444 520 1475 560 L 1475 772"
               />
             </svg>
 
@@ -111,52 +111,107 @@
           </div>
         </section>
 
-        <section
-          class="screen screen--persona"
-          data-screen="persona"
-          aria-labelledby="persona-title"
-          hidden
-        >
-          <button class="back-button" type="button" data-action="back-to-journey">
-            <span aria-hidden="true">←</span>
-            All personas
-          </button>
+      </main>
 
-          <div class="persona-preview">
-            <div class="persona-preview__art">
-              <div class="persona-preview__halo" aria-hidden="true"></div>
-              <img id="persona-image" src="" alt="" />
-            </div>
-            <div class="persona-preview__copy">
-              <p class="eyebrow">Your selected persona</p>
-              <h1 id="persona-title"></h1>
-              <p id="persona-description"></p>
-              <div class="placeholder-panel">
-                <span class="status-chip">Demo placeholder</span>
-                <strong>Articulate learning experience</strong>
-                <span>
-                  This panel will hand off to the configured course URL in the final kiosk.
-                </span>
+      <div class="persona-overlay" id="persona-overlay" hidden aria-hidden="true">
+        <button
+          class="persona-overlay__scrim"
+          type="button"
+          data-action="close-persona"
+          aria-label="Close persona and return to all personas"
+          tabindex="-1"
+        ></button>
+        <div
+          class="persona-overlay__stage"
+          id="persona-overlay-stage"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="persona-title"
+        >
+          <div class="persona-overlay__bar">
+            <button class="back-button" type="button" data-action="close-persona">
+              <span aria-hidden="true">←</span>
+              All personas
+            </button>
+          </div>
+
+          <iframe
+            class="persona-overlay__frame"
+            id="persona-overlay-frame"
+            title="Persona learning experience"
+            src="about:blank"
+            allow="autoplay; fullscreen"
+            hidden
+          ></iframe>
+
+          <div class="persona-overlay__panel" id="persona-overlay-panel" hidden>
+            <div class="persona-preview">
+              <div class="persona-preview__art">
+                <div class="persona-preview__halo" aria-hidden="true"></div>
+                <img id="persona-image" src="" alt="" />
               </div>
-              <div class="action-row">
-                <button
-                  class="button button--primary"
-                  type="button"
-                  data-action="continue-feedback"
-                >
-                  Preview completion
-                  <span class="button__arrow" aria-hidden="true">→</span>
-                </button>
-                <button class="button button--quiet" type="button" data-action="back-to-journey">
-                  Choose another persona
-                </button>
+              <div class="persona-preview__copy">
+                <p class="eyebrow">Your selected persona</p>
+                <h1 id="persona-title"></h1>
+                <p id="persona-description"></p>
+                <div class="placeholder-panel">
+                  <span class="status-chip">Demo placeholder</span>
+                  <strong>Articulate learning experience</strong>
+                  <span>
+                    This panel will hand off to the configured course URL in the final kiosk.
+                  </span>
+                </div>
+                <div class="action-row">
+                  <button
+                    class="button button--primary"
+                    type="button"
+                    data-action="continue-feedback"
+                  >
+                    Preview completion
+                    <span class="button__arrow" aria-hidden="true">→</span>
+                  </button>
+                  <button class="button button--quiet" type="button" data-action="close-persona">
+                    Choose another persona
+                  </button>
+                </div>
+                <p class="route-status" id="route-status" role="status" aria-live="polite"></p>
               </div>
-              <p class="route-status" id="route-status" role="status" aria-live="polite"></p>
             </div>
           </div>
-        </section>
+        </div>
+      </div>
 
-      </main>
+      <div class="attract" id="attract" aria-label="Leading Edge welcome" hidden>
+        <div class="attract__stage" id="attract-stage">
+          <div class="attract__video-wrap">
+            <video
+              class="attract__video"
+              id="attract-video"
+              playsinline
+              preload="auto"
+              poster="media/leading-edge-gsx-intro-poster.jpg"
+              aria-hidden="true"
+              tabindex="-1"
+              disablepictureinpicture
+            >
+              <source src="media/leading-edge-gsx-intro.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <button class="attract__enter" type="button" data-action="enter-experience">
+            <span class="attract__enter-pulse" aria-hidden="true"></span>
+            <span class="attract__enter-inner">
+              <span class="eyebrow">Leading Edge</span>
+              <strong class="attract__enter-title">Enter the Leading Edge Experience</strong>
+              <span class="attract__enter-sub">
+                Tap to choose your persona and begin your learning path.
+              </span>
+              <span class="attract__enter-cue" aria-hidden="true">
+                <span class="attract__enter-arrow">→</span>
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
 
       <dialog
         class="experience-dialog experience-dialog--video"
