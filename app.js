@@ -14,7 +14,8 @@
       Object.freeze({
         id: "individual-contributor",
         label: "Individual Contributor",
-        prompt: "Create and capture value with the Value Stick",
+        theme: "The Value Stick",
+        prompt: "Create & capture value",
         description:
           "Strengthen the habits, conversations, and decisions that help you lead through your everyday work.",
         image: "visual-assets/personas/individual-contributor.svg",
@@ -23,7 +24,8 @@
       Object.freeze({
         id: "people-leader",
         label: "People Leader",
-        prompt: "Build decision discipline with data, creativity, and strategy",
+        theme: "Decision Discipline",
+        prompt: "Coach, align & decide",
         description:
           "Explore practical ways to coach, align, and support a team through change and opportunity.",
         image: "visual-assets/personas/people-leader.svg",
@@ -32,7 +34,8 @@
       Object.freeze({
         id: "aspiring-director",
         label: "Aspiring Director",
-        prompt: "Lead across the system and deliver through leaders",
+        theme: "Influence & Alignment",
+        prompt: "Lead across the system",
         description:
           "Practice connecting priorities, influencing across teams, and leading beyond your immediate scope.",
         image: "visual-assets/personas/aspiring-director.svg",
@@ -41,7 +44,8 @@
       Object.freeze({
         id: "director",
         label: "Director",
-        prompt: "Translate strategy into value-driven execution and sustain performance through change",
+        theme: "The Pacesetter Framework",
+        prompt: "Turn strategy into execution",
         description:
           "Consider how direction, culture, and enterprise-wide choices come together to create lasting impact.",
         image: "visual-assets/personas/director.svg",
@@ -141,6 +145,10 @@
       const pulse = createElement("span", "persona-card__pulse");
       pulse.setAttribute("aria-hidden", "true");
 
+      const theme = persona.theme
+        ? createElement("span", "persona-card__theme", persona.theme)
+        : null;
+
       const visual = createElement("span", "persona-card__visual");
       const image = document.createElement("img");
       image.src = persona.image;
@@ -158,7 +166,7 @@
       );
 
       copy.append(label, prompt, cue);
-      button.append(pulse, visual, copy);
+      button.append(pulse, ...(theme ? [theme] : []), visual, copy);
       fragment.append(button);
     });
 

@@ -787,14 +787,25 @@ h2 {
   animation-delay: var(--pulse-delay, 0s);
 }
 
+.persona-card__theme {
+  width: 100%;
+  padding: 18px 22px 6px;
+  color: var(--white);
+  font-size: clamp(1.15rem, 1.35vw, 1.55rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.12;
+  text-align: left;
+}
+
 .persona-card__visual {
   position: relative;
   display: grid;
   width: 100%;
-  height: 224px;
+  height: 196px;
   place-items: end center;
   overflow: hidden;
-  border-radius: 27px 27px 0 0;
+  border-radius: 0;
   background:
     radial-gradient(circle at 50% 78%, rgba(0, 188, 235, 0.2), transparent 55%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent);
@@ -802,7 +813,7 @@ h2 {
 
 .persona-card__visual img {
   width: auto;
-  height: 202px;
+  height: 180px;
   will-change: transform;
   transition: transform 260ms var(--ease-cisco);
 }
@@ -1225,19 +1236,27 @@ h2 {
 }
 
 .attract__enter-cue {
-  display: inline-grid;
-  width: clamp(56px, 4vw, 68px);
-  aspect-ratio: 1;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: auto;
   margin-top: clamp(6px, 0.8vw, 12px);
-  border-radius: 50%;
+  padding: clamp(11px, 1vw, 14px) clamp(20px, 1.6vw, 26px);
+  border-radius: var(--radius-pill);
   background: var(--cisco-sky-blue);
   box-shadow: 0 0 30px rgba(0, 188, 235, 0.4);
 }
 
+.attract__enter-cue-label {
+  color: var(--cisco-midnight-blue);
+  font-size: clamp(0.98rem, 1.05vw, 1.15rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
 .attract__enter-arrow {
   color: var(--cisco-midnight-blue);
-  font-size: 1.6rem;
+  font-size: 1.35rem;
   font-weight: 700;
   transition: transform 180ms var(--ease-cisco);
 }
@@ -1916,12 +1935,16 @@ h2 {
     margin-top: 122px;
   }
 
+  .persona-card__theme {
+    padding: 14px 16px 4px;
+  }
+
   .persona-card__visual {
-    height: 184px;
+    height: 158px;
   }
 
   .persona-card__visual img {
-    height: 166px;
+    height: 144px;
   }
 
   .persona-card__copy {
