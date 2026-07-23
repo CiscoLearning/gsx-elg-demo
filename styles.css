@@ -1406,6 +1406,27 @@ h2 {
   align-items: start;
 }
 
+.feedback-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.experience-dialog--feedback.is-completion .feedback-side {
+  align-self: stretch;
+  justify-content: space-between;
+}
+
+.completion-thanks {
+  margin: 0;
+  max-width: 32ch;
+  padding-inline-start: clamp(8px, 1.2vw, 20px);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: clamp(1.45rem, 1.9vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
 .feedback-copy {
   max-width: 650px;
 }
@@ -1432,6 +1453,14 @@ h2 {
   margin: 0 0 var(--space-6);
 }
 
+.completion-reflection__cta {
+  margin: 0 0 var(--space-3);
+  color: var(--white);
+  font-size: clamp(1.1rem, 1.3vw, 1.4rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
 .completion-reflection h2 {
   margin: 0;
   color: var(--cisco-sky-blue);
@@ -1440,11 +1469,6 @@ h2 {
   line-height: 1.24;
 }
 
-.completion-reflection p {
-  margin: var(--space-4) 0 0;
-  color: rgba(255, 255, 255, 0.68);
-  font-size: clamp(1rem, 1.05vw, 1.2rem);
-}
 
 .completion-recap {
   margin: 0;

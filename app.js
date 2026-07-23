@@ -68,6 +68,7 @@
   const feedbackSupport = document.querySelector("#feedback-support");
   const completionReflection = document.querySelector("#completion-reflection");
   const completionRecap = document.querySelector("#completion-recap");
+  const completionThanks = document.querySelector("#completion-thanks");
   const feedbackForm = document.querySelector("#feedback-form");
   const feedbackFormContent = document.querySelector("#feedback-form-content");
   const feedbackFormBadge = document.querySelector("#feedback-form-badge");
@@ -216,6 +217,11 @@
     if (surveyQrLink) {
       surveyQrLink.href = CONFIG.feedbackSurveys.completion;
     }
+    feedbackTitle.hidden = false;
+    if (completionThanks) {
+      completionThanks.hidden = true;
+      completionThanks.textContent = "";
+    }
   }
 
   function getFeedbackSurveyUrl(isCompletion) {
@@ -236,10 +242,16 @@
     resetFeedbackForm();
     feedbackDialog.classList.toggle("is-completion", isCompletion);
     feedbackEyebrow.textContent = isCompletion ? "Your leadership move" : "Share your perspective";
-    feedbackTitle.textContent =
-      isCompletion && selectedPersona
+    const thanksMessage =
+      selectedPersona != null
         ? `Thanks for exploring the ${selectedPersona.label} persona.`
-        : "Help shape what comes next.";
+        : "Thanks for exploring this persona.";
+    feedbackTitle.textContent = isCompletion ? thanksMessage : "Help shape what comes next.";
+    feedbackTitle.hidden = isCompletion;
+    if (completionThanks) {
+      completionThanks.hidden = !isCompletion;
+      completionThanks.textContent = isCompletion ? thanksMessage : "";
+    }
     feedbackSupport.textContent = isCompletion
       ? ""
       : "Use this quick survey to share what is working and what would make the experience stronger.";
