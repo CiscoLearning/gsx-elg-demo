@@ -815,12 +815,41 @@ h2 {
   width: auto;
   height: 180px;
   will-change: transform;
-  transition: transform 260ms var(--ease-cisco);
+  transition:
+    transform 260ms var(--ease-cisco),
+    opacity 260ms var(--ease-cisco);
 }
 
 .persona-card:hover .persona-card__visual img,
 .persona-card:focus-visible .persona-card__visual img {
   transform: scale(1.035);
+}
+
+/* Optional animated icon: a muted video that cross-fades in on hover/focus and
+   sits exactly where the static SVG icon does. Falls back to the SVG if the
+   video is missing, the pointer never hovers, or motion is reduced. */
+.persona-card__video {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: auto;
+  height: 180px;
+  max-width: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition: opacity 260ms var(--ease-cisco);
+}
+
+.persona-card--has-video:hover .persona-card__video,
+.persona-card--has-video:focus-visible .persona-card__video {
+  opacity: 1;
+}
+
+.persona-card--has-video:hover .persona-card__visual img,
+.persona-card--has-video:focus-visible .persona-card__visual img {
+  opacity: 0;
 }
 
 .persona-card__copy {
@@ -2030,7 +2059,8 @@ h2 {
     height: 158px;
   }
 
-  .persona-card__visual img {
+  .persona-card__visual img,
+  .persona-card__video {
     height: 144px;
   }
 
@@ -2243,5 +2273,9 @@ h2 {
 
   .journey-route__flow {
     stroke-dasharray: none;
+  }
+
+  .persona-card__video {
+    display: none;
   }
 }

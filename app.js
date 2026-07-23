@@ -19,6 +19,7 @@
         description:
           "Strengthen the habits, conversations, and decisions that help you lead through your everyday work.",
         image: "visual-assets/personas/individual-contributor.svg",
+        video: "media/personas/individual-contributor.mp4?v=20260723",
         destination: "courses/individual-contributor/",
         recap: Object.freeze({
           lead: "You just worked the two levers of Harvard’s Value Stick. Here’s what to carry back to your accounts.",
@@ -46,6 +47,7 @@
         description:
           "Explore practical ways to coach, align, and support a team through change and opportunity.",
         image: "visual-assets/personas/people-leader.svg",
+        video: "media/personas/people-leader.mp4?v=20260723",
         destination: null,
         recap: Object.freeze({
           lead: "Leading a team through a full quarter comes down to a few repeatable moves. Here’s what to carry back to your people.",
@@ -73,6 +75,7 @@
         description:
           "Practice connecting priorities, influencing across teams, and leading beyond your immediate scope.",
         image: "visual-assets/personas/aspiring-director.svg",
+        video: "media/personas/aspiring-director.mp4?v=20260723",
         destination: null,
         recap: Object.freeze({
           lead: "Leading beyond your own scope means winning people who don’t report to you. Here’s what to take forward.",
@@ -202,6 +205,37 @@
     return element;
   }
 
+  function playPersonaVideo(video) {
+    if (!video || prefersReducedMotion()) {
+      return;
+    }
+    const played = video.play();
+    if (played && typeof played.catch === "function") {
+      played.catch(() => {
+        /* Autoplay may be blocked until a gesture; the static icon stays visible. */
+      });
+    }
+  }
+
+  function stopPersonaVideo(video) {
+    if (!video) {
+      return;
+    }
+    video.pause();
+    try {
+      video.currentTime = 0;
+    } catch {
+      /* currentTime is not seekable until metadata loads */
+    }
+  }
+
+  function wirePersonaHoverVideo(card, video) {
+    card.addEventListener("pointerenter", () => playPersonaVideo(video));
+    card.addEventListener("pointerleave", () => stopPersonaVideo(video));
+    card.addEventListener("focus", () => playPersonaVideo(video));
+    card.addEventListener("blur", () => stopPersonaVideo(video));
+  }
+
   function renderPersonaCards() {
     const fragment = document.createDocumentFragment();
 
@@ -226,6 +260,21 @@
       image.decoding = "async";
       visual.append(image);
 
+      let hoverVideo = null;
+      if (persona.video) {
+        hoverVideo = document.createElement("video");
+        hoverVideo.className = "persona-card__video";
+        hoverVideo.src = persona.video;
+        hoverVideo.muted = true;
+        hoverVideo.loop = true;
+        hoverVideo.playsInline = true;
+        hoverVideo.preload = "auto";
+        hoverVideo.tabIndex = -1;
+        hoverVideo.disablePictureInPicture = true;
+        hoverVideo.setAttribute("aria-hidden", "true");
+        visual.append(hoverVideo);
+      }
+
       const copy = createElement("span", "persona-card__copy");
       const prompt = createElement("small", null, persona.prompt);
       const label = createElement("strong", null, persona.label);
@@ -237,6 +286,12 @@
 
       copy.append(label, prompt, cue);
       button.append(pulse, ...(theme ? [theme] : []), visual, copy);
+
+      if (hoverVideo) {
+        button.classList.add("persona-card--has-video");
+        wirePersonaHoverVideo(button, hoverVideo);
+      }
+
       fragment.append(button);
     });
 
