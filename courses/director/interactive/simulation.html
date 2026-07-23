@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Portfolio Lead Simulation</title>
-<style>html,body{margin:0;min-height:100%;background:#07182d}/* Paste this entire block into the CSS tab */
+<style>html,body{margin:0;height:100%;min-height:100%;background:#07182d}/* Paste this entire block into the CSS tab */
 .pls {
     --pls-bg: #07182d;
     --pls-white: #ffffff;
@@ -20,7 +20,7 @@
     font-family: var(--pls-font);
     color: var(--pls-white);
     background: var(--pls-bg);
-    min-height: 360px;
+    min-height: 100%;
     padding: 12px 12px 18px;
     line-height: 1.45;
 }
@@ -240,7 +240,7 @@
 
 .pls-hero-lead {
     margin: 0 0 10px;
-    font-size: 0.92rem;
+    font-size: 1.02rem;
     color: rgba(255, 255, 255, 0.88);
 }
 
@@ -279,7 +279,7 @@
 
 .pls-why-body {
     margin: 0;
-    font-size: 0.84rem;
+    font-size: 0.94rem;
     color: rgba(255, 255, 255, 0.86);
 }
 
@@ -322,14 +322,14 @@
 
 .pls-rule-text {
     margin: 0;
-    font-size: 0.76rem;
+    font-size: 0.86rem;
     color: rgba(255, 255, 255, 0.82);
     line-height: 1.4;
 }
 
 .pls-lede {
     margin: 0;
-    font-size: 0.86rem;
+    font-size: 0.96rem;
     color: rgba(255, 255, 255, 0.88);
 }
 
@@ -439,17 +439,17 @@
     padding: 0;
     border: none;
     background: none;
-    font-size: 0.82rem;
+    font-size: 0.92rem;
     color: rgba(255, 255, 255, 0.88);
-    line-height: 1.45;
+    line-height: 1.5;
 }
 
 .pls-challenge {
     margin: 0;
-    font-size: 0.84rem;
+    font-size: 0.95rem;
     color: rgba(255, 255, 255, 0.9);
     white-space: pre-line;
-    line-height: 1.45;
+    line-height: 1.5;
 }
 
 .pls-choose-prompt {
@@ -476,9 +476,9 @@
     border: 1px solid rgba(255, 255, 255, 0.35);
     background: linear-gradient(180deg, #7ee8ff 0%, #3ad0f5 45%, #1eb8e0 100%);
     color: #030f18;
-    font-size: 0.82rem;
+    font-size: 0.92rem;
     font-weight: 600;
-    line-height: 1.4;
+    line-height: 1.45;
     cursor: pointer;
     transition: transform 0.12s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
@@ -565,7 +565,7 @@
 .pls-results-body {
     margin: 0 0 12px;
     color: rgba(255, 255, 255, 0.86);
-    font-size: 0.88rem;
+    font-size: 0.96rem;
     white-space: pre-line;
 }
 
@@ -738,6 +738,53 @@
 .pls-btn-modal-cta {
     width: 100%;
     margin-top: 0;
+}
+
+/* —— Large-format (e.g. Webex Board Pro at 4K/QHD) —— */
+@media (min-width: 1921px) and (min-height: 1200px) {
+    .pls {
+        padding: 20px 24px 30px;
+    }
+    .pls-shell {
+        max-width: 1800px;
+    }
+    .pls-kicker { font-size: 0.85rem; }
+    .pls-title { font-size: 1.7rem; }
+    .pls-header-glyph { width: 48px; height: 48px; }
+    .pls-hud-status { font-size: 1rem; }
+    .pls-hud-strip-label { font-size: 0.78rem; }
+    .pls-hud-metric-name { font-size: 0.78rem; }
+    .pls-hud-metric-val { font-size: 1.6rem; }
+    .pls-hud-capline { font-size: 0.95rem; }
+    .pls-mission-pill { font-size: 0.78rem; }
+    .pls-hero-title { font-size: 2rem; }
+    .pls-hero-lead { font-size: 1.3rem; }
+    .pls-home-scroll { max-height: min(46vh, 620px); }
+    .pls-why-title { font-size: 1.15rem; }
+    .pls-why-body { font-size: 1.15rem; }
+    .pls-section-label { font-size: 0.78rem; }
+    .pls-rule-text { font-size: 1.05rem; }
+    .pls-lede { font-size: 1.2rem; }
+    .pls-step-label { font-size: 0.9rem; }
+    .pls-avatar { width: 56px; height: 56px; font-size: 1.4rem; }
+    .pls-pillar-headline { font-size: 1.6rem; }
+    .pls-pillar-sub { font-size: 0.92rem; }
+    .pls-scenario-scroll { max-height: min(40vh, 560px); }
+    .pls-pillar-lens { font-size: 1.2rem; }
+    .pls-challenge { font-size: 1.2rem; }
+    .pls-choose-prompt { font-size: 0.9rem; }
+    .pls-choice { font-size: 1.15rem; padding: 16px 20px; }
+    .pls-results-heading { font-size: 1.5rem; }
+    .pls-results-tier { font-size: 1.3rem; }
+    .pls-results-body { font-size: 1.15rem; }
+    .pls-stats dt { font-size: 0.78rem; }
+    .pls-stats dd { font-size: 1.3rem; }
+    .pls-footnote { font-size: 0.95rem; }
+    .pls-btn { font-size: 0.95rem; padding: 14px 26px; }
+    .pls-modal-panel { max-width: 560px; }
+    .pls-modal-title { font-size: 1.35rem; }
+    .pls-modal-body { font-size: 1.1rem; }
+    .pls-modal-insight-text { font-size: 1.02rem; }
 }</style>
 </head>
 <body>

@@ -17,7 +17,7 @@
               --bg-page: #07182d;
               --card: #0a1931;
               --text: #e8eaed;
-              --muted: #e8eaed;
+              --muted: #b9c2cf;
               --border: rgba(0, 170, 255, 0.28);
               --field-fill: #051024;
               --primary: #007bff;
@@ -29,25 +29,36 @@
               --wts-color: #ff9900;
               --value-color: #10b981;
               --card-border-gradient: linear-gradient(135deg, #007bff 0%, #ff9900 34%, #00c3ff 66%, #ff007f 100%);
-              --radius: 12px;
+              --radius: 14px;
               --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             }
 
             * { box-sizing: border-box; margin: 0; padding: 0; }
 
+            html, body { height: 100%; }
+
             body {
               font-family: Inter, Arial, sans-serif;
               background: var(--bg-page);
               color: var(--text);
-              padding: 24px;
-              line-height: 1.6;
+              padding: clamp(10px, 1.8vh, 20px) clamp(12px, 1.4vw, 22px);
+              line-height: 1.5;
+              height: 100%;
+              overflow: hidden;
+              display: flex;
             }
 
             .page {
-              max-width: 920px;
+              flex: 1;
+              width: 100%;
+              max-width: 1500px;
+              height: 100%;
               margin: 0 auto;
+              display: flex;
+              flex-direction: column;
+              overflow: hidden;
               border-radius: 16px;
-              padding: 28px 24px;
+              padding: clamp(14px, 2vh, 26px) clamp(18px, 2vw, 32px);
               border: 2px solid transparent;
               background:
                 linear-gradient(var(--card), var(--card)) padding-box,
@@ -55,50 +66,53 @@
               box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
             }
 
-            .section-badge {
-              display: inline-block;
-              font-size: 11px;
-              font-weight: 700;
-              letter-spacing: 0.1em;
-              text-transform: uppercase;
-              color: var(--primary);
-              margin-bottom: 8px;
-            }
-
             .page-title {
-              font-size: 24px;
+              font-size: clamp(18px, 2.6vh, 28px);
               font-weight: 800;
-              margin-bottom: 6px;
-              line-height: 1.25;
+              margin-bottom: clamp(10px, 1.6vh, 18px);
+              line-height: 1.2;
+              flex: 0 0 auto;
             }
 
             .page-lead {
               color: var(--muted);
               font-size: 14.5px;
-              margin-bottom: 28px;
+              margin-bottom: 20px;
               max-width: 700px;
             }
 
-            /* --- LAYOUT --- */
-            .main-grid {
-              display: grid;
-              grid-template-columns: 1fr 280px;
-              gap: 32px;
-              align-items: start;
+            .page-lead:empty {
+              display: none;
             }
 
-            /* --- LEFT: SLIDERS + INSIGHT --- */
+            /* --- 3-COLUMN LAYOUT: sliders | value stick | output --- */
+            .main-grid {
+              flex: 1;
+              min-height: 0;
+              display: grid;
+              grid-template-columns: minmax(300px, 1fr) auto minmax(320px, 1.05fr);
+              gap: clamp(18px, 2.4vw, 44px);
+              align-items: stretch;
+            }
+
+            /* --- LEFT: STACKED SLIDERS --- */
             .controls-panel {
               display: flex;
               flex-direction: column;
-              gap: 20px;
+              justify-content: center;
+              gap: clamp(14px, 2.2vh, 26px);
+              min-height: 0;
             }
 
             .lever-card {
+              flex: 1 1 0;
+              display: flex;
+              flex-direction: column;
+              justify-content: center;
               background: var(--field-fill);
               border: 1px solid var(--border);
               border-radius: var(--radius);
-              padding: 20px;
+              padding: clamp(18px, 2.6vh, 32px) clamp(18px, 1.6vw, 30px);
               transition: border-color var(--transition);
             }
 
@@ -110,20 +124,21 @@
               display: flex;
               align-items: center;
               justify-content: space-between;
-              margin-bottom: 6px;
+              gap: 12px;
+              margin-bottom: 8px;
             }
 
             .lever-label {
-              font-size: 15px;
+              font-size: clamp(17px, 2.2vh, 23px);
               font-weight: 700;
               display: flex;
               align-items: center;
-              gap: 8px;
+              gap: 10px;
             }
 
             .lever-label .dot {
-              width: 10px;
-              height: 10px;
+              width: 12px;
+              height: 12px;
               border-radius: 50%;
             }
 
@@ -131,153 +146,137 @@
             .lever-label .dot.wts { background: var(--wts-color); }
 
             .lever-value {
-              font-size: 20px;
+              font-size: clamp(34px, 5vh, 58px);
               font-weight: 800;
+              line-height: 1;
+              font-variant-numeric: tabular-nums;
             }
 
             .lever-value.wtp { color: var(--wtp-color); }
             .lever-value.wts { color: var(--wts-color); }
 
             .lever-description {
-              font-size: 13px;
+              font-size: clamp(18px, 2.7vh, 24px);
               color: var(--muted);
-              margin-bottom: 14px;
+              margin-bottom: clamp(14px, 2vh, 22px);
               line-height: 1.5;
             }
 
             .lever-endpoints {
               display: flex;
               justify-content: space-between;
-              font-size: 11px;
+              font-size: clamp(13px, 1.8vh, 17px);
               color: var(--muted);
               text-transform: uppercase;
               letter-spacing: 0.04em;
-              margin-top: 8px;
+              margin-top: clamp(18px, 2.6vh, 28px);
             }
 
+            /* Larger, touch-friendly sliders */
             input[type="range"] {
               -webkit-appearance: none;
               appearance: none;
               width: 100%;
-              height: 6px;
-              border-radius: 3px;
+              height: 12px;
+              border-radius: 999px;
               background: var(--border);
               outline: none;
               cursor: pointer;
             }
 
+            input[type="range"].wtp-slider {
+              background: linear-gradient(90deg, rgba(0, 195, 255, 0.25), rgba(0, 195, 255, 0.55));
+            }
+
+            input[type="range"].wts-slider {
+              background: linear-gradient(90deg, rgba(255, 153, 0, 0.25), rgba(255, 153, 0, 0.55));
+            }
+
             input[type="range"].wtp-slider::-webkit-slider-thumb {
               -webkit-appearance: none;
               appearance: none;
-              width: 22px;
-              height: 22px;
+              width: 38px;
+              height: 38px;
               border-radius: 50%;
               background: var(--wtp-color);
-              border: 3px solid var(--card);
-              box-shadow: 0 0 8px rgba(0, 195, 255, 0.4);
+              border: 4px solid var(--card);
+              box-shadow: 0 0 14px rgba(0, 195, 255, 0.55);
               transition: transform 0.15s ease;
             }
 
             input[type="range"].wtp-slider::-webkit-slider-thumb:hover {
-              transform: scale(1.2);
+              transform: scale(1.12);
             }
 
             input[type="range"].wtp-slider::-moz-range-thumb {
-              width: 22px;
-              height: 22px;
+              width: 38px;
+              height: 38px;
               border-radius: 50%;
               background: var(--wtp-color);
-              border: 3px solid var(--card);
-              box-shadow: 0 0 8px rgba(0, 195, 255, 0.4);
+              border: 4px solid var(--card);
+              box-shadow: 0 0 14px rgba(0, 195, 255, 0.55);
               cursor: pointer;
             }
 
             input[type="range"].wts-slider::-webkit-slider-thumb {
               -webkit-appearance: none;
               appearance: none;
-              width: 22px;
-              height: 22px;
+              width: 38px;
+              height: 38px;
               border-radius: 50%;
               background: var(--wts-color);
-              border: 3px solid var(--card);
-              box-shadow: 0 0 8px rgba(255, 153, 0, 0.4);
+              border: 4px solid var(--card);
+              box-shadow: 0 0 14px rgba(255, 153, 0, 0.55);
               transition: transform 0.15s ease;
             }
 
             input[type="range"].wts-slider::-webkit-slider-thumb:hover {
-              transform: scale(1.2);
+              transform: scale(1.12);
             }
 
             input[type="range"].wts-slider::-moz-range-thumb {
-              width: 22px;
-              height: 22px;
+              width: 38px;
+              height: 38px;
               border-radius: 50%;
               background: var(--wts-color);
-              border: 3px solid var(--card);
-              box-shadow: 0 0 8px rgba(255, 153, 0, 0.4);
+              border: 4px solid var(--card);
+              box-shadow: 0 0 14px rgba(255, 153, 0, 0.55);
               cursor: pointer;
             }
 
             input[type="range"]:focus-visible {
               outline: 2px solid var(--primary-dark);
-              outline-offset: 4px;
-              border-radius: 4px;
+              outline-offset: 6px;
+              border-radius: 999px;
             }
 
-            /* --- INSIGHT CARD --- */
-            .insight-card {
-              background: var(--green-bg);
-              border: 1px solid var(--green-border);
-              border-radius: var(--radius);
-              padding: 18px 20px;
-              transition: opacity var(--transition), transform var(--transition);
-            }
-
-            .insight-title {
-              font-size: 14px;
-              font-weight: 700;
-              color: var(--value-color);
-              margin-bottom: 6px;
-              display: flex;
-              align-items: center;
-              gap: 8px;
-            }
-
-            .insight-text {
-              font-size: 13.5px;
-              color: var(--muted);
-              line-height: 1.65;
-            }
-
-            .insight-text strong {
-              color: var(--text);
-            }
-
-            /* --- RIGHT: VALUE STICK --- */
+            /* --- MIDDLE: VALUE STICK READOUT --- */
             .stick-panel {
-              position: sticky;
-              top: 24px;
               display: flex;
               flex-direction: column;
               align-items: center;
+              height: 100%;
+              min-height: 0;
             }
 
             .stick-title {
-              font-size: 13px;
+              font-size: clamp(12px, 1.7vh, 16px);
               font-weight: 700;
               text-transform: uppercase;
-              letter-spacing: 0.06em;
+              letter-spacing: 0.08em;
               color: var(--muted);
-              margin-bottom: 16px;
+              margin-bottom: clamp(8px, 1.4vh, 16px);
+              flex: 0 0 auto;
             }
 
             .stick-container {
               position: relative;
-              width: 90px;
-              height: 340px;
+              flex: 1 1 auto;
+              width: clamp(96px, 9vw, 132px);
+              min-height: 160px;
               background: var(--field-fill);
               border: 1px solid var(--border);
-              border-radius: 10px;
+              border-radius: 12px;
               overflow: hidden;
             }
 
@@ -297,7 +296,7 @@
             }
 
             .stick-wtp-label {
-              font-size: 11px;
+              font-size: clamp(12px, 1.6vh, 15px);
               font-weight: 700;
               color: var(--wtp-color);
               text-transform: uppercase;
@@ -320,7 +319,7 @@
             }
 
             .stick-wts-label {
-              font-size: 11px;
+              font-size: clamp(12px, 1.6vh, 15px);
               font-weight: 700;
               color: var(--wts-color);
               text-transform: uppercase;
@@ -343,85 +342,169 @@
             }
 
             .stick-value-number {
-              font-size: 22px;
+              font-size: clamp(26px, 4.4vh, 46px);
               font-weight: 800;
+              line-height: 1;
               color: var(--value-color);
+              font-variant-numeric: tabular-nums;
             }
 
             .stick-value-tag {
-              font-size: 9px;
+              font-size: clamp(10px, 1.4vh, 13px);
               text-transform: uppercase;
               letter-spacing: 0.06em;
               color: var(--green);
               font-weight: 700;
             }
 
-            /* --- SCORE SUMMARY --- */
+            /* --- SCORE SUMMARY (under the stick) --- */
             .score-summary {
-              margin-top: 20px;
+              margin-top: clamp(12px, 1.8vh, 20px);
               width: 100%;
+              max-width: 240px;
+              flex: 0 0 auto;
               display: flex;
               flex-direction: column;
-              gap: 8px;
+              gap: clamp(6px, 1vh, 10px);
             }
 
             .score-row {
               display: flex;
               align-items: center;
               justify-content: space-between;
-              padding: 8px 12px;
+              padding: 10px 14px;
               background: var(--field-fill);
               border: 1px solid var(--border);
-              border-radius: 6px;
+              border-radius: 8px;
+            }
+
+            .score-row--total {
+              border-color: var(--green-border);
+              background: var(--green-bg);
             }
 
             .score-label {
-              font-size: 12px;
+              font-size: clamp(12px, 1.6vh, 15px);
               color: var(--muted);
               font-weight: 600;
               display: flex;
               align-items: center;
-              gap: 6px;
+              gap: 8px;
             }
 
             .score-label .dot {
-              width: 8px;
-              height: 8px;
+              width: 9px;
+              height: 9px;
               border-radius: 50%;
             }
 
             .score-num {
-              font-size: 15px;
+              font-size: clamp(17px, 2.4vh, 26px);
               font-weight: 800;
+              font-variant-numeric: tabular-nums;
             }
 
             .score-num.wtp { color: var(--wtp-color); }
             .score-num.wts { color: var(--wts-color); }
             .score-num.value { color: var(--value-color); }
 
-            /* --- RESPONSIVE --- */
-            @media (max-width: 700px) {
-              body { padding: 14px; }
-              .page { padding: 20px 14px; }
+            /* --- RIGHT: OUTPUT / INSIGHT (the key takeaway) --- */
+            .insight-panel {
+              display: flex;
+              min-height: 0;
+            }
+
+            .insight-card {
+              flex: 1;
+              display: flex;
+              flex-direction: column;
+              justify-content: center;
+              overflow: hidden;
+              background: var(--green-bg);
+              border: 1px solid var(--green-border);
+              border-radius: var(--radius);
+              padding: clamp(20px, 3.2vh, 44px) clamp(22px, 2vw, 40px);
+              transition: opacity var(--transition), transform var(--transition);
+            }
+
+            .insight-eyebrow {
+              font-size: clamp(13px, 1.7vh, 16px);
+              font-weight: 800;
+              letter-spacing: 0.14em;
+              text-transform: uppercase;
+              color: var(--value-color);
+              margin-bottom: clamp(8px, 1.4vh, 16px);
+            }
+
+            .insight-title {
+              font-size: clamp(28px, 4.6vh, 49px);
+              font-weight: 800;
+              color: var(--value-color);
+              line-height: 1.14;
+              margin-bottom: clamp(10px, 1.8vh, 20px);
+            }
+
+            .insight-text {
+              font-size: clamp(22px, 3.5vh, 33px);
+              color: var(--text);
+              line-height: 1.55;
+            }
+
+            .insight-text strong {
+              color: var(--text);
+            }
+
+            /* --- RESPONSIVE (non-kiosk fallback) --- */
+            @media (max-width: 900px) {
+              html, body { height: auto; overflow: auto; }
+              body { display: block; }
+              .page { height: auto; overflow: visible; }
               .main-grid {
                 grid-template-columns: 1fr;
                 gap: 24px;
               }
-              .stick-panel {
-                position: static;
-                order: -1;
+              .stick-panel { order: -1; }
+              .stick-container { height: 260px; flex: 0 0 auto; }
+              .lever-card { flex: 0 0 auto; }
+            }
+
+            /* --- LARGE-FORMAT (e.g. Webex Board Pro at 4K/QHD) --- */
+            @media (min-width: 1921px) and (min-height: 1200px) {
+              .page {
+                max-width: 2200px;
+                padding: clamp(24px, 2.4vh, 42px) clamp(28px, 2.4vw, 52px);
               }
-              .stick-container { width: 70px; height: 260px; }
+              .main-grid {
+                grid-template-columns: minmax(360px, 1fr) auto minmax(400px, 1.05fr);
+                gap: clamp(30px, 2.8vw, 64px);
+              }
+              .lever-card {
+                padding: clamp(24px, 3vh, 44px) clamp(24px, 1.8vw, 38px);
+              }
+              .lever-label { font-size: clamp(21px, 2.2vh, 30px); }
+              .lever-value { font-size: clamp(48px, 5vh, 78px); }
+              .lever-description { font-size: clamp(22px, 2.7vh, 32px); }
+              .lever-endpoints { font-size: clamp(15px, 1.8vh, 20px); }
+              .stick-title { font-size: clamp(15px, 1.7vh, 20px); }
+              .stick-wtp-label,
+              .stick-wts-label { font-size: clamp(13px, 1.6vh, 17px); }
+              .stick-value-tag { font-size: clamp(11px, 1.4vh, 15px); }
+              .stick-container { width: clamp(120px, 9vw, 190px); }
+              .stick-value-number { font-size: clamp(38px, 4.4vh, 64px); }
+              .score-summary { max-width: 300px; }
+              .score-label { font-size: clamp(15px, 1.6vh, 19px); }
+              .score-num { font-size: clamp(23px, 2.4vh, 34px); }
+              .insight-card { padding: clamp(28px, 3.2vh, 56px) clamp(30px, 2vw, 52px); }
+              .insight-eyebrow { font-size: clamp(16px, 1.7vh, 20px); }
+              .insight-title { font-size: clamp(38px, 4.6vh, 62px); }
+              .insight-text { font-size: clamp(27px, 3.5vh, 42px); }
             }
         </style>
     </head>
     <body>
         <div class="page">
-            <h1 class="page-title">The Value Stick</h1>
-            <p class="page-lead"></p>
-
             <div class="main-grid">
-                <!-- LEFT: LEVERS + INSIGHT -->
+                <!-- LEFT: STACKED SLIDERS -->
                 <div class="controls-panel">
                     <div class="lever-card">
                         <div class="lever-header">
@@ -488,27 +571,9 @@
                             ><span>Difficult &amp; costly</span>
                         </div>
                     </div>
-
-                    <div
-                        class="insight-card"
-                        id="insightCard"
-                    >
-                        <div class="insight-title">
-                            Insight
-                        </div>
-                        <div
-                            class="insight-text"
-                            id="insightText"
-                        >
-                            Drag either lever to see how your strategic choices
-                            shift the value equation. The green zone in the
-                            stick represents the total value your organisation
-                            creates.
-                        </div>
-                    </div>
                 </div>
 
-                <!-- RIGHT: VALUE STICK -->
+                <!-- MIDDLE: VALUE STICK READOUT -->
                 <div class="stick-panel">
                     <div class="stick-title">Value Stick</div>
                     <div
@@ -570,7 +635,7 @@
                                 >50</span
                             >
                         </div>
-                        <div class="score-row">
+                        <div class="score-row score-row--total">
                             <span class="score-label"
                                 ><span
                                     class="dot value"
@@ -583,6 +648,28 @@
                                 id="scoreValue"
                                 >0</span
                             >
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: OUTPUT / INSIGHT (the key takeaway) -->
+                <div class="insight-panel">
+                    <div
+                        class="insight-card"
+                        id="insightCard"
+                    >
+                        <div class="insight-eyebrow">Your value outcome</div>
+                        <div class="insight-title">
+                            Insight
+                        </div>
+                        <div
+                            class="insight-text"
+                            id="insightText"
+                        >
+                            Drag either lever to see how your strategic choices
+                            shift the value equation. The green zone in the
+                            stick represents the total value your organisation
+                            creates.
                         </div>
                     </div>
                 </div>

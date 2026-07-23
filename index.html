@@ -7,8 +7,8 @@
     <meta name="color-scheme" content="dark" />
     <title>Cisco Leading Edge | GSX</title>
     <link rel="icon" href="visual-assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=20260722-8" />
-    <script src="app.js?v=20260722-8" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20260722-15" />
+    <script src="app.js?v=20260722-15" defer></script>
   </head>
   <body>
     <div class="kiosk-shell">
@@ -18,11 +18,17 @@
           src="visual-assets/Leading Edge_SVG_light.svg"
           alt="Leading Edge"
         />
-        <img
-          class="brand-bar__partner"
-          src="visual-assets/Harvard Business Impact.png"
-          alt="In collaboration with Harvard Business Impact"
-        />
+        <div class="brand-bar__end">
+          <button class="brand-bar__back" type="button" data-action="close-persona">
+            <span aria-hidden="true">←</span>
+            All personas
+          </button>
+          <img
+            class="brand-bar__partner"
+            src="visual-assets/Harvard Business Impact.png"
+            alt="In collaboration with Harvard Business Impact"
+          />
+        </div>
       </header>
 
       <main class="experience" id="experience">
@@ -127,14 +133,8 @@
           role="dialog"
           aria-modal="true"
           aria-labelledby="persona-title"
+          tabindex="-1"
         >
-          <div class="persona-overlay__bar">
-            <button class="back-button" type="button" data-action="close-persona">
-              <span aria-hidden="true">←</span>
-              All personas
-            </button>
-          </div>
-
           <iframe
             class="persona-overlay__frame"
             id="persona-overlay-frame"
@@ -288,6 +288,40 @@
               </h2>
               <p>Carry this with you beyond GSX.</p>
             </section>
+            <section
+              class="survey-qr"
+              id="survey-qr"
+              aria-labelledby="survey-qr-title"
+              hidden
+            >
+              <div class="survey-qr__header">
+                <span class="status-chip">Survey</span>
+                <span class="feedback-placeholder__time">About 1 minute</span>
+              </div>
+              <h2 id="survey-qr-title">Scan to share your feedback</h2>
+              <div class="survey-qr__body">
+                <div
+                  class="survey-qr__code"
+                  id="survey-qr-code"
+                  role="img"
+                  aria-label="QR code linking to the post-learning survey"
+                >
+                  <span class="survey-qr__code-note">QR code</span>
+                </div>
+                <p class="survey-qr__text">
+                  Scan with your phone to open the survey — no need to fill it out here, so the next
+                  guest can jump right in.
+                  <a
+                    id="survey-qr-link"
+                    href="https://ciscocx.qualtrics.com/jfe/form/SV_5iGFbFto9ZIYKPk"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Open the survey
+                  </a>.
+                </p>
+              </div>
+            </section>
             <button class="button button--quiet" type="button" data-action="close-dialog">
               <span class="button__arrow button__arrow--back" aria-hidden="true">←</span>
               Back to all personas
@@ -300,6 +334,23 @@
             aria-label="Feedback form placeholder"
             novalidate
           >
+            <section
+              class="completion-recap"
+              id="completion-recap"
+              aria-labelledby="completion-recap-title"
+              hidden
+            >
+              <span class="status-chip">Your recap</span>
+              <h2 id="completion-recap-title">Key takeaways from your experience</h2>
+              <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+                incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
+                exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+              </p>
+              <div class="completion-recap__links" id="completion-recap-links">
+                <!-- Placeholder for the upcoming QR code and Skills Studio link. -->
+              </div>
+            </section>
             <section
               class="qualtrics-survey"
               id="qualtrics-survey"

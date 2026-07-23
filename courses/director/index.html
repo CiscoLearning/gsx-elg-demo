@@ -12,8 +12,8 @@
     />
     <title>Director | Leading Edge</title>
     <link rel="icon" href="../../visual-assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../shared/course.css?v=20260722-8" />
-    <script src="../shared/course.js?v=20260722-8" defer></script>
+    <link rel="stylesheet" href="../shared/course.css?v=20260722-15" />
+    <script src="../shared/course.js?v=20260722-15" defer></script>
   </head>
   <body>
     <div
@@ -23,30 +23,12 @@
       data-home-url="../../"
       data-completion-url="../../?complete=director"
     >
-      <header class="course-header">
-        <div class="course-brand">
-          <img
-            class="course-brand__leading-edge"
-            src="../../visual-assets/Leading Edge_SVG_light.svg"
-            alt="Leading Edge"
-          />
-          <img
-            class="course-brand__partner"
-            src="../../visual-assets/Harvard Business Impact.png"
-            alt="In collaboration with Harvard Business Impact"
-          />
-        </div>
-        <a class="course-home-link" href="../../" data-action="return-home">
-          <span aria-hidden="true">←</span>
-          All personas
-        </a>
-      </header>
-
       <main class="course-main">
         <section
           class="course-step course-intro"
           data-course-step="video"
           data-step-label="Director introduction"
+          data-autoplay-delay="4000"
           aria-labelledby="director-video-title"
         >
           <div class="course-copy">
@@ -117,28 +99,26 @@
 
           <iframe
             class="course-frame"
-            src="interactive/simulation.html"
+            src="interactive/simulation.html?v=20260722-15"
             title="Portfolio Lead Simulation"
             sandbox="allow-scripts"
           ></iframe>
 
           <div class="course-step__footer">
+            <button
+              class="course-button course-button--quiet"
+              type="button"
+              data-action="show-step"
+              data-target-step="video"
+            >
+              <span aria-hidden="true">←</span>
+              Back to video
+            </button>
             <p>Your choices remain in this browser session and are not stored or transmitted.</p>
-            <div class="course-actions">
-              <button
-                class="course-button course-button--quiet"
-                type="button"
-                data-action="show-step"
-                data-target-step="video"
-              >
-                <span aria-hidden="true">←</span>
-                Back to video
-              </button>
-              <button class="course-button" type="button" data-action="complete-course">
-                Finish experience
-                <span aria-hidden="true">→</span>
-              </button>
-            </div>
+            <button class="course-button" type="button" data-action="complete-course">
+              Recap &amp; Finish
+              <span aria-hidden="true">→</span>
+            </button>
           </div>
         </section>
 

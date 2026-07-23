@@ -67,6 +67,7 @@
   const feedbackTitle = document.querySelector("#feedback-title");
   const feedbackSupport = document.querySelector("#feedback-support");
   const completionReflection = document.querySelector("#completion-reflection");
+  const completionRecap = document.querySelector("#completion-recap");
   const feedbackForm = document.querySelector("#feedback-form");
   const feedbackFormContent = document.querySelector("#feedback-form-content");
   const feedbackFormBadge = document.querySelector("#feedback-form-badge");
@@ -80,6 +81,8 @@
   const qualtricsSurveyTitle = document.querySelector("#qualtrics-survey-title");
   const qualtricsSurveyFrame = document.querySelector("#qualtrics-survey-frame");
   const qualtricsSurveyLink = document.querySelector("#qualtrics-survey-link");
+  const surveyQr = document.querySelector("#survey-qr");
+  const surveyQrLink = document.querySelector("#survey-qr-link");
   const routeStatus = document.querySelector("#route-status");
   const screenStatus = document.querySelector("#screen-status");
   const videoDialog = document.querySelector("#video-dialog");
@@ -92,6 +95,10 @@
   const attractStage = document.querySelector("#attract-stage");
   const attractVideo = document.querySelector("#attract-video");
   const videoShortcut = document.querySelector(".journey-shortcut--video");
+  const personaOverlay = document.querySelector("#persona-overlay");
+  const personaOverlayStage = document.querySelector("#persona-overlay-stage");
+  const personaOverlayFrame = document.querySelector("#persona-overlay-frame");
+  const personaOverlayPanel = document.querySelector("#persona-overlay-panel");
 
   let activeScreen = "journey";
   let selectedPersona = null;
@@ -101,6 +108,13 @@
   let attractTransitionTimer = null;
   let attractLoopTimer = null;
   let attractAudioBlocked = false;
+  let personaOverlayActive = false;
+  let personaOverlayCard = null;
+  let personaOverlayTimer = null;
+
+  function prefersReducedMotion() {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
 
   function createElement(tagName, className, text) {
     const element = document.createElement(tagName);
@@ -196,6 +210,12 @@
     qualtricsSurvey.hidden = true;
     qualtricsSurveyFrame.src = "about:blank";
     qualtricsSurveyLink.href = CONFIG.feedbackSurveys.general;
+    if (surveyQr) {
+      surveyQr.hidden = true;
+    }
+    if (surveyQrLink) {
+      surveyQrLink.href = CONFIG.feedbackSurveys.completion;
+    }
   }
 
   function getFeedbackSurveyUrl(isCompletion) {
@@ -225,7 +245,13 @@
       : "Use this quick survey to share what is working and what would make the experience stronger.";
     feedbackSupport.hidden = isCompletion;
     completionReflection.hidden = !isCompletion;
-    qualtricsSurvey.hidden = false;
+    if (completionRecap) {
+      completionRecap.hidden = !isCompletion;
+    }
+    qualtricsSurvey.hidden = isCompletion;
+    if (surveyQr) {
+      surveyQr.hidden = !isCompletion;
+    }
     feedbackFormContent.hidden = true;
     feedbackForm.setAttribute(
       "aria-label",
@@ -246,8 +272,15 @@
       : "Feedback form integration coming soon";
     feedbackFields.disabled = true;
     const surveyUrl = getFeedbackSurveyUrl(isCompletion);
-    qualtricsSurveyFrame.src = surveyUrl;
-    qualtricsSurveyLink.href = surveyUrl;
+    if (isCompletion) {
+      if (surveyQrLink) {
+        surveyQrLink.href = surveyUrl;
+      }
+      qualtricsSurveyFrame.src = "about:blank";
+    } else {
+      qualtricsSurveyFrame.src = surveyUrl;
+      qualtricsSurveyLink.href = surveyUrl;
+    }
   }
 
   function openFeedback(isCompletion = false) {
@@ -354,28 +387,156 @@
     }
   }
 
-  function selectPersona(personaId) {
+  function getFlyTransform(card) {
+    if (!personaOverlayStage || !card) {
+      return null;
+    }
+
+    const previous = personaOverlayStage.style.transform;
+    personaOverlayStage.style.transform = "none";
+    const start = personaOverlayStage.getBoundingClientRect();
+    personaOverlayStage.style.transform = previous;
+    const target = card.getBoundingClientRect();
+
+    if (!start.width || !start.height) {
+      return null;
+    }
+
+    const scale = Math.min(target.width / start.width, target.height / start.height);
+    const translateX = target.left - start.left + (target.width - start.width * scale) / 2;
+    const translateY = target.top - start.top + (target.height - start.height * scale) / 2;
+    return `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+  }
+
+  function finalizePersonaTransition(callback) {
+    window.clearTimeout(personaOverlayTimer);
+    let done = false;
+    const finish = () => {
+      if (done) {
+        return;
+      }
+      done = true;
+      personaOverlay.removeEventListener("transitionend", onEnd);
+      callback();
+    };
+    const onEnd = (event) => {
+      if (event.target === personaOverlay && event.propertyName === "opacity") {
+        finish();
+      }
+    };
+    personaOverlay.addEventListener("transitionend", onEnd);
+    personaOverlayTimer = window.setTimeout(finish, 720);
+  }
+
+  function openPersonaOverlay(persona, card) {
+    if (!personaOverlay || !personaOverlayStage) {
+      return;
+    }
+
+    personaOverlayActive = true;
+    selectedPersona = persona;
+    personaOverlayCard = card || personaOverlayCard;
+    shell.dataset.personaOpen = "true";
+    if (experienceEl) {
+      experienceEl.inert = true;
+    }
+
+    const courseUrl = getSafeCourseUrl(persona);
+    if (persona.destination && courseUrl) {
+      personaOverlayStage.dataset.mode = "course";
+      personaOverlayPanel.hidden = true;
+      personaOverlayFrame.hidden = false;
+      personaOverlayFrame.title = `${persona.label} learning experience`;
+      personaOverlayStage.setAttribute("aria-label", `${persona.label} learning experience`);
+      personaOverlayFrame.src = courseUrl.href;
+      announce(`${persona.label} experience opening.`);
+    } else {
+      personaOverlayStage.dataset.mode = "placeholder";
+      personaOverlayFrame.hidden = true;
+      personaOverlayFrame.src = "about:blank";
+      personaOverlayPanel.hidden = false;
+      updatePersonaPreview(persona);
+      personaOverlayStage.setAttribute("aria-label", `${persona.label} persona`);
+      routeStatus.textContent = persona.destination
+        ? "The configured course URL is not on the approved HTTPS origin list."
+        : "No live course URL is connected yet. Showing the local demo state.";
+      announce(`${persona.label} persona selected. Course placeholder displayed.`);
+    }
+
+    personaOverlay.hidden = false;
+    personaOverlay.setAttribute("aria-hidden", "false");
+
+    window.clearTimeout(personaOverlayTimer);
+    const fly = prefersReducedMotion() ? null : getFlyTransform(personaOverlayCard);
+    personaOverlayStage.style.transition = "none";
+    personaOverlay.classList.add("is-collapsing");
+    if (fly) {
+      personaOverlayStage.style.transform = fly;
+    }
+    // Force reflow so the collapsed/faded starting state commits before animating.
+    void personaOverlayStage.offsetWidth;
+    personaOverlayStage.style.transition = "";
+    personaOverlay.classList.remove("is-collapsing");
+    personaOverlayStage.style.transform = "";
+
+    window.requestAnimationFrame(() => {
+      personaOverlayStage.focus({ preventScroll: true });
+    });
+
+    resetIdleTimer();
+  }
+
+  function closePersonaOverlay({ animate = true, toAttract = false } = {}) {
+    if (!personaOverlayActive) {
+      return;
+    }
+
+    personaOverlayActive = false;
+    shell.dataset.personaOpen = "false";
+    if (experienceEl) {
+      experienceEl.inert = false;
+    }
+
+    const finish = () => {
+      personaOverlay.hidden = true;
+      personaOverlay.setAttribute("aria-hidden", "true");
+      personaOverlay.classList.remove("is-collapsing");
+      personaOverlayStage.style.transition = "";
+      personaOverlayStage.style.transform = "";
+      personaOverlayFrame.src = "about:blank";
+      personaOverlayFrame.hidden = true;
+      personaOverlayPanel.hidden = true;
+    };
+
+    const fly = animate && !prefersReducedMotion() ? getFlyTransform(personaOverlayCard) : null;
+    if (fly) {
+      personaOverlayStage.style.transition = "";
+      personaOverlayStage.style.transform = fly;
+      personaOverlay.classList.add("is-collapsing");
+      finalizePersonaTransition(finish);
+    } else {
+      finish();
+    }
+
+    if (!toAttract) {
+      if (personaOverlayCard) {
+        window.requestAnimationFrame(() => personaOverlayCard.focus({ preventScroll: true }));
+      }
+      announce("Returned to all leadership personas.");
+      resetIdleTimer();
+    }
+  }
+
+  function selectPersona(personaId, card) {
     const persona = personaById.get(personaId);
     if (!persona) {
       announce("That persona is not available.");
       return;
     }
 
-    updatePersonaPreview(persona);
-    const courseUrl = getSafeCourseUrl(persona);
-
-    if (courseUrl) {
-      window.location.assign(courseUrl.href);
-      return;
-    }
-
-    showScreen("persona", {
-      announce: `${persona.label} persona selected. Course placeholder displayed.`,
-    });
-
-    routeStatus.textContent = persona.destination
-      ? "The configured course URL is not on the approved HTTPS origin list."
-      : "No live course URL is connected yet. Showing the local demo state.";
+    personaOverlayCard =
+      card || personaGrid.querySelector(`[data-persona="${CSS.escape(personaId)}"]`);
+    openPersonaOverlay(persona, personaOverlayCard);
   }
 
   function removeCompletionQuery() {
@@ -392,6 +553,7 @@
     selectedPersona = null;
     removeCompletionQuery();
     closeDialogs();
+    closePersonaOverlay({ animate: false });
     showScreen("journey", {
       announce: "Returned to all leadership personas.",
     });
@@ -422,13 +584,19 @@
         closeDialogs();
         break;
       case "back-to-journey":
+        closePersonaOverlay({ animate: false });
         showScreen("journey", {
           announce: "Returned to all leadership personas.",
         });
         break;
+      case "close-persona":
+        closePersonaOverlay();
+        break;
       case "continue-feedback":
         if (selectedPersona) {
-          showScreen("journey", { focus: false });
+          const persona = selectedPersona;
+          closePersonaOverlay({ animate: false });
+          selectedPersona = persona;
           openFeedback(true);
         }
         break;
@@ -443,7 +611,7 @@
   function handleClick(event) {
     const personaButton = event.target.closest("[data-persona]");
     if (personaButton) {
-      selectPersona(personaButton.dataset.persona);
+      selectPersona(personaButton.dataset.persona, personaButton);
       return;
     }
 
@@ -461,6 +629,43 @@
 
     personaButton.classList.add("is-pressed");
     window.setTimeout(() => personaButton.classList.remove("is-pressed"), 240);
+  }
+
+  function handlePersonaFrameMessage(event) {
+    if (!personaOverlayFrame || event.source !== personaOverlayFrame.contentWindow) {
+      return;
+    }
+    if (event.origin !== window.location.origin) {
+      return;
+    }
+
+    const data = event.data;
+    if (!data || typeof data !== "object") {
+      return;
+    }
+
+    switch (data.type) {
+      case "course:activity":
+        resetIdleTimer();
+        break;
+      case "course:return-home":
+        closePersonaOverlay();
+        break;
+      case "course:complete": {
+        const persona =
+          (typeof data.personaId === "string" && personaById.get(data.personaId)) ||
+          selectedPersona;
+        closePersonaOverlay({ animate: false });
+        if (persona) {
+          selectedPersona = persona;
+          updatePersonaPreview(persona);
+          openFeedback(true);
+        }
+        break;
+      }
+      default:
+        break;
+    }
   }
 
   function showCompletionFromQuery() {
@@ -677,6 +882,7 @@
     selectedPersona = null;
     removeCompletionQuery();
     closeDialogs();
+    closePersonaOverlay({ animate: false, toAttract: true });
     showScreen("journey", { focus: false });
     enterAttract({ animate: true });
     announce("Returned to the Leading Edge welcome loop after inactivity.");
@@ -713,6 +919,7 @@
   document.addEventListener("pointerdown", handlePointerDown, { passive: true });
   document.addEventListener("pointerdown", resetIdleTimer, { passive: true });
   document.addEventListener("keydown", resetIdleTimer);
+  window.addEventListener("message", handlePersonaFrameMessage);
   feedbackForm?.addEventListener("submit", handleFeedbackSubmit);
   feedbackDialog?.addEventListener("close", () => {
     completionFeedbackActive = false;

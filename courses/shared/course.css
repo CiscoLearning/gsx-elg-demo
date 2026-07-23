@@ -68,7 +68,9 @@ button {
   display: grid;
   height: 100dvh;
   min-height: 100vh;
-  grid-template-rows: auto minmax(0, 1fr);
+  /* Branding + "All personas" now live in the host page's top bar, so the
+     in-frame header is gone and the content owns the full pop-up height. */
+  grid-template-rows: minmax(0, 1fr);
   overflow: hidden;
 }
 
@@ -176,11 +178,11 @@ button {
 }
 
 .course-main {
-  width: min(1500px, calc(100% - 64px));
+  width: min(1680px, calc(100% - 40px));
   height: 100%;
   min-height: 0;
   margin: 0 auto;
-  padding: clamp(16px, 2.8vh, 32px) 0;
+  padding: clamp(20px, 2.6vh, 34px) 0;
   overflow: hidden;
 }
 
@@ -318,7 +320,7 @@ button {
   align-items: end;
   justify-content: space-between;
   gap: var(--space-6);
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-4);
 }
 
 .course-step__header h1 {
@@ -348,12 +350,12 @@ button {
 
 .course-step__footer {
   display: flex;
-  min-height: 72px;
+  min-height: 64px;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-5);
-  margin-top: var(--space-4);
-  padding-top: var(--space-4);
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(13, 39, 77, 0.72);
 }
@@ -592,6 +594,51 @@ button {
 
   .course-button {
     min-height: 52px;
+  }
+}
+
+/* Large-format displays (e.g. a Webex Board Pro at 4K/QHD). Matches the host
+   page tier so the in-frame content keeps scaling with the panel. */
+@media (min-width: 1921px) and (min-height: 1200px) {
+  .course-main {
+    width: min(2500px, calc(100% - 72px));
+    padding: clamp(28px, 3vh, 52px) 0;
+  }
+
+  .course-eyebrow {
+    font-size: 1rem;
+  }
+
+  .course-step__header h1 {
+    font-size: clamp(3.4rem, 3vw, 4.8rem);
+  }
+
+  .course-step__header p {
+    max-width: 46rem;
+    font-size: clamp(1.15rem, 1vw, 1.6rem);
+  }
+
+  .course-step__footer p {
+    font-size: clamp(1rem, 0.9vw, 1.35rem);
+  }
+
+  .course-button,
+  .course-home-link {
+    min-height: 72px;
+    font-size: clamp(1.05rem, 0.9vw, 1.35rem);
+  }
+
+  .course-copy h1 {
+    font-size: clamp(4rem, 4vw, 6.4rem);
+  }
+
+  .course-copy__summary {
+    font-size: clamp(1.3rem, 1.2vw, 1.8rem);
+  }
+
+  .course-chip {
+    min-height: 38px;
+    font-size: 0.95rem;
   }
 }
 

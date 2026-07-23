@@ -121,6 +121,47 @@ button {
   object-fit: contain;
 }
 
+.brand-bar__end {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 1.8vw, 30px);
+}
+
+/* Surfaced only while a persona pop-up is open (see [data-persona-open]),
+   so the top bar owns the "All personas" action instead of the pop-up. */
+.brand-bar__back {
+  display: none;
+  min-height: 52px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 clamp(18px, 1.5vw, 26px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--white);
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    transform 180ms var(--ease-cisco),
+    background 180ms var(--ease-cisco),
+    border-color 180ms var(--ease-cisco);
+  touch-action: manipulation;
+}
+
+.brand-bar__back:hover {
+  border-color: rgba(255, 255, 255, 0.44);
+  background: rgba(255, 255, 255, 0.14);
+  transform: scale(1.02);
+}
+
+.brand-bar__back:active {
+  transform: scale(0.99);
+}
+
+.kiosk-shell[data-persona-open="true"] .brand-bar__back {
+  display: inline-flex;
+}
+
 .experience,
 .screen {
   width: 100%;
@@ -201,6 +242,7 @@ h2 {
 .button:focus-visible,
 .persona-card:focus-visible,
 .back-button:focus-visible,
+.brand-bar__back:focus-visible,
 .journey-shortcut:focus-visible,
 .dialog-close:focus-visible,
 .intro-video:focus-visible {
@@ -846,10 +888,6 @@ h2 {
 
 /* Persona placeholder */
 
-.screen--persona {
-  padding-top: clamp(124px, 12vh, 148px);
-}
-
 .back-button {
   display: inline-flex;
   min-height: 48px;
@@ -955,6 +993,103 @@ h2 {
   margin: 20px 0 0;
   color: var(--cisco-sky-blue);
   font-size: 0.9rem;
+}
+
+/* Persona overlay (fly-in experience layer) */
+
+.kiosk-shell[data-persona-open="true"] .screen--journey {
+  transform: scale(0.94);
+  filter: blur(6px) brightness(0.52);
+  transition:
+    transform 620ms var(--ease-cisco),
+    filter 620ms var(--ease-cisco);
+}
+
+.persona-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: grid;
+  align-items: stretch;
+  justify-items: center;
+  padding:
+    calc(var(--header-height) + clamp(8px, 1.2vh, 18px))
+    clamp(20px, 2.4vw, 56px)
+    clamp(16px, 2vh, 32px);
+  opacity: 1;
+  transition: opacity 620ms var(--ease-cisco);
+  will-change: opacity;
+}
+
+.persona-overlay[hidden] {
+  display: none;
+}
+
+.persona-overlay.is-collapsing {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.persona-overlay__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(6, 20, 40, 0.55);
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+}
+
+.persona-overlay__stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(1780px, 100%);
+  height: 100%;
+  max-height: 100%;
+  gap: clamp(10px, 1.2vh, 18px);
+  transform-origin: top left;
+  transition: transform 620ms var(--ease-cisco);
+  will-change: transform;
+}
+
+.persona-overlay__stage:focus {
+  outline: none;
+}
+
+.persona-overlay__frame {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: clamp(22px, 2.1vw, 36px);
+  background: var(--cisco-midnight-blue);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 30px 90px rgba(0, 0, 0, 0.42),
+    0 0 60px rgba(0, 188, 235, 0.14);
+}
+
+.persona-overlay__panel {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  border: 1px solid var(--night-border);
+  border-radius: clamp(22px, 2.1vw, 36px);
+  background:
+    linear-gradient(180deg, rgba(30, 68, 113, 0.55), rgba(13, 39, 77, 0.86)),
+    var(--cisco-midnight-blue);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.42);
+}
+
+.persona-overlay__panel .persona-preview {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: clamp(28px, 4vh, 56px) clamp(32px, 4vw, 72px);
 }
 
 /* Attract / hero */
@@ -1267,14 +1402,24 @@ h2 {
   width: 100%;
 }
 
+.experience-dialog--feedback.is-completion .feedback-layout {
+  align-items: start;
+}
+
 .feedback-copy {
   max-width: 650px;
 }
 
 .feedback-copy h1 {
-  max-width: 15ch;
-  margin-bottom: 0;
-  font-size: clamp(2.2rem, 3vw, 3.5rem);
+  max-width: 26ch;
+  margin-bottom: var(--space-4);
+  font-size: clamp(1.85rem, 2.3vw, 2.7rem);
+  line-height: 1.14;
+}
+
+.experience-dialog--feedback.is-completion .feedback-copy h1 {
+  max-width: none;
+  font-weight: 600;
 }
 
 .feedback-copy > p:not(.eyebrow) {
@@ -1289,6 +1434,7 @@ h2 {
 
 .completion-reflection h2 {
   margin: 0;
+  color: var(--cisco-sky-blue);
   font-size: clamp(1.5rem, 2vw, 2.15rem);
   font-weight: 500;
   line-height: 1.24;
@@ -1298,6 +1444,100 @@ h2 {
   margin: var(--space-4) 0 0;
   color: rgba(255, 255, 255, 0.68);
   font-size: clamp(1rem, 1.05vw, 1.2rem);
+}
+
+.completion-recap {
+  margin: 0;
+}
+
+.completion-recap h2 {
+  margin: var(--space-3) 0 0;
+  font-size: clamp(1.6rem, 2.2vw, 2.4rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.completion-recap p {
+  margin: var(--space-4) 0 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: clamp(1.02rem, 1.15vw, 1.28rem);
+  line-height: 1.6;
+}
+
+.completion-recap__links {
+  margin-top: var(--space-5);
+}
+
+.completion-recap__links:empty {
+  display: none;
+}
+
+.survey-qr {
+  margin: 0 0 var(--space-6);
+  padding: clamp(18px, 1.5vw, 24px);
+  border: 1px solid var(--night-border);
+  border-radius: 20px;
+  background: rgba(13, 39, 77, 0.5);
+}
+
+.survey-qr__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: var(--space-3);
+}
+
+.survey-qr h2 {
+  margin: 0 0 var(--space-4);
+  font-size: clamp(1.2rem, 1.4vw, 1.55rem);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.survey-qr__body {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 1.6vw, 24px);
+}
+
+.survey-qr__code {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: clamp(104px, 9vw, 132px);
+  height: clamp(104px, 9vw, 132px);
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--white);
+}
+
+.survey-qr__code img,
+.survey-qr__code svg,
+.survey-qr__code canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.survey-qr__code-note {
+  color: rgba(13, 39, 77, 0.55);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.survey-qr__text {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.74);
+  font-size: clamp(0.95rem, 1vw, 1.12rem);
+  line-height: 1.5;
+}
+
+.survey-qr__text a {
+  color: var(--cisco-sky-blue);
+  font-weight: 700;
 }
 
 .button__arrow--back {
@@ -1808,6 +2048,52 @@ h2 {
   .dialog-close--floating {
     top: 16px;
     right: 16px;
+  }
+}
+
+/* Large-format displays (e.g. a Webex Board Pro configured for 4K/QHD output).
+   Only triggers on genuinely large panels so the tuned 1080p look is untouched.
+   Lets the top bar and pop-up keep scaling instead of capping in the middle. */
+@media (min-width: 1921px) and (min-height: 1200px) {
+  :root {
+    --header-height: clamp(120px, 8vh, 180px);
+  }
+
+  .brand-bar__leading-edge {
+    width: clamp(320px, 17vw, 480px);
+  }
+
+  .brand-bar__partner {
+    width: clamp(108px, 5.6vw, 156px);
+    height: clamp(108px, 5.6vw, 156px);
+  }
+
+  .brand-bar__back {
+    min-height: 72px;
+    padding: 0 clamp(28px, 1.8vw, 40px);
+    font-size: clamp(1.15rem, 0.95vw, 1.5rem);
+  }
+
+  .persona-overlay {
+    padding-right: clamp(40px, 3vw, 96px);
+    padding-left: clamp(40px, 3vw, 96px);
+  }
+
+  .persona-overlay__stage {
+    width: min(2600px, 94vw);
+    gap: clamp(16px, 1.2vh, 28px);
+  }
+
+  .persona-preview__copy > p:not(.eyebrow, .route-status) {
+    font-size: clamp(1.3rem, 1.1vw, 1.9rem);
+  }
+
+  .placeholder-panel strong {
+    font-size: 1.25rem;
+  }
+
+  .placeholder-panel > span:last-child {
+    font-size: 1.05rem;
   }
 }
 

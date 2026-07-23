@@ -17,6 +17,32 @@
   let idleTimer = null;
   let autoplayTimer = null;
 
+  // When the course is opened inside the home kiosk overlay it runs in an
+  // iframe. In that case we hand navigation (close / completion / idle) back to
+  // the parent window via postMessage instead of navigating this frame.
+  const embedded = window.self !== window.top;
+  const homeOrigin = window.location.origin;
+  const personaId = (() => {
+    try {
+      return new URL(shell?.dataset.completionUrl || "", window.location.href).searchParams.get(
+        "complete",
+      );
+    } catch {
+      return null;
+    }
+  })();
+
+  function postToParent(message) {
+    if (!embedded) {
+      return;
+    }
+    try {
+      window.parent.postMessage(message, homeOrigin);
+    } catch {
+      /* Parent is unavailable; ignore. */
+    }
+  }
+
   function announce(message) {
     if (!status) {
       return;
@@ -125,6 +151,9 @@
   }
 
   function resetIdleTimer() {
+    if (embedded) {
+      postToParent({ type: "course:activity" });
+    }
     window.clearTimeout(idleTimer);
     idleTimer = window.setTimeout(() => {
       const hasPlayingVideo = videos.some((video) => !video.paused && !video.ended);
@@ -134,6 +163,10 @@
       }
 
       pauseVideos();
+      if (embedded) {
+        postToParent({ type: "course:return-home" });
+        return;
+      }
       navigateLocal(shell.dataset.homeUrl);
     }, IDLE_TIMEOUT_MS);
   }
@@ -147,10 +180,18 @@
         break;
       case "complete-course":
         pauseVideos();
+        if (embedded) {
+          postToParent({ type: "course:complete", personaId });
+          break;
+        }
         navigateLocal(shell.dataset.completionUrl);
         break;
       case "return-home": {
         pauseVideos();
+        if (embedded) {
+          postToParent({ type: "course:return-home" });
+          break;
+        }
         const homeUrl = getSafeLocalUrl(shell.dataset.homeUrl);
         if (homeUrl) {
           // Signal the landing page to open the persona grid directly
