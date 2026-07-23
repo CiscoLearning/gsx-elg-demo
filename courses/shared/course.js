@@ -12,6 +12,8 @@
   );
   const frames = Array.from(document.querySelectorAll(".course-frame"));
   const videos = Array.from(document.querySelectorAll("video"));
+  const stepperItems = Array.from(document.querySelectorAll(".course-stepper__item"));
+  const stepOrder = stepperItems.map((item) => item.dataset.step);
 
   let activeStep = shell?.dataset.initialStep || steps.keys().next().value;
   let idleTimer = null;
@@ -117,6 +119,25 @@
     }, delay);
   }
 
+  function updateStepper(name) {
+    if (!stepperItems.length) {
+      return;
+    }
+
+    const currentIndex = stepOrder.indexOf(name);
+    stepperItems.forEach((item, index) => {
+      const isCurrent = index === currentIndex;
+      const isComplete = currentIndex > -1 && index < currentIndex;
+      item.classList.toggle("is-current", isCurrent);
+      item.classList.toggle("is-complete", isComplete);
+      if (isCurrent) {
+        item.setAttribute("aria-current", "step");
+      } else {
+        item.removeAttribute("aria-current");
+      }
+    });
+  }
+
   function focusStep(step) {
     const heading = step.querySelector("h1, h2");
     if (!heading) {
@@ -144,6 +165,7 @@
 
     activeStep = name;
     shell.dataset.activeStep = name;
+    updateStepper(name);
     window.scrollTo({ top: 0, behavior: "auto" });
     window.requestAnimationFrame(() => focusStep(target));
     announce(`${target.dataset.stepLabel || name} displayed.`);

@@ -7,8 +7,8 @@
     <meta name="color-scheme" content="dark" />
     <title>Cisco Leading Edge | GSX</title>
     <link rel="icon" href="visual-assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=20260722-15" />
-    <script src="app.js?v=20260722-15" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20260722-18" />
+    <script src="app.js?v=20260722-18" defer></script>
   </head>
   <body>
     <div class="kiosk-shell">
@@ -200,7 +200,18 @@
           <button class="attract__enter" type="button" data-action="enter-experience">
             <span class="attract__enter-pulse" aria-hidden="true"></span>
             <span class="attract__enter-inner">
-              <span class="eyebrow">Leading Edge</span>
+              <span class="attract__lockup">
+                <img
+                  class="attract__lockup-logo"
+                  src="visual-assets/Harvard Business Impact.png"
+                  alt="Harvard Business Impact"
+                />
+                <span class="attract__lockup-wordmark">
+                  <span class="attract__lockup-word attract__lockup-word--the">The</span>
+                  <span class="attract__lockup-word attract__lockup-word--leading">Leading</span>
+                  <span class="attract__lockup-word attract__lockup-word--edge">Edge</span>
+                </span>
+              </span>
               <strong class="attract__enter-title">Gain Your Edge</strong>
               <span class="attract__enter-sub">
                 Choose your persona in the Leading Edge framework.
@@ -344,12 +355,9 @@
               hidden
             >
               <span class="status-chip">Your recap</span>
-              <h2 id="completion-recap-title">Key takeaways from your experience</h2>
-              <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
-                incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
-                exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-              </p>
+              <h2 id="completion-recap-title">Key takeaways</h2>
+              <p class="completion-recap__lead" id="completion-recap-lead"></p>
+              <ul class="completion-recap__list" id="completion-recap-list"></ul>
               <div class="completion-recap__links" id="completion-recap-links">
                 <!-- Placeholder for the upcoming QR code and Skills Studio link. -->
               </div>

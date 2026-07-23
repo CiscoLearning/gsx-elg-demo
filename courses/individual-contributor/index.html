@@ -12,8 +12,8 @@
     />
     <title>Individual Contributor | Leading Edge</title>
     <link rel="icon" href="../../visual-assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../shared/course.css?v=20260722-15" />
-    <script src="../shared/course.js?v=20260722-15" defer></script>
+    <link rel="stylesheet" href="../shared/course.css?v=20260722-18" />
+    <script src="../shared/course.js?v=20260722-18" defer></script>
   </head>
   <body>
     <div
@@ -24,6 +24,45 @@
       data-completion-url="../../?complete=individual-contributor"
     >
       <main class="course-main">
+        <nav class="course-stepper" aria-label="Experience progress">
+          <ol class="course-stepper__list">
+            <li class="course-stepper__item" data-step="video">
+              <button
+                class="course-stepper__pill"
+                type="button"
+                data-action="show-step"
+                data-target-step="video"
+              >
+                <span class="course-stepper__index" aria-hidden="true">1</span>
+                <span class="course-stepper__label">Video introduction</span>
+              </button>
+            </li>
+            <li class="course-stepper__item" data-step="connection">
+              <button
+                class="course-stepper__pill"
+                type="button"
+                data-action="show-step"
+                data-target-step="connection"
+              >
+                <span class="course-stepper__index" aria-hidden="true">2</span>
+                <span class="course-stepper__label">The Connections</span>
+              </button>
+            </li>
+            <li class="course-stepper__item" data-step="value-stick">
+              <button
+                class="course-stepper__pill"
+                type="button"
+                data-action="show-step"
+                data-target-step="value-stick"
+              >
+                <span class="course-stepper__index" aria-hidden="true">3</span>
+                <span class="course-stepper__label">Interactive Value Stick</span>
+              </button>
+            </li>
+          </ol>
+        </nav>
+
+        <div class="course-stage">
         <section
           class="course-step course-intro"
           data-course-step="video"
@@ -38,18 +77,14 @@
               Start with Harvard’s Value Stick framework, then explore how customer value and
               operational effort shape the value you create.
             </p>
-            <div class="course-meta" aria-label="Experience details">
-              <span class="course-chip">Video introduction</span>
-              <span class="course-chip">Interactive Value Stick</span>
-            </div>
             <div class="course-actions">
               <button
                 class="course-button"
                 type="button"
                 data-action="show-step"
-                data-target-step="value-stick"
+                data-target-step="connection"
               >
-                Continue to interactive
+                Continue
                 <span aria-hidden="true">→</span>
               </button>
             </div>
@@ -60,7 +95,7 @@
               class="course-video"
               controls
               playsinline
-              preload="auto"
+              preload="metadata"
               poster="../../media/value-stick-poster.png"
             >
               <source src="../../media/Strategy_ A Plan to Create Value.mp4" type="video/mp4" />
@@ -70,6 +105,59 @@
               Watch Harvard’s Value Stick introduction here, then continue to the interactive.
               Captions will be added when the approved file is available.
             </p>
+          </div>
+        </section>
+
+        <section
+          class="course-step course-step--connection"
+          data-course-step="connection"
+          data-step-label="The Connections"
+          aria-labelledby="ic-connection-title"
+          hidden
+        >
+          <div class="course-connection">
+            <p class="course-eyebrow">Individual contributor · Connect</p>
+            <h1 id="ic-connection-title">Connect the framework to your world</h1>
+            <div class="course-connection__body">
+              <p class="course-connection__lead">
+                You just saw how Harvard’s Value Stick explains where value comes from. Now it’s
+                time to make it yours.
+              </p>
+              <p>
+                The Value Stick has two ends. <strong>Willingness to Pay (WTP)</strong> reflects how
+                much customers value what you deliver. <strong>Willingness to Sell (WTS)</strong>
+                reflects the cost and effort of delivering it. The space between them is the
+                <strong>value you create</strong> — and as an individual contributor, you influence
+                both ends every day.
+              </p>
+              <p>
+                In the interactive that’s next, you’ll move the WTP and WTS levers yourself and watch
+                how each choice reshapes the total value created. The goal isn’t a perfect number —
+                it’s the intuition for how your daily decisions raise customer value and lower the
+                cost of great work.
+              </p>
+            </div>
+          </div>
+
+          <div class="course-step__footer">
+            <button
+              class="course-button course-button--quiet"
+              type="button"
+              data-action="show-step"
+              data-target-step="video"
+            >
+              <span aria-hidden="true">←</span>
+              Back to video
+            </button>
+            <button
+              class="course-button"
+              type="button"
+              data-action="show-step"
+              data-target-step="value-stick"
+            >
+              Continue to interactive
+              <span aria-hidden="true">→</span>
+            </button>
           </div>
         </section>
 
@@ -93,7 +181,7 @@
 
           <iframe
             class="course-frame course-frame--value-stick"
-            src="interactive/value-stick.html?v=20260722-15"
+            src="interactive/value-stick.html?v=20260722-18"
             title="Interactive Value Stick"
             sandbox="allow-scripts"
           ></iframe>
@@ -103,10 +191,10 @@
               class="course-button course-button--quiet"
               type="button"
               data-action="show-step"
-              data-target-step="video"
+              data-target-step="connection"
             >
               <span aria-hidden="true">←</span>
-              Back to video
+              Back
             </button>
             <p>Your slider choices remain in this browser session and are not stored or transmitted.</p>
             <button class="course-button" type="button" data-action="complete-course">
@@ -115,6 +203,7 @@
             </button>
           </div>
         </section>
+        </div>
 
         <p class="course-status visually-hidden" id="course-status" role="status" aria-live="polite"></p>
       </main>

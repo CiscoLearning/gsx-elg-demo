@@ -20,6 +20,23 @@
           "Strengthen the habits, conversations, and decisions that help you lead through your everyday work.",
         image: "visual-assets/personas/individual-contributor.svg",
         destination: "courses/individual-contributor/",
+        recap: Object.freeze({
+          lead: "You just worked the two levers of Harvard’s Value Stick. Here’s what to carry back to your accounts.",
+          takeaways: Object.freeze([
+            Object.freeze({
+              label: "Value lives in the gap.",
+              text: "The value you create is the space between what a customer will pay (WTP) and what it costs to deliver (WTS). Your job on every deal is to widen that gap — from both ends.",
+            }),
+            Object.freeze({
+              label: "Raise WTP with outcomes, not features.",
+              text: "Customers pay more when you connect Cisco’s capabilities to the result they actually care about. Sell the outcome, and the price conversation gets easier.",
+            }),
+            Object.freeze({
+              label: "Lower WTS by removing friction.",
+              text: "Cleaner scoping, the right SE at the right moment, an easier path to yes — every step you simplify lowers the cost to deliver without discounting your way there.",
+            }),
+          ]),
+        }),
       }),
       Object.freeze({
         id: "people-leader",
@@ -30,6 +47,23 @@
           "Explore practical ways to coach, align, and support a team through change and opportunity.",
         image: "visual-assets/personas/people-leader.svg",
         destination: null,
+        recap: Object.freeze({
+          lead: "Leading a team through a full quarter comes down to a few repeatable moves. Here’s what to carry back to your people.",
+          takeaways: Object.freeze([
+            Object.freeze({
+              label: "Decide on the real constraint.",
+              text: "When everyone wants your time, name what is actually blocking progress and solve that first — not the loudest request in your inbox.",
+            }),
+            Object.freeze({
+              label: "Coach, don’t take over.",
+              text: "Jumping in wins today’s deal and keeps the rep dependent on you. Asking the sharp question builds someone who wins the next one without you.",
+            }),
+            Object.freeze({
+              label: "Protect what’s expensive to defer.",
+              text: "The quiet problems — a struggling rep, a deal you’re avoiding — are the ones that detonate in week 12. Give them weight now, not later.",
+            }),
+          ]),
+        }),
       }),
       Object.freeze({
         id: "aspiring-director",
@@ -40,6 +74,23 @@
           "Practice connecting priorities, influencing across teams, and leading beyond your immediate scope.",
         image: "visual-assets/personas/aspiring-director.svg",
         destination: null,
+        recap: Object.freeze({
+          lead: "Leading beyond your own scope means winning people who don’t report to you. Here’s what to take forward.",
+          takeaways: Object.freeze([
+            Object.freeze({
+              label: "Influence is a trust job, not an org-chart job.",
+              text: "In a matrix, the people you depend on don’t work for you. Alignment comes from trust — being credible, being clear, and showing you care about their outcome too.",
+            }),
+            Object.freeze({
+              label: "Read the room before you make the case.",
+              text: "Name what each stakeholder actually cares about first. Your logic lands only when someone is ready to hear it.",
+            }),
+            Object.freeze({
+              label: "Trade rescuing for enabling.",
+              text: "The shift from top performer to leader is getting results through others — even when doing it yourself would be faster today.",
+            }),
+          ]),
+        }),
       }),
       Object.freeze({
         id: "director",
@@ -50,6 +101,23 @@
           "Consider how direction, culture, and enterprise-wide choices come together to create lasting impact.",
         image: "visual-assets/personas/director.svg",
         destination: "courses/director/",
+        recap: Object.freeze({
+          lead: "You just ran a portfolio under pressure. Here’s the operating rhythm to take back to your team.",
+          takeaways: Object.freeze([
+            Object.freeze({
+              label: "Focus makes value visible.",
+              text: "If you can’t name your top priorities in a sentence each, neither can your team. Clarity is the multiplier that makes everything downstream faster.",
+            }),
+            Object.freeze({
+              label: "Prioritizing protects capacity.",
+              text: "Saying yes to everything spreads your team thin and produces mediocre outcomes everywhere. Real strategy is deciding what you will not do.",
+            }),
+            Object.freeze({
+              label: "Mobilize, then adapt.",
+              text: "Align the people you depend on to the “how,” then change the play when the data shifts — before the market forces the change on you.",
+            }),
+          ]),
+        }),
       }),
     ]),
   });
@@ -72,6 +140,8 @@
   const feedbackSupport = document.querySelector("#feedback-support");
   const completionReflection = document.querySelector("#completion-reflection");
   const completionRecap = document.querySelector("#completion-recap");
+  const completionRecapLead = document.querySelector("#completion-recap-lead");
+  const completionRecapList = document.querySelector("#completion-recap-list");
   const completionThanks = document.querySelector("#completion-thanks");
   const feedbackForm = document.querySelector("#feedback-form");
   const feedbackFormContent = document.querySelector("#feedback-form-content");
@@ -245,6 +315,32 @@
     return url.href;
   }
 
+  function renderCompletionRecap(persona) {
+    if (!completionRecap || !completionRecapLead || !completionRecapList) {
+      return;
+    }
+
+    const recap = persona && persona.recap;
+    completionRecapList.replaceChildren();
+
+    if (!recap) {
+      completionRecapLead.textContent = "";
+      completionRecap.hidden = true;
+      return;
+    }
+
+    completionRecapLead.textContent = recap.lead || "";
+
+    recap.takeaways.forEach((item) => {
+      const li = document.createElement("li");
+      if (item.label) {
+        li.append(createElement("strong", null, `${item.label} `));
+      }
+      li.append(document.createTextNode(item.text));
+      completionRecapList.append(li);
+    });
+  }
+
   function configureFeedback(isCompletion) {
     completionFeedbackActive = isCompletion;
     resetFeedbackForm();
@@ -267,6 +363,9 @@
     completionReflection.hidden = !isCompletion;
     if (completionRecap) {
       completionRecap.hidden = !isCompletion;
+      if (isCompletion) {
+        renderCompletionRecap(selectedPersona);
+      }
     }
     qualtricsSurvey.hidden = isCompletion;
     if (surveyQr) {

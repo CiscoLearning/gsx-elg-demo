@@ -12,8 +12,8 @@
     />
     <title>Director | Leading Edge</title>
     <link rel="icon" href="../../visual-assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../shared/course.css?v=20260722-15" />
-    <script src="../shared/course.js?v=20260722-15" defer></script>
+    <link rel="stylesheet" href="../shared/course.css?v=20260722-18" />
+    <script src="../shared/course.js?v=20260722-18" defer></script>
   </head>
   <body>
     <div
@@ -24,6 +24,46 @@
       data-completion-url="../../?complete=director"
     >
       <main class="course-main">
+        <nav class="course-stepper" aria-label="Experience progress">
+          <ol class="course-stepper__list">
+            <li class="course-stepper__item" data-step="video">
+              <button
+                class="course-stepper__pill"
+                type="button"
+                data-action="show-step"
+                data-target-step="video"
+              >
+                <span class="course-stepper__index" aria-hidden="true">1</span>
+                <span class="course-stepper__label">Video briefing</span>
+              </button>
+            </li>
+            <li class="course-stepper__item" data-step="connection">
+              <button
+                class="course-stepper__pill"
+                type="button"
+                data-action="show-step"
+                data-target-step="connection"
+              >
+                <span class="course-stepper__index" aria-hidden="true">2</span>
+                <span class="course-stepper__label">The Connections</span>
+              </button>
+            </li>
+            <li class="course-stepper__item" data-step="simulation">
+              <button
+                class="course-stepper__pill"
+                type="button"
+                data-action="show-step"
+                data-target-step="simulation"
+              >
+                <span class="course-stepper__index" aria-hidden="true">3</span>
+                <span class="course-stepper__label">Interactive simulation</span>
+              </button>
+            </li>
+          </ol>
+
+        </nav>
+
+        <div class="course-stage">
         <section
           class="course-step course-intro"
           data-course-step="video"
@@ -38,18 +78,14 @@
               Start with a short briefing, then take command of a portfolio under pressure.
               Your choices will test how you focus, prioritize, mobilize, and adapt.
             </p>
-            <div class="course-meta" aria-label="Experience details">
-              <span class="course-chip">Video briefing</span>
-              <span class="course-chip">Interactive simulation</span>
-            </div>
             <div class="course-actions">
               <button
                 class="course-button"
                 type="button"
                 data-action="show-step"
-                data-target-step="simulation"
+                data-target-step="connection"
               >
-                Continue to simulation
+                Continue
                 <span aria-hidden="true">→</span>
               </button>
             </div>
@@ -60,7 +96,7 @@
               class="course-video"
               controls
               playsinline
-              preload="auto"
+              preload="metadata"
               poster="media/director-educate-poster.jpg"
             >
               <source src="media/director-educate.mp4" type="video/mp4" />
@@ -76,6 +112,59 @@
             <p class="course-video-note">
               Captions are available from the video controls. You may continue without watching.
             </p>
+          </div>
+        </section>
+
+        <section
+          class="course-step course-step--connection"
+          data-course-step="connection"
+          data-step-label="The Connections"
+          aria-labelledby="director-connection-title"
+          hidden
+        >
+          <div class="course-connection">
+            <p class="course-eyebrow">Director · Connect</p>
+            <h1 id="director-connection-title">From framework to the field</h1>
+            <div class="course-connection__body">
+              <p class="course-connection__lead">
+                The briefing gave you the Pacesetter Framework. Now you’ll lead with it under real
+                pressure.
+              </p>
+              <p>
+                A pacesetter turns strategy into an operating rhythm through four moves:
+                <strong>Focus</strong> to make value visible, <strong>Prioritize</strong> to protect
+                your team’s capacity, <strong>Mobilize</strong> to align people to the “how,” and
+                <strong>Adapt</strong> to pivot when the data shifts. These aren’t buzzwords — they’re
+                the decisions leaders make when the roadmap is bloated and resources are tight.
+              </p>
+              <p>
+                Next, you’ll step into the seat of a portfolio lead. You’ll make trade-offs,
+                reallocate resources, and adjust as conditions change — and the execution HUD will
+                show how each choice affects value and team capacity. Don’t play it safe. Play to
+                win.
+              </p>
+            </div>
+          </div>
+
+          <div class="course-step__footer">
+            <button
+              class="course-button course-button--quiet"
+              type="button"
+              data-action="show-step"
+              data-target-step="video"
+            >
+              <span aria-hidden="true">←</span>
+              Back to video
+            </button>
+            <button
+              class="course-button"
+              type="button"
+              data-action="show-step"
+              data-target-step="simulation"
+            >
+              Continue to simulation
+              <span aria-hidden="true">→</span>
+            </button>
           </div>
         </section>
 
@@ -99,7 +188,7 @@
 
           <iframe
             class="course-frame"
-            src="interactive/simulation.html?v=20260722-15"
+            src="interactive/simulation.html?v=20260722-18"
             title="Portfolio Lead Simulation"
             sandbox="allow-scripts"
           ></iframe>
@@ -109,10 +198,10 @@
               class="course-button course-button--quiet"
               type="button"
               data-action="show-step"
-              data-target-step="video"
+              data-target-step="connection"
             >
               <span aria-hidden="true">←</span>
-              Back to video
+              Back
             </button>
             <p>Your choices remain in this browser session and are not stored or transmitted.</p>
             <button class="course-button" type="button" data-action="complete-course">
@@ -121,6 +210,7 @@
             </button>
           </div>
         </section>
+        </div>
 
         <p class="course-status visually-hidden" id="course-status" role="status" aria-live="polite"></p>
       </main>

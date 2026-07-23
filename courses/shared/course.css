@@ -178,12 +178,121 @@ button {
 }
 
 .course-main {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(14px, 2.2vh, 26px);
   width: min(1680px, calc(100% - 40px));
   height: 100%;
   min-height: 0;
   margin: 0 auto;
   padding: clamp(20px, 2.6vh, 34px) 0;
   overflow: hidden;
+}
+
+.course-stage {
+  position: relative;
+  min-height: 0;
+  height: 100%;
+}
+
+/* --- Progress stepper (video / connection / scenario) --- */
+/* One continuous pill split into three segments; the current segment is
+   highlighted and completed segments stay filled. */
+.course-stepper {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.course-stepper__list {
+  display: flex;
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid rgba(0, 188, 235, 0.34);
+  border-radius: var(--radius-pill);
+  background: rgba(0, 188, 235, 0.05);
+  overflow: hidden;
+}
+
+.course-stepper__item {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* Divider between segments */
+.course-stepper__item:not(:first-child) {
+  border-left: 1px solid rgba(0, 188, 235, 0.28);
+}
+
+.course-stepper__pill {
+  flex: 1;
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0 clamp(14px, 1.4vw, 24px);
+  border: 0;
+  border-radius: 0;
+  color: rgba(255, 255, 255, 0.62);
+  background: transparent;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 180ms var(--ease-cisco),
+    background 180ms var(--ease-cisco);
+}
+
+.course-stepper__index {
+  display: inline-grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--white);
+  font-size: 0.72rem;
+}
+
+.course-stepper__pill:hover {
+  color: var(--white);
+  background: rgba(0, 188, 235, 0.16);
+}
+
+.course-stepper__pill:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: -3px;
+}
+
+.course-stepper__pill:active {
+  transform: none;
+}
+
+.course-stepper__item.is-complete .course-stepper__pill {
+  color: var(--sky-blue);
+  background: rgba(0, 188, 235, 0.12);
+}
+
+.course-stepper__item.is-complete .course-stepper__index {
+  background: var(--sky-blue);
+  color: var(--midnight-blue);
+}
+
+.course-stepper__item.is-current .course-stepper__pill,
+.course-stepper__item.is-current .course-stepper__pill:hover {
+  color: var(--midnight-blue);
+  background: var(--sky-blue);
+}
+
+.course-stepper__item.is-current .course-stepper__index {
+  background: rgba(13, 39, 77, 0.22);
+  color: var(--midnight-blue);
 }
 
 .course-intro {
@@ -372,6 +481,57 @@ button {
   margin-top: 0;
 }
 
+/* --- Connection / transition page --- */
+.course-step--connection {
+  display: grid;
+  height: 100%;
+  grid-template-rows: minmax(0, 1fr) auto;
+  overflow: hidden;
+}
+
+.course-connection {
+  display: grid;
+  min-height: 0;
+  align-content: safe center;
+  justify-items: start;
+  width: min(72rem, 100%);
+  margin: 0 auto;
+  overflow: auto;
+  padding: var(--space-4) 0;
+}
+
+.course-connection h1 {
+  max-width: 22ch;
+  margin: 0 0 var(--space-5);
+  font-size: clamp(2.2rem, 3.4vw, 4rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+}
+
+.course-connection__body {
+  display: grid;
+  gap: var(--space-5);
+  max-width: 58rem;
+}
+
+.course-connection__body p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: clamp(1.08rem, 1.3vw, 1.5rem);
+  line-height: 1.6;
+}
+
+.course-connection__body p strong {
+  color: var(--white);
+  font-weight: 700;
+}
+
+.course-connection__lead {
+  color: var(--white) !important;
+  font-size: clamp(1.2rem, 1.5vw, 1.7rem) !important;
+}
+
 .video-choice {
   display: grid;
   min-height: 560px;
@@ -467,7 +627,12 @@ button {
     grid-template-columns: 1fr;
   }
 
-  .course-step--interactive {
+  .course-stage {
+    height: auto;
+  }
+
+  .course-step--interactive,
+  .course-step--connection {
     display: block;
     height: auto;
     overflow: visible;
