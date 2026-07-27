@@ -333,6 +333,30 @@ button {
   line-height: 1.55;
 }
 
+/* Director video briefing: let the headline use the full column width so it
+   reads as two lines instead of five, and give the summary more presence.
+   Scoped by ID so the shared intro styles (and the IC lesson) are untouched. */
+#director-video-title {
+  max-width: none;
+  font-size: clamp(2.2rem, 2.55vw, 3.4rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+#director-video-summary {
+  max-width: 42rem;
+  font-size: clamp(1.2rem, 1.45vw, 1.65rem);
+  line-height: 1.5;
+}
+
+/* Give the Director intro copy column extra width (two-column layout only) so
+   the larger headline still lands on two lines. Scoped to the Director slide. */
+@media (min-width: 1024px) {
+  .course-intro:has(#director-video-title) {
+    grid-template-columns: minmax(460px, 1.05fr) minmax(540px, 1fr);
+  }
+}
+
 .course-meta {
   display: flex;
   flex-wrap: wrap;
