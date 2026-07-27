@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const IDLE_TIMEOUT_MS = 120_000;
+  const IDLE_TIMEOUT_MS = 240_000;
   const shell = document.querySelector("[data-course-shell]");
   const status = document.querySelector("#course-status");
   const steps = new Map(
@@ -256,11 +256,16 @@
       // home page (both embedded and standalone completion flows).
       try {
         const allowedKeys = [
+          // IC · Value Stick zones
           "highWtpLowWts",
           "highWtpHighWts",
           "lowWtpLowWts",
           "lowWtpHighWts",
           "balanced",
+          // Director · Pacesetter Simulation tiers
+          "manager",
+          "operator",
+          "pacesetter",
         ];
         const key = allowedKeys.includes(event.data.key) ? event.data.key : null;
         if (key && personaId) {

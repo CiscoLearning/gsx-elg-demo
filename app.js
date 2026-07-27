@@ -2,7 +2,7 @@
   "use strict";
 
   const CONFIG = Object.freeze({
-    idleTimeoutMs: 120_000,
+    idleTimeoutMs: 180_000,
     attractLoopPauseMs: 5_000,
     attractSubRotateMs: 7_000,
     introVideoUrl: "media/leading-edge-gsx-intro.mp4",
@@ -27,15 +27,15 @@
           takeaways: Object.freeze([
             Object.freeze({
               label: "Value lives in the gap.",
-              text: "The value you create is the space between what a customer will pay (WTP) and what it costs to deliver (WTS). Your job on every deal is to widen that gap — from both ends.",
+              text: "It’s the space between what a customer will pay (WTP) and what it costs to deliver (WTS). Widen it from both ends.",
             }),
             Object.freeze({
               label: "Raise WTP with outcomes, not features.",
-              text: "Customers pay more when you connect Cisco’s capabilities to the result they actually care about. Sell the outcome, and the price conversation gets easier.",
+              text: "Tie Cisco’s capabilities to the result customers actually care about — sell the outcome and the price talk gets easier.",
             }),
             Object.freeze({
               label: "Lower WTS by removing friction.",
-              text: "Cleaner scoping, the right SE at the right moment, an easier path to yes — every step you simplify lowers the cost to deliver without discounting your way there.",
+              text: "Cleaner scoping, the right SE, an easier path to yes — every step you simplify cuts cost without discounting.",
             }),
           ]),
           // Personalized takeaway, chosen from where the learner left the levers.
@@ -132,18 +132,38 @@
           lead: "You just ran a portfolio under pressure. Here’s the operating rhythm to take back to your team.",
           takeaways: Object.freeze([
             Object.freeze({
-              label: "Focus makes value visible.",
-              text: "If you can’t name your top priorities in a sentence each, neither can your team. Clarity is the multiplier that makes everything downstream faster.",
+              label: "Focus — audit before you add.",
+              text: "Pressure-test any bet with three questions: would I start it today, who’d notice if it stopped, am I still the right owner?",
             }),
             Object.freeze({
-              label: "Prioritizing protects capacity.",
-              text: "Saying yes to everything spreads your team thin and produces mediocre outcomes everywhere. Real strategy is deciding what you will not do.",
+              label: "Prioritize — pause to protect capacity.",
+              text: "You can’t do it all. Adding without sunsetting dilutes the team — decide what to pause. That’s reallocation, not failure.",
             }),
             Object.freeze({
-              label: "Mobilize, then adapt.",
-              text: "Align the people you depend on to the “how,” then change the play when the data shifts — before the market forces the change on you.",
+              label: "Mobilize — sell the “why,” not the tasks.",
+              text: "When people see how their work drives the platform, they stop waiting for permission. That’s your 2X multiplier.",
+            }),
+            Object.freeze({
+              label: "Adapt — be wrong fast.",
+              text: "Don’t wait for the quarterly review. Run rapid check-ins and pivot on the evidence — right sooner beats right late.",
             }),
           ]),
+          // Personalized takeaway, chosen from the tier the learner earned in
+          // the Pacesetter Simulation (manager ≤6 pts, operator ≤10, else pacesetter).
+          dynamicByResult: Object.freeze({
+            pacesetter: Object.freeze({
+              label: "Your result — Pacesetter.",
+              text: "You refocused instead of absorbing every ask — that’s leading as a steward of complexity, not a manager of tasks. Keep defending the one outcome that matters most.",
+            }),
+            operator: Object.freeze({
+              label: "Your result — Operator.",
+              text: "Safe beat bold, so you left 2X moves on the table. Pick one place you hedged and go bigger — chase a visible win, not consensus.",
+            }),
+            manager: Object.freeze({
+              label: "Your result — Manager.",
+              text: "You absorbed the pressure instead of redirecting it, and capacity paid the price. Cut your two lowest-value bets and back the outcome customers would notice.",
+            }),
+          }),
         }),
       }),
     ]),
