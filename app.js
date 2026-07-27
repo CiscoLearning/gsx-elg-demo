@@ -22,6 +22,7 @@
         image: "visual-assets/personas/individual-contributor.svg",
         video: "media/personas/individual-contributor.mp4?v=20260723",
         destination: "courses/individual-contributor/",
+        revisitLabel: "Back to the Value Stick",
         recap: Object.freeze({
           lead: "You just worked the two levers of Harvard’s Value Stick. Here’s what to carry back to your accounts.",
           takeaways: Object.freeze([
@@ -128,6 +129,7 @@
           "Consider how direction, culture, and enterprise-wide choices come together to create lasting impact.",
         image: "visual-assets/personas/director.svg",
         destination: "courses/director/",
+        revisitLabel: "Back to the simulation",
         recap: Object.freeze({
           lead: "You just ran a portfolio under pressure. Here’s the operating rhythm to take back to your team.",
           takeaways: Object.freeze([
@@ -189,6 +191,8 @@
   const completionRecap = document.querySelector("#completion-recap");
   const completionRecapLead = document.querySelector("#completion-recap-lead");
   const completionRecapList = document.querySelector("#completion-recap-list");
+  const completionRecapActions = document.querySelector("#completion-recap-actions");
+  const completionRecapBackLabel = document.querySelector("#completion-recap-back-label");
   const completionThanks = document.querySelector("#completion-thanks");
   const feedbackForm = document.querySelector("#feedback-form");
   const feedbackFormContent = document.querySelector("#feedback-form-content");
@@ -444,6 +448,16 @@
     const recap = persona && persona.recap;
     completionRecapList.replaceChildren();
 
+    // Offer a "Back" button only when the persona has a live simulation to
+    // revisit (IC Value Stick / Director simulation).
+    if (completionRecapActions) {
+      const canRevisit = Boolean(persona && getSafeCourseUrl(persona));
+      completionRecapActions.hidden = !canRevisit;
+      if (canRevisit && completionRecapBackLabel) {
+        completionRecapBackLabel.textContent = persona.revisitLabel || "Back to the activity";
+      }
+    }
+
     if (!recap) {
       completionRecapLead.textContent = "";
       completionRecap.hidden = true;
@@ -633,7 +647,7 @@
     routeStatus.textContent = "";
   }
 
-  function getSafeCourseUrl(persona) {
+  function getSafeCourseUrl(persona, { step } = {}) {
     if (!persona.destination) {
       return null;
     }
@@ -645,7 +659,15 @@
         (url.hostname === "127.0.0.1" || url.hostname === "localhost");
       const isHttps = url.protocol === "https:" || isLocalDevelopment;
       const isAllowed = CONFIG.allowedCourseOrigins.has(url.origin);
-      return isHttps && isAllowed ? url : null;
+      if (!isHttps || !isAllowed) {
+        return null;
+      }
+      // Deep-link the course to a specific step (used when revisiting the
+      // activity from the completion recap). course.js reads the `step` param.
+      if (step) {
+        url.searchParams.set("step", step);
+      }
+      return url;
     } catch {
       return null;
     }
@@ -692,7 +714,7 @@
     personaOverlayTimer = window.setTimeout(finish, 720);
   }
 
-  function openPersonaOverlay(persona, card) {
+  function openPersonaOverlay(persona, card, { step } = {}) {
     if (!personaOverlay || !personaOverlayStage) {
       return;
     }
@@ -705,7 +727,7 @@
       experienceEl.inert = true;
     }
 
-    const courseUrl = getSafeCourseUrl(persona);
+    const courseUrl = getSafeCourseUrl(persona, { step });
     if (persona.destination && courseUrl) {
       personaOverlayStage.dataset.mode = "course";
       personaOverlayPanel.hidden = true;
@@ -862,6 +884,16 @@
           closePersonaOverlay({ animate: false });
           selectedPersona = persona;
           openFeedback(true);
+        }
+        break;
+      case "revisit-activity":
+        // From the completion recap, reopen the course overlay straight at the
+        // interactive step so the learner can replay the simulation.
+        if (selectedPersona && getSafeCourseUrl(selectedPersona)) {
+          const persona = selectedPersona;
+          const card = personaOverlayCard;
+          closeDialogs();
+          openPersonaOverlay(persona, card, { step: "activity" });
         }
         break;
       case "return-home":

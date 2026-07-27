@@ -1705,6 +1705,16 @@ h2 {
   text-transform: uppercase;
 }
 
+.completion-recap__actions {
+  display: flex;
+  margin-top: var(--space-5);
+}
+
+.completion-recap__back {
+  display: inline-flex;
+  align-items: center;
+}
+
 .completion-recap__links {
   margin-top: var(--space-5);
 }
