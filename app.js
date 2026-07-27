@@ -4,6 +4,7 @@
   const CONFIG = Object.freeze({
     idleTimeoutMs: 120_000,
     attractLoopPauseMs: 5_000,
+    attractSubRotateMs: 7_000,
     introVideoUrl: "media/leading-edge-gsx-intro.mp4",
     feedbackSurveys: Object.freeze({
       general: "https://ciscocx.qualtrics.com/jfe/form/SV_ebqub48tVxwyFLg",
@@ -37,6 +38,29 @@
               text: "Cleaner scoping, the right SE at the right moment, an easier path to yes — every step you simplify lowers the cost to deliver without discounting your way there.",
             }),
           ]),
+          // Personalized takeaway, chosen from where the learner left the levers.
+          dynamicByResult: Object.freeze({
+            highWtpLowWts: Object.freeze({
+              label: "Your result — Durable Growth Zone.",
+              text: "You widened the gap from both ends: high customer value with lean delivery. That’s where durable growth lives — now make it repeatable across your accounts.",
+            }),
+            highWtpHighWts: Object.freeze({
+              label: "Your result — High Value, High Cost.",
+              text: "Customers love it, but you’re paying dearly to deliver. Find the one process to simplify or automate so the margin — and your team — survive the win.",
+            }),
+            lowWtpLowWts: Object.freeze({
+              label: "Your result — Efficient but Undifferentiated.",
+              text: "You’re lean, but blending in. Pick one outcome customers would happily pay more for and make it unmistakably yours.",
+            }),
+            lowWtpHighWts: Object.freeze({
+              label: "Your result — Value Squeeze.",
+              text: "You landed in the toughest spot: low value, high cost. Don’t boil the ocean — start the flywheel with one small win on either lever.",
+            }),
+            balanced: Object.freeze({
+              label: "Your result — Balanced, room to grow.",
+              text: "You’re at a neutral start. Pick a lever: raise WTP with better outcomes or lower WTS with smarter delivery. The strongest strategies eventually do both.",
+            }),
+          }),
         }),
       }),
       Object.freeze({
@@ -172,6 +196,7 @@
   const attract = document.querySelector("#attract");
   const attractStage = document.querySelector("#attract-stage");
   const attractVideo = document.querySelector("#attract-video");
+  const attractSubLines = Array.from(document.querySelectorAll(".attract__enter-sub-line"));
   const videoShortcut = document.querySelector(".journey-shortcut--video");
   const personaOverlay = document.querySelector("#persona-overlay");
   const personaOverlayStage = document.querySelector("#persona-overlay-stage");
@@ -185,6 +210,8 @@
   let attractActive = false;
   let attractTransitionTimer = null;
   let attractLoopTimer = null;
+  let attractSubTimer = null;
+  let attractSubIndex = 0;
   let attractAudioBlocked = false;
   let personaOverlayActive = false;
   let personaOverlayCard = null;
@@ -370,6 +397,25 @@
     return url.href;
   }
 
+  function readRecapResult(persona) {
+    if (!persona) {
+      return null;
+    }
+    try {
+      const raw = window.sessionStorage.getItem("le:recapResult");
+      if (!raw) {
+        return null;
+      }
+      const data = JSON.parse(raw);
+      if (!data || typeof data !== "object" || data.personaId !== persona.id) {
+        return null;
+      }
+      return data;
+    } catch {
+      return null;
+    }
+  }
+
   function renderCompletionRecap(persona) {
     if (!completionRecap || !completionRecapLead || !completionRecapList) {
       return;
@@ -386,6 +432,21 @@
 
     completionRecapLead.textContent = recap.lead || "";
 
+    // Personalized takeaway first (accentuated), based on the learner's result.
+    const result = readRecapResult(persona);
+    const dynamic =
+      result && recap.dynamicByResult ? recap.dynamicByResult[result.key] : null;
+    if (dynamic) {
+      const li = document.createElement("li");
+      li.classList.add("is-dynamic");
+      li.append(createElement("span", "completion-recap__badge", "Personalized"));
+      if (dynamic.label) {
+        li.append(createElement("strong", null, `${dynamic.label} `));
+      }
+      li.append(document.createTextNode(dynamic.text));
+      completionRecapList.append(li);
+    }
+
     recap.takeaways.forEach((item) => {
       const li = document.createElement("li");
       if (item.label) {
@@ -394,6 +455,15 @@
       li.append(document.createTextNode(item.text));
       completionRecapList.append(li);
     });
+
+    // Consume the result so a later re-open doesn't reuse a stale value.
+    if (result) {
+      try {
+        window.sessionStorage.removeItem("le:recapResult");
+      } catch {
+        /* sessionStorage unavailable; ignore. */
+      }
+    }
   }
 
   function configureFeedback(isCompletion) {
@@ -984,6 +1054,28 @@
     attractTransitionTimer = window.setTimeout(finish, 720);
   }
 
+  function startAttractSubRotation() {
+    if (attractSubLines.length < 2) {
+      return;
+    }
+    window.clearInterval(attractSubTimer);
+    // Always begin with the primary hook line.
+    attractSubIndex = 0;
+    attractSubLines.forEach((line, index) => {
+      line.classList.toggle("is-active", index === 0);
+    });
+    attractSubTimer = window.setInterval(() => {
+      attractSubLines[attractSubIndex].classList.remove("is-active");
+      attractSubIndex = (attractSubIndex + 1) % attractSubLines.length;
+      attractSubLines[attractSubIndex].classList.add("is-active");
+    }, CONFIG.attractSubRotateMs);
+  }
+
+  function stopAttractSubRotation() {
+    window.clearInterval(attractSubTimer);
+    attractSubTimer = null;
+  }
+
   function enterAttract({ animate = true } = {}) {
     if (!attract) {
       return;
@@ -998,6 +1090,7 @@
     window.clearTimeout(attractTransitionTimer);
     attract.hidden = false;
     playAttractVideo();
+    startAttractSubRotation();
 
     if (!animate) {
       attract.classList.remove("is-collapsing");
@@ -1037,6 +1130,7 @@
     }
     attract.classList.add("is-collapsing");
 
+    stopAttractSubRotation();
     finalizeAttractTransition(() => {
       attract.hidden = true;
       attract.classList.remove("is-collapsing");

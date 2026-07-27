@@ -684,10 +684,22 @@
               var wtsDisplay = document.getElementById("wtsDisplay");
               var insightText = document.getElementById("insightText");
               var interactionStarted = false;
+              var currentKey = "balanced";
 
-              function notifyParent(type) {
+              // This activity runs in a sandboxed (opaque-origin) iframe, so a
+              // specific targetOrigin would not match the parent. Messages carry
+              // no sensitive data, so "*" is used purely to relay UI state.
+              function notifyParent(type, extra) {
                 if (window.parent === window) return;
-                window.parent.postMessage({ type: type }, window.location.origin);
+                var message = { type: type };
+                if (extra) {
+                  for (var prop in extra) {
+                    if (Object.prototype.hasOwnProperty.call(extra, prop)) {
+                      message[prop] = extra[prop];
+                    }
+                  }
+                }
+                window.parent.postMessage(message, "*");
               }
 
               var insights = {
@@ -750,6 +762,7 @@
                 document.getElementById("scoreValue").textContent = totalValue;
 
                 var key = getInsightKey(wtp, wts);
+                currentKey = key;
                 var insight = insights[key];
                 var titleEl = document.querySelector(".insight-title");
                 titleEl.textContent = insight.title;
@@ -761,6 +774,7 @@
               function handleInput() {
                 update();
                 notifyParent("course:activity");
+                notifyParent("course:value-result", { key: currentKey });
                 if (!interactionStarted) {
                   interactionStarted = true;
                   notifyParent("course:interactive-complete");

@@ -252,10 +252,13 @@ h2 {
 }
 
 /* Headings/regions receive programmatic focus so keyboard and screen-reader
-   users land in the right place. Hide that outline for mouse/touch focus while
-   still showing it for genuine keyboard navigation (:focus-visible). */
-[tabindex="-1"]:focus:not(:focus-visible) {
+   users land in the right place. These are not interactive targets, so never
+   draw a focus frame around them (interactive controls keep their
+   :focus-visible outline defined above). */
+[tabindex="-1"]:focus,
+[tabindex="-1"]:focus-visible {
   outline: none;
+  box-shadow: none;
 }
 
 .button--primary {
@@ -677,27 +680,28 @@ h2 {
 
 .journey-route__shadow {
   stroke: rgba(0, 0, 0, 0.26);
-  stroke-width: 38;
+  stroke-width: 76;
   transform: translateY(9px);
   filter: blur(9px);
 }
 
 .journey-route__base {
   stroke: rgba(255, 255, 255, 0.26);
-  stroke-width: 20;
+  stroke-width: 40;
 }
 
 .journey-route__flow {
   stroke: url("#route-gradient");
-  stroke-width: 11;
+  stroke-width: 22;
   stroke-linecap: round;
-  stroke-dasharray: 30 34;
-  animation: routeFlow 1.15s linear infinite;
+  /* Wider gap => ~50% fewer moving dashes; period 128 keeps the loop seamless. */
+  stroke-dasharray: 30 98;
+  animation: routeFlow 1.77s linear infinite;
 }
 
 @keyframes routeFlow {
   to {
-    stroke-dashoffset: -64;
+    stroke-dashoffset: -128;
   }
 }
 
@@ -1308,10 +1312,34 @@ h2 {
 }
 
 .attract__enter-sub {
-  max-width: 24ch;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: clamp(0.98rem, 1.05vw, 1.2rem);
+  display: grid;
+  max-width: 46ch;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: clamp(1.2rem, 1.5vw, 1.7rem);
   line-height: 1.4;
+}
+
+/* Rotating hook lines share one grid cell so the block reserves the tallest
+   line's height (no layout shift) and cross-fades between messages. */
+.attract__enter-sub-line {
+  grid-area: 1 / 1;
+  margin: 0;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 600ms var(--ease-cisco), transform 600ms var(--ease-cisco);
+  pointer-events: none;
+}
+
+.attract__enter-sub-line.is-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .attract__enter-sub-line {
+    transform: none;
+    transition: opacity 200ms linear;
+  }
 }
 
 .attract__enter-cue {
@@ -1621,6 +1649,39 @@ h2 {
 .completion-recap__list strong {
   color: var(--white);
   font-weight: 600;
+}
+
+/* Personalized (dynamic) takeaway — accentuated against the static ones. */
+.completion-recap__list li.is-dynamic {
+  padding: var(--space-4);
+  padding-left: var(--space-4);
+  border: 1px solid rgba(0, 188, 235, 0.5);
+  border-radius: var(--radius-medium, 12px);
+  background: linear-gradient(
+    135deg,
+    rgba(0, 188, 235, 0.14),
+    rgba(0, 188, 235, 0.04)
+  );
+  box-shadow: 0 0 24px rgba(0, 188, 235, 0.18);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.completion-recap__list li.is-dynamic::before {
+  content: none;
+}
+
+.completion-recap__badge {
+  display: block;
+  width: fit-content;
+  margin-bottom: var(--space-2);
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--cisco-sky-blue);
+  color: #04121f;
+  font-size: clamp(0.62rem, 0.7vw, 0.74rem);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .completion-recap__links {

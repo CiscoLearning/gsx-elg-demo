@@ -32,7 +32,7 @@
 }
 
 .pls-shell {
-    max-width: 1180px;
+    max-width: 1600px;
     margin: 0 auto;
 }
 
@@ -54,18 +54,6 @@
     align-items: flex-start;
     gap: 12px;
     margin-bottom: 4px;
-}
-
-.pls-header-glyph {
-    width: 38px;
-    height: 38px;
-    flex-shrink: 0;
-    border-radius: 10px;
-    border: 1px solid rgba(2, 200, 255, 0.45);
-    background:
-        linear-gradient(145deg, rgba(2, 200, 255, 0.2), transparent 55%),
-        radial-gradient(circle at 30% 30%, rgba(255, 0, 127, 0.15), transparent 55%);
-    box-shadow: 0 0 18px rgba(2, 200, 255, 0.25);
 }
 
 .pls-kicker {
@@ -740,6 +728,199 @@
     margin-top: 0;
 }
 
+/* —— Two-column layout: command board (narrow) + simulation (wide) —— */
+@media (min-width: 760px) {
+    /* Fit-to-size: the activity fills the pop-up and never scrolls; text scales
+       with the available height so it is as large as will fit. */
+    html,
+    body {
+        height: 100%;
+        overflow: hidden;
+    }
+
+    body {
+        display: flex;
+    }
+
+    .pls {
+        flex: 1;
+        height: 100%;
+        min-height: 0;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .pls-shell {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+        gap: 22px;
+        align-items: stretch;
+    }
+
+    /* The active screen fills the right column and compresses to fit. */
+    .pls-main {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    .pls-screen {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    /* Left column: full-height command-board panel */
+    .pls-header {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        margin-bottom: 0;
+        padding: 16px 16px 18px;
+        border: 1px solid rgba(2, 200, 255, 0.22);
+        border-radius: var(--pls-radius);
+        background: rgba(10, 96, 255, 0.06);
+        box-shadow: 0 10px 36px rgba(0, 0, 0, 0.22);
+    }
+
+    /* Execution HUD grows to fill the column height */
+    .pls-hud-strip {
+        flex: 1;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: center;
+        gap: 24px;
+        padding: 16px 14px;
+    }
+
+    .pls-hud-metrics {
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    /* Enlarged left-column text now that the panel is taller */
+    .pls-kicker { font-size: 0.78rem; }
+    .pls-title { font-size: 1.5rem; }
+    .pls-hud-status { font-size: 0.92rem; }
+    .pls-hud-strip-label { font-size: 0.74rem; }
+    .pls-hud-metric-name { font-size: 0.82rem; margin-bottom: 4px; }
+    .pls-hud-metric-val { font-size: 1.9rem; margin-bottom: 8px; }
+    .pls-micro-track { height: 10px; }
+    .pls-hud-capline { font-size: 0.9rem; }
+
+    .pls-main {
+        min-width: 0;
+    }
+
+    /* Enlarged right-column scenario text for quick, easy reading */
+    .pls-mission-pill { font-size: 0.7rem; }
+    .pls-hero-title { font-size: 1.7rem; }
+    .pls-hero-lead { font-size: 1.18rem; }
+    .pls-why-title { font-size: 1.05rem; }
+    .pls-why-body { font-size: 1.1rem; }
+    .pls-section-label { font-size: 0.72rem; }
+    .pls-rule-text { font-size: 1rem; }
+    .pls-lede { font-size: 1.15rem; }
+    .pls-pillar-headline { font-size: 1.45rem; }
+    .pls-pillar-sub { font-size: 0.82rem; }
+    .pls-pillar-lens { font-size: 1.08rem; }
+    .pls-challenge { font-size: 1.1rem; }
+    .pls-choose-prompt { font-size: 0.78rem; }
+    .pls-choice { font-size: 1.05rem; padding: 14px 16px; }
+
+    /* Enter Simulation: compact, centered pill (not full width) */
+    #pls-btn-start {
+        display: block;
+        width: auto;
+        min-width: 220px;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 11px 26px;
+    }
+
+    /* Intro briefing fills the card; button stays anchored below. */
+    .pls-home-scroll {
+        flex: 1;
+        min-height: 0;
+        max-height: none;
+    }
+
+    /* Tighter round header so the body starts higher */
+    .pls-round-head {
+        flex: 0 0 auto;
+        margin-bottom: 8px;
+    }
+
+    /* Round text scales with the pop-up height so it fits without scrolling */
+    .pls-pillar-headline { font-size: clamp(1.1rem, 2.5vh, 1.6rem); }
+    .pls-pillar-sub { font-size: clamp(0.7rem, 1.4vh, 0.86rem); }
+    .pls-pillar-lens {
+        font-size: clamp(0.9rem, 1.9vh, 1.14rem);
+        margin-bottom: clamp(6px, 1vh, 10px);
+        line-height: 1.42;
+    }
+    .pls-challenge {
+        font-size: clamp(0.9rem, 1.9vh, 1.14rem);
+        line-height: 1.42;
+    }
+    .pls-choose-prompt {
+        font-size: clamp(0.66rem, 1.3vh, 0.8rem);
+        margin-bottom: clamp(6px, 1vh, 10px);
+    }
+    .pls-choice {
+        font-size: clamp(0.88rem, 1.75vh, 1.1rem);
+        padding: clamp(8px, 1.4vh, 14px) clamp(12px, 1vw, 16px);
+    }
+
+    /* Round screen: challenge (context) beside stacked choices (decision) */
+    .pls-round-body {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 18px;
+        align-items: stretch;
+    }
+
+    .pls-round-context {
+        display: flex;
+        min-height: 0;
+    }
+
+    /* Challenge fills its column and fits (no scroll); text scales to suit. */
+    .pls-round-context .pls-scenario-scroll {
+        flex: 1;
+        min-height: 0;
+        max-height: none;
+        overflow: hidden;
+        margin-bottom: 0;
+        padding: clamp(10px, 1.6vh, 14px) clamp(12px, 1vw, 16px);
+    }
+
+    .pls-round-decision {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    /* Progress bar now lives at the top of column 3 */
+    .pls-round-decision .pls-step-row {
+        flex: 0 0 auto;
+        margin-bottom: clamp(8px, 1.4vh, 12px);
+    }
+
+    .pls-round-decision .pls-choices {
+        flex: 1;
+        min-height: 0;
+        gap: clamp(6px, 1.2vh, 10px);
+    }
+}
+
 /* —— Large-format (e.g. Webex Board Pro at 4K/QHD) —— */
 @media (min-width: 1921px) and (min-height: 1200px) {
     .pls {
@@ -750,7 +931,6 @@
     }
     .pls-kicker { font-size: 0.85rem; }
     .pls-title { font-size: 1.7rem; }
-    .pls-header-glyph { width: 48px; height: 48px; }
     .pls-hud-status { font-size: 1rem; }
     .pls-hud-strip-label { font-size: 0.78rem; }
     .pls-hud-metric-name { font-size: 0.78rem; }
@@ -805,10 +985,6 @@
                     <p class="pls-kicker">Educate</p>
                     <h1 class="pls-title">Director’s command board</h1>
                 </div>
-                <div
-                    class="pls-header-glyph"
-                    aria-hidden="true"
-                ></div>
             </div>
             <p
                 id="pls-hud-status"
@@ -944,23 +1120,6 @@
                 tabindex="-1"
                 aria-hidden="true"
             >
-                <div class="pls-step-row">
-                    <div
-                        class="pls-progress"
-                        aria-hidden="true"
-                    >
-                        <div
-                            id="pls-progress-fill"
-                            class="pls-progress-fill"
-                        ></div>
-                    </div>
-                    <span
-                        id="pls-round-badge"
-                        class="pls-step-label"
-                        >Round 1 of 4</span
-                    >
-                </div>
-
                 <div class="pls-round-head">
                     <div
                         class="pls-avatar"
@@ -982,32 +1141,54 @@
                     </div>
                 </div>
 
-                <div
-                    id="pls-scenario-scroll"
-                    class="pls-scenario-scroll"
-                >
-                    <div
-                        id="pls-pillar-lens"
-                        class="pls-pillar-lens"
-                    ></div>
-                    <div
-                        id="pls-challenge-text"
-                        class="pls-challenge"
-                    ></div>
-                </div>
+                <div class="pls-round-body">
+                    <div class="pls-round-context">
+                        <div
+                            id="pls-scenario-scroll"
+                            class="pls-scenario-scroll"
+                        >
+                            <div
+                                id="pls-pillar-lens"
+                                class="pls-pillar-lens"
+                            ></div>
+                            <div
+                                id="pls-challenge-text"
+                                class="pls-challenge"
+                            ></div>
+                        </div>
+                    </div>
 
-                <p
-                    id="pls-choose-prompt"
-                    class="pls-choose-prompt"
-                >
-                    Select your move
-                </p>
-                <div
-                    id="pls-choices"
-                    class="pls-choices"
-                    role="group"
-                    aria-labelledby="pls-choose-prompt"
-                ></div>
+                    <div class="pls-round-decision">
+                        <div class="pls-step-row">
+                            <div
+                                class="pls-progress"
+                                aria-hidden="true"
+                            >
+                                <div
+                                    id="pls-progress-fill"
+                                    class="pls-progress-fill"
+                                ></div>
+                            </div>
+                            <span
+                                id="pls-round-badge"
+                                class="pls-step-label"
+                                >Round 1 of 4</span
+                            >
+                        </div>
+                        <p
+                            id="pls-choose-prompt"
+                            class="pls-choose-prompt"
+                        >
+                            Select your move
+                        </p>
+                        <div
+                            id="pls-choices"
+                            class="pls-choices"
+                            role="group"
+                            aria-labelledby="pls-choose-prompt"
+                        ></div>
+                    </div>
+                </div>
             </section>
 
             <section

@@ -250,6 +250,31 @@
       resetIdleTimer();
     }
 
+    if (event.data.type === "course:value-result") {
+      // Persist the learner's activity result so the home recap can render a
+      // personalized takeaway. sessionStorage is shared with the same-origin
+      // home page (both embedded and standalone completion flows).
+      try {
+        const allowedKeys = [
+          "highWtpLowWts",
+          "highWtpHighWts",
+          "lowWtpLowWts",
+          "lowWtpHighWts",
+          "balanced",
+        ];
+        const key = allowedKeys.includes(event.data.key) ? event.data.key : null;
+        if (key && personaId) {
+          window.sessionStorage.setItem(
+            "le:recapResult",
+            JSON.stringify({ personaId, key, ts: Date.now() }),
+          );
+        }
+      } catch {
+        /* sessionStorage unavailable; personalization is best-effort. */
+      }
+      resetIdleTimer();
+    }
+
     if (event.data.type === "course:interactive-complete") {
       resetIdleTimer();
       announce("Interactive complete. Choose Finish experience when you are ready.");
