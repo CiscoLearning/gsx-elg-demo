@@ -16,6 +16,24 @@
   const stepOrder = stepperItems.map((item) => item.dataset.step);
 
   let activeStep = shell?.dataset.initialStep || steps.keys().next().value;
+
+  // Allow the home page to deep-link straight to a step — e.g. when a learner
+  // chooses "Back to the activity" from the completion recap and wants to
+  // revisit the interactive. `?step=activity` maps to the final (interactive)
+  // step; a specific step name is honored when it exists.
+  try {
+    const requestedStep = new URLSearchParams(window.location.search).get("step");
+    if (requestedStep) {
+      if (steps.has(requestedStep)) {
+        activeStep = requestedStep;
+      } else if (requestedStep === "activity" && stepOrder.length) {
+        activeStep = stepOrder[stepOrder.length - 1];
+      }
+    }
+  } catch {
+    /* Malformed URL params; fall back to the default initial step. */
+  }
+
   let idleTimer = null;
   let autoplayTimer = null;
 

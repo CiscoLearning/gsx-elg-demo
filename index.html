@@ -7,8 +7,8 @@
     <meta name="color-scheme" content="dark" />
     <title>Cisco Leading Edge | GSX</title>
     <link rel="icon" href="visual-assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=20260727-6" />
-    <script src="app.js?v=20260727-5" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20260728-5" />
+    <script src="app.js?v=20260728-5" defer></script>
   </head>
   <body>
     <div class="kiosk-shell">
@@ -86,11 +86,9 @@
                 class="journey-route__base"
                 d="M 150 40 L 150 200 C 150 336 232 476 352 476 S 566 316 688 358 S 866 566 986 502 S 1166 276 1286 330 S 1444 520 1475 560 L 1475 772"
               />
-              <path
-                class="journey-route__flow"
-                d="M 150 40 L 150 200 C 150 336 232 476 352 476 S 566 316 688 358 S 866 566 986 502 S 1166 276 1286 330 S 1444 520 1475 560 L 1475 772"
-              />
             </svg>
+
+            <div class="journey-runway" id="journey-runway" aria-hidden="true"></div>
 
             <div class="persona-grid" id="persona-grid" aria-label="Leadership personas"></div>
           </div>
@@ -368,6 +366,16 @@
               <h2 id="completion-recap-title">Key takeaways</h2>
               <p class="completion-recap__lead" id="completion-recap-lead"></p>
               <ul class="completion-recap__list" id="completion-recap-list"></ul>
+              <div class="completion-recap__actions" id="completion-recap-actions" hidden>
+                <button
+                  class="button button--quiet completion-recap__back"
+                  type="button"
+                  data-action="revisit-activity"
+                >
+                  <span class="button__arrow button__arrow--back" aria-hidden="true">←</span>
+                  <span id="completion-recap-back-label">Back to the activity</span>
+                </button>
+              </div>
               <div class="completion-recap__links" id="completion-recap-links">
                 <!-- Placeholder for the upcoming QR code and Skills Studio link. -->
               </div>

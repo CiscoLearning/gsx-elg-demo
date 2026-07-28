@@ -20,8 +20,8 @@
         description:
           "Strengthen the habits, conversations, and decisions that help you lead through your everyday work.",
         image: "visual-assets/personas/individual-contributor.svg",
-        video: "media/personas/individual-contributor.mp4?v=20260723",
         destination: "courses/individual-contributor/",
+        revisitLabel: "Back to the Value Stick",
         recap: Object.freeze({
           lead: "You just worked the two levers of Harvard’s Value Stick. Here’s what to carry back to your accounts.",
           takeaways: Object.freeze([
@@ -71,7 +71,6 @@
         description:
           "Explore practical ways to coach, align, and support a team through change and opportunity.",
         image: "visual-assets/personas/people-leader.svg",
-        video: "media/personas/people-leader.mp4?v=20260723",
         destination: null,
         recap: Object.freeze({
           lead: "Leading a team through a full quarter comes down to a few repeatable moves. Here’s what to carry back to your people.",
@@ -99,7 +98,6 @@
         description:
           "Practice connecting priorities, influencing across teams, and leading beyond your immediate scope.",
         image: "visual-assets/personas/aspiring-director.svg",
-        video: "media/personas/aspiring-director.mp4?v=20260723",
         destination: null,
         recap: Object.freeze({
           lead: "Leading beyond your own scope means winning people who don’t report to you. Here’s what to take forward.",
@@ -128,6 +126,7 @@
           "Consider how direction, culture, and enterprise-wide choices come together to create lasting impact.",
         image: "visual-assets/personas/director.svg",
         destination: "courses/director/",
+        revisitLabel: "Back to the simulation",
         recap: Object.freeze({
           lead: "You just ran a portfolio under pressure. Here’s the operating rhythm to take back to your team.",
           takeaways: Object.freeze([
@@ -179,6 +178,8 @@
 
   const shell = document.querySelector(".kiosk-shell");
   const personaGrid = document.querySelector("#persona-grid");
+  const journeyRunway = document.querySelector("#journey-runway");
+  const journeyRoutePath = document.querySelector(".journey-route__base");
   const personaImage = document.querySelector("#persona-image");
   const personaTitle = document.querySelector("#persona-title");
   const personaDescription = document.querySelector("#persona-description");
@@ -189,6 +190,8 @@
   const completionRecap = document.querySelector("#completion-recap");
   const completionRecapLead = document.querySelector("#completion-recap-lead");
   const completionRecapList = document.querySelector("#completion-recap-list");
+  const completionRecapActions = document.querySelector("#completion-recap-actions");
+  const completionRecapBackLabel = document.querySelector("#completion-recap-back-label");
   const completionThanks = document.querySelector("#completion-thanks");
   const feedbackForm = document.querySelector("#feedback-form");
   const feedbackFormContent = document.querySelector("#feedback-form-content");
@@ -252,37 +255,6 @@
     return element;
   }
 
-  function playPersonaVideo(video) {
-    if (!video || prefersReducedMotion()) {
-      return;
-    }
-    const played = video.play();
-    if (played && typeof played.catch === "function") {
-      played.catch(() => {
-        /* Autoplay may be blocked until a gesture; the static icon stays visible. */
-      });
-    }
-  }
-
-  function stopPersonaVideo(video) {
-    if (!video) {
-      return;
-    }
-    video.pause();
-    try {
-      video.currentTime = 0;
-    } catch {
-      /* currentTime is not seekable until metadata loads */
-    }
-  }
-
-  function wirePersonaHoverVideo(card, video) {
-    card.addEventListener("pointerenter", () => playPersonaVideo(video));
-    card.addEventListener("pointerleave", () => stopPersonaVideo(video));
-    card.addEventListener("focus", () => playPersonaVideo(video));
-    card.addEventListener("blur", () => stopPersonaVideo(video));
-  }
-
   function renderPersonaCards() {
     const fragment = document.createDocumentFragment();
 
@@ -307,21 +279,6 @@
       image.decoding = "async";
       visual.append(image);
 
-      let hoverVideo = null;
-      if (persona.video) {
-        hoverVideo = document.createElement("video");
-        hoverVideo.className = "persona-card__video";
-        hoverVideo.src = persona.video;
-        hoverVideo.muted = true;
-        hoverVideo.loop = true;
-        hoverVideo.playsInline = true;
-        hoverVideo.preload = "auto";
-        hoverVideo.tabIndex = -1;
-        hoverVideo.disablePictureInPicture = true;
-        hoverVideo.setAttribute("aria-hidden", "true");
-        visual.append(hoverVideo);
-      }
-
       const copy = createElement("span", "persona-card__copy");
       const prompt = createElement("small", null, persona.prompt);
       const label = createElement("strong", null, persona.label);
@@ -334,15 +291,69 @@
       copy.append(label, prompt, cue);
       button.append(pulse, ...(theme ? [theme] : []), visual, copy);
 
-      if (hoverVideo) {
-        button.classList.add("persona-card--has-video");
-        wirePersonaHoverVideo(button, hoverVideo);
-      }
-
       fragment.append(button);
     });
 
     personaGrid.replaceChildren(fragment);
+  }
+
+  // Runway-light pathway: place thin pills along the SVG route and let CSS pulse
+  // their opacity in sequence. Positions are computed in screen space via the
+  // path's CTM so they stay aligned under the route's non-uniform stretch.
+  const RUNWAY_PILL_COUNT = 42;
+  const RUNWAY_SWEEP_MS = 3200;
+  let runwayResizeTimer = 0;
+
+  function buildRunway() {
+    if (!journeyRunway || !journeyRoutePath) {
+      return;
+    }
+
+    const ctm = journeyRoutePath.getScreenCTM();
+    let total = 0;
+    try {
+      total = journeyRoutePath.getTotalLength();
+    } catch {
+      total = 0;
+    }
+
+    // The route may not be laid out yet (e.g. hidden breakpoint); retry once.
+    if (!ctm || !total) {
+      journeyRunway.replaceChildren();
+      return;
+    }
+
+    const containerRect = journeyRunway.getBoundingClientRect();
+    const toScreen = (point) => ({
+      x: ctm.a * point.x + ctm.c * point.y + ctm.e,
+      y: ctm.b * point.x + ctm.d * point.y + ctm.f,
+    });
+
+    const fragment = document.createDocumentFragment();
+    for (let i = 0; i < RUNWAY_PILL_COUNT; i += 1) {
+      const distance = ((i + 0.5) / RUNWAY_PILL_COUNT) * total;
+      const here = toScreen(journeyRoutePath.getPointAtLength(distance));
+      const ahead = toScreen(
+        journeyRoutePath.getPointAtLength(Math.min(distance + 2, total)),
+      );
+      const angle = (Math.atan2(ahead.y - here.y, ahead.x - here.x) * 180) / Math.PI;
+
+      const pill = document.createElement("span");
+      pill.className = "journey-runway__pill";
+      pill.style.left = `${here.x - containerRect.left}px`;
+      pill.style.top = `${here.y - containerRect.top}px`;
+      pill.style.setProperty("--angle", `${angle}deg`);
+      // Staggered negative delays keep the sweep seamless and flowing start->end.
+      pill.style.animationDelay = `${-((RUNWAY_PILL_COUNT - i) / RUNWAY_PILL_COUNT) * RUNWAY_SWEEP_MS}ms`;
+      fragment.append(pill);
+    }
+
+    journeyRunway.replaceChildren(fragment);
+  }
+
+  function scheduleRunwayRebuild() {
+    window.clearTimeout(runwayResizeTimer);
+    runwayResizeTimer = window.setTimeout(buildRunway, 200);
   }
 
   function announce(message) {
@@ -443,6 +454,16 @@
 
     const recap = persona && persona.recap;
     completionRecapList.replaceChildren();
+
+    // Offer a "Back" button only when the persona has a live simulation to
+    // revisit (IC Value Stick / Director simulation).
+    if (completionRecapActions) {
+      const canRevisit = Boolean(persona && getSafeCourseUrl(persona));
+      completionRecapActions.hidden = !canRevisit;
+      if (canRevisit && completionRecapBackLabel) {
+        completionRecapBackLabel.textContent = persona.revisitLabel || "Back to the activity";
+      }
+    }
 
     if (!recap) {
       completionRecapLead.textContent = "";
@@ -633,7 +654,7 @@
     routeStatus.textContent = "";
   }
 
-  function getSafeCourseUrl(persona) {
+  function getSafeCourseUrl(persona, { step } = {}) {
     if (!persona.destination) {
       return null;
     }
@@ -645,7 +666,15 @@
         (url.hostname === "127.0.0.1" || url.hostname === "localhost");
       const isHttps = url.protocol === "https:" || isLocalDevelopment;
       const isAllowed = CONFIG.allowedCourseOrigins.has(url.origin);
-      return isHttps && isAllowed ? url : null;
+      if (!isHttps || !isAllowed) {
+        return null;
+      }
+      // Deep-link the course to a specific step (used when revisiting the
+      // activity from the completion recap). course.js reads the `step` param.
+      if (step) {
+        url.searchParams.set("step", step);
+      }
+      return url;
     } catch {
       return null;
     }
@@ -692,7 +721,7 @@
     personaOverlayTimer = window.setTimeout(finish, 720);
   }
 
-  function openPersonaOverlay(persona, card) {
+  function openPersonaOverlay(persona, card, { step } = {}) {
     if (!personaOverlay || !personaOverlayStage) {
       return;
     }
@@ -705,7 +734,7 @@
       experienceEl.inert = true;
     }
 
-    const courseUrl = getSafeCourseUrl(persona);
+    const courseUrl = getSafeCourseUrl(persona, { step });
     if (persona.destination && courseUrl) {
       personaOverlayStage.dataset.mode = "course";
       personaOverlayPanel.hidden = true;
@@ -862,6 +891,16 @@
           closePersonaOverlay({ animate: false });
           selectedPersona = persona;
           openFeedback(true);
+        }
+        break;
+      case "revisit-activity":
+        // From the completion recap, reopen the course overlay straight at the
+        // interactive step so the learner can replay the simulation.
+        if (selectedPersona && getSafeCourseUrl(selectedPersona)) {
+          const persona = selectedPersona;
+          const card = personaOverlayCard;
+          closeDialogs();
+          openPersonaOverlay(persona, card, { step: "activity" });
         }
         break;
       case "return-home":
@@ -1203,10 +1242,13 @@
   }
 
   renderPersonaCards();
+  window.requestAnimationFrame(buildRunway);
   document.addEventListener("click", handleClick);
   document.addEventListener("pointerdown", handlePointerDown, { passive: true });
   document.addEventListener("pointerdown", resetIdleTimer, { passive: true });
   document.addEventListener("keydown", resetIdleTimer);
+  window.addEventListener("resize", scheduleRunwayRebuild, { passive: true });
+  window.addEventListener("load", buildRunway);
   window.addEventListener("message", handlePersonaFrameMessage);
   feedbackForm?.addEventListener("submit", handleFeedbackSubmit);
   feedbackDialog?.addEventListener("close", () => {

@@ -672,8 +672,7 @@ h2 {
 }
 
 .journey-route__shadow,
-.journey-route__base,
-.journey-route__flow {
+.journey-route__base {
   fill: none;
   vector-effect: non-scaling-stroke;
 }
@@ -690,18 +689,49 @@ h2 {
   stroke-width: 40;
 }
 
-.journey-route__flow {
-  stroke: url("#route-gradient");
-  stroke-width: 22;
-  stroke-linecap: round;
-  /* Wider gap => ~50% fewer moving dashes; period 128 keeps the loop seamless. */
-  stroke-dasharray: 30 98;
-  animation: routeFlow 1.77s linear infinite;
+/* "Runway lights": thin static pills positioned along the path by app.js.
+   Each pill only animates opacity (GPU-composited), and staggered negative
+   delays make a brightness wave sweep from the start of the path to the end —
+   far cheaper than animating an SVG stroke-dashoffset every frame. */
+.journey-runway {
+  position: absolute;
+  inset: -150px 0 -120px;
+  z-index: 0;
+  height: calc(100% + 270px);
+  overflow: visible;
+  pointer-events: none;
 }
 
-@keyframes routeFlow {
-  to {
-    stroke-dashoffset: -128;
+.journey-runway__pill {
+  position: absolute;
+  width: 24px;
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4de3ff, #2f8bff);
+  box-shadow:
+    0 0 10px rgba(0, 200, 255, 0.6),
+    0 0 22px rgba(0, 200, 255, 0.4);
+  opacity: 0.26;
+  transform: translate(-50%, -50%) rotate(var(--angle, 0deg));
+  will-change: opacity;
+  animation: runwayPulse 3.2s linear infinite;
+}
+
+@keyframes runwayPulse {
+  0% {
+    opacity: 0.26;
+  }
+  7% {
+    opacity: 1;
+  }
+  12% {
+    opacity: 1;
+  }
+  26% {
+    opacity: 0.26;
+  }
+  100% {
+    opacity: 0.26;
   }
 }
 
@@ -736,10 +766,9 @@ h2 {
   color: var(--white);
   cursor: pointer;
   text-align: left;
-  will-change: transform;
   transition:
-    border-color 220ms var(--ease-cisco),
-    transform 220ms var(--ease-cisco);
+    border-color 120ms ease-out,
+    transform 200ms var(--ease-cisco);
 }
 
 .persona-card:nth-child(odd) {
@@ -758,18 +787,15 @@ h2 {
   background: var(--gradient-route);
   content: "";
   opacity: 0;
-  will-change: opacity;
-  transition: opacity 220ms var(--ease-cisco);
+  transition: opacity 120ms ease-out;
 }
 
-.persona-card:hover,
 .persona-card:focus-visible,
 .persona-card.is-pressed {
   border-color: transparent;
   transform: scale(1.035);
 }
 
-.persona-card:hover::before,
 .persona-card:focus-visible::before,
 .persona-card.is-pressed::before {
   opacity: 1;
@@ -818,42 +844,14 @@ h2 {
 .persona-card__visual img {
   width: auto;
   height: 180px;
-  will-change: transform;
   transition:
     transform 260ms var(--ease-cisco),
     opacity 260ms var(--ease-cisco);
 }
 
-.persona-card:hover .persona-card__visual img,
-.persona-card:focus-visible .persona-card__visual img {
+.persona-card:focus-visible .persona-card__visual img,
+.persona-card.is-pressed .persona-card__visual img {
   transform: scale(1.035);
-}
-
-/* Optional animated icon: a muted video that cross-fades in on hover/focus and
-   sits exactly where the static SVG icon does. Falls back to the SVG if the
-   video is missing, the pointer never hovers, or motion is reduced. */
-.persona-card__video {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: auto;
-  height: 180px;
-  max-width: 100%;
-  object-fit: contain;
-  opacity: 0;
-  transform: translateX(-50%);
-  pointer-events: none;
-  transition: opacity 260ms var(--ease-cisco);
-}
-
-.persona-card--has-video:hover .persona-card__video,
-.persona-card--has-video:focus-visible .persona-card__video {
-  opacity: 1;
-}
-
-.persona-card--has-video:hover .persona-card__visual img,
-.persona-card--has-video:focus-visible .persona-card__visual img {
-  opacity: 0;
 }
 
 .persona-card__copy {
@@ -895,7 +893,6 @@ h2 {
     opacity 220ms var(--ease-cisco);
 }
 
-.persona-card:hover .persona-card__cue,
 .persona-card:focus-visible .persona-card__cue {
   max-height: 30px;
   opacity: 1;
@@ -928,6 +925,20 @@ h2 {
   background: var(--cisco-sky-blue);
   box-shadow: 0 0 0 0 rgba(0, 188, 235, 0.45);
   animation: touchPulse 2.2s ease-out infinite;
+}
+
+/* Performance: when the journey screen is fully covered by the attract screen
+   or the persona/course overlay, its continuous decorative animations are not
+   visible. Pausing them stops the GPU from compositing (and re-blurring behind
+   the overlay's backdrop-filter) hidden content, which keeps touch response
+   snappy on the board. No visual change in any of these states. */
+.kiosk-shell[data-attract="true"] .journey-runway__pill,
+.kiosk-shell[data-attract="true"] .persona-card__pulse,
+.kiosk-shell[data-attract="true"] .journey-footer__pulse,
+.kiosk-shell[data-persona-open="true"] .journey-runway__pill,
+.kiosk-shell[data-persona-open="true"] .persona-card__pulse,
+.kiosk-shell[data-persona-open="true"] .journey-footer__pulse {
+  animation-play-state: paused;
 }
 
 /* Persona placeholder */
@@ -1705,6 +1716,16 @@ h2 {
   text-transform: uppercase;
 }
 
+.completion-recap__actions {
+  display: flex;
+  margin-top: var(--space-5);
+}
+
+.completion-recap__back {
+  display: inline-flex;
+  align-items: center;
+}
+
 .completion-recap__links {
   margin-top: var(--space-5);
 }
@@ -2141,8 +2162,7 @@ h2 {
     height: 158px;
   }
 
-  .persona-card__visual img,
-  .persona-card__video {
+  .persona-card__visual img {
     height: 144px;
   }
 
@@ -2236,7 +2256,8 @@ h2 {
     min-height: auto;
   }
 
-  .journey-route {
+  .journey-route,
+  .journey-runway {
     display: none;
   }
 
@@ -2353,11 +2374,8 @@ h2 {
     transition-duration: 0.01ms !important;
   }
 
-  .journey-route__flow {
-    stroke-dasharray: none;
-  }
-
-  .persona-card__video {
-    display: none;
+  .journey-runway__pill {
+    animation: none;
+    opacity: 0.5;
   }
 }
