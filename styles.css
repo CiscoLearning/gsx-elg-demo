@@ -672,8 +672,7 @@ h2 {
 }
 
 .journey-route__shadow,
-.journey-route__base,
-.journey-route__flow {
+.journey-route__base {
   fill: none;
   vector-effect: non-scaling-stroke;
 }
@@ -690,18 +689,49 @@ h2 {
   stroke-width: 40;
 }
 
-.journey-route__flow {
-  stroke: url("#route-gradient");
-  stroke-width: 22;
-  stroke-linecap: round;
-  /* Wider gap => ~50% fewer moving dashes; period 128 keeps the loop seamless. */
-  stroke-dasharray: 30 98;
-  animation: routeFlow 1.77s linear infinite;
+/* "Runway lights": thin static pills positioned along the path by app.js.
+   Each pill only animates opacity (GPU-composited), and staggered negative
+   delays make a brightness wave sweep from the start of the path to the end —
+   far cheaper than animating an SVG stroke-dashoffset every frame. */
+.journey-runway {
+  position: absolute;
+  inset: -150px 0 -120px;
+  z-index: 0;
+  height: calc(100% + 270px);
+  overflow: visible;
+  pointer-events: none;
 }
 
-@keyframes routeFlow {
-  to {
-    stroke-dashoffset: -128;
+.journey-runway__pill {
+  position: absolute;
+  width: 24px;
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4de3ff, #2f8bff);
+  box-shadow:
+    0 0 10px rgba(0, 200, 255, 0.6),
+    0 0 22px rgba(0, 200, 255, 0.4);
+  opacity: 0.26;
+  transform: translate(-50%, -50%) rotate(var(--angle, 0deg));
+  will-change: opacity;
+  animation: runwayPulse 3.2s linear infinite;
+}
+
+@keyframes runwayPulse {
+  0% {
+    opacity: 0.26;
+  }
+  7% {
+    opacity: 1;
+  }
+  12% {
+    opacity: 1;
+  }
+  26% {
+    opacity: 0.26;
+  }
+  100% {
+    opacity: 0.26;
   }
 }
 
@@ -902,10 +932,10 @@ h2 {
    visible. Pausing them stops the GPU from compositing (and re-blurring behind
    the overlay's backdrop-filter) hidden content, which keeps touch response
    snappy on the board. No visual change in any of these states. */
-.kiosk-shell[data-attract="true"] .journey-route__flow,
+.kiosk-shell[data-attract="true"] .journey-runway__pill,
 .kiosk-shell[data-attract="true"] .persona-card__pulse,
 .kiosk-shell[data-attract="true"] .journey-footer__pulse,
-.kiosk-shell[data-persona-open="true"] .journey-route__flow,
+.kiosk-shell[data-persona-open="true"] .journey-runway__pill,
 .kiosk-shell[data-persona-open="true"] .persona-card__pulse,
 .kiosk-shell[data-persona-open="true"] .journey-footer__pulse {
   animation-play-state: paused;
@@ -2226,7 +2256,8 @@ h2 {
     min-height: auto;
   }
 
-  .journey-route {
+  .journey-route,
+  .journey-runway {
     display: none;
   }
 
@@ -2343,7 +2374,8 @@ h2 {
     transition-duration: 0.01ms !important;
   }
 
-  .journey-route__flow {
-    stroke-dasharray: none;
+  .journey-runway__pill {
+    animation: none;
+    opacity: 0.5;
   }
 }

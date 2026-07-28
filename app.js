@@ -178,6 +178,8 @@
 
   const shell = document.querySelector(".kiosk-shell");
   const personaGrid = document.querySelector("#persona-grid");
+  const journeyRunway = document.querySelector("#journey-runway");
+  const journeyRoutePath = document.querySelector(".journey-route__base");
   const personaImage = document.querySelector("#persona-image");
   const personaTitle = document.querySelector("#persona-title");
   const personaDescription = document.querySelector("#persona-description");
@@ -293,6 +295,65 @@
     });
 
     personaGrid.replaceChildren(fragment);
+  }
+
+  // Runway-light pathway: place thin pills along the SVG route and let CSS pulse
+  // their opacity in sequence. Positions are computed in screen space via the
+  // path's CTM so they stay aligned under the route's non-uniform stretch.
+  const RUNWAY_PILL_COUNT = 42;
+  const RUNWAY_SWEEP_MS = 3200;
+  let runwayResizeTimer = 0;
+
+  function buildRunway() {
+    if (!journeyRunway || !journeyRoutePath) {
+      return;
+    }
+
+    const ctm = journeyRoutePath.getScreenCTM();
+    let total = 0;
+    try {
+      total = journeyRoutePath.getTotalLength();
+    } catch {
+      total = 0;
+    }
+
+    // The route may not be laid out yet (e.g. hidden breakpoint); retry once.
+    if (!ctm || !total) {
+      journeyRunway.replaceChildren();
+      return;
+    }
+
+    const containerRect = journeyRunway.getBoundingClientRect();
+    const toScreen = (point) => ({
+      x: ctm.a * point.x + ctm.c * point.y + ctm.e,
+      y: ctm.b * point.x + ctm.d * point.y + ctm.f,
+    });
+
+    const fragment = document.createDocumentFragment();
+    for (let i = 0; i < RUNWAY_PILL_COUNT; i += 1) {
+      const distance = ((i + 0.5) / RUNWAY_PILL_COUNT) * total;
+      const here = toScreen(journeyRoutePath.getPointAtLength(distance));
+      const ahead = toScreen(
+        journeyRoutePath.getPointAtLength(Math.min(distance + 2, total)),
+      );
+      const angle = (Math.atan2(ahead.y - here.y, ahead.x - here.x) * 180) / Math.PI;
+
+      const pill = document.createElement("span");
+      pill.className = "journey-runway__pill";
+      pill.style.left = `${here.x - containerRect.left}px`;
+      pill.style.top = `${here.y - containerRect.top}px`;
+      pill.style.setProperty("--angle", `${angle}deg`);
+      // Staggered negative delays keep the sweep seamless and flowing start->end.
+      pill.style.animationDelay = `${-((RUNWAY_PILL_COUNT - i) / RUNWAY_PILL_COUNT) * RUNWAY_SWEEP_MS}ms`;
+      fragment.append(pill);
+    }
+
+    journeyRunway.replaceChildren(fragment);
+  }
+
+  function scheduleRunwayRebuild() {
+    window.clearTimeout(runwayResizeTimer);
+    runwayResizeTimer = window.setTimeout(buildRunway, 200);
   }
 
   function announce(message) {
@@ -1181,10 +1242,13 @@
   }
 
   renderPersonaCards();
+  window.requestAnimationFrame(buildRunway);
   document.addEventListener("click", handleClick);
   document.addEventListener("pointerdown", handlePointerDown, { passive: true });
   document.addEventListener("pointerdown", resetIdleTimer, { passive: true });
   document.addEventListener("keydown", resetIdleTimer);
+  window.addEventListener("resize", scheduleRunwayRebuild, { passive: true });
+  window.addEventListener("load", buildRunway);
   window.addEventListener("message", handlePersonaFrameMessage);
   feedbackForm?.addEventListener("submit", handleFeedbackSubmit);
   feedbackDialog?.addEventListener("close", () => {
