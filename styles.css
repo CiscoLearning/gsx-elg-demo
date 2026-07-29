@@ -1033,14 +1033,14 @@ h2 {
 }
 
 .placeholder-panel strong {
-  font-size: 1.04rem;
+  font-size: 1.22rem;
 }
 
 .placeholder-panel > span:last-child {
   grid-column: 2;
-  color: rgba(255, 255, 255, 0.66);
-  font-size: 0.9rem;
-  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 1.06rem;
+  line-height: 1.55;
 }
 
 .route-status {
@@ -2356,11 +2356,11 @@ h2 {
   }
 
   .placeholder-panel strong {
-    font-size: 1.25rem;
+    font-size: 1.5rem;
   }
 
   .placeholder-panel > span:last-child {
-    font-size: 1.05rem;
+    font-size: 1.28rem;
   }
 }
 
