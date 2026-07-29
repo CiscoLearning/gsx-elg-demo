@@ -93,26 +93,31 @@
       Object.freeze({
         id: "aspiring-director",
         label: "Aspiring Director",
-        theme: "Influence & Alignment",
-        prompt: "Lead across the system",
+        theme: "The 5 Traps of Power",
+        prompt: "Turn power into influence",
         description:
-          "Practice connecting priorities, influencing across teams, and leading beyond your immediate scope.",
+          "Power changes how others see you — and how you lead. Spot the five traps that quietly derail rising leaders and turn power into influence across the system.",
         image: "visual-assets/personas/aspiring-director.svg",
         destination: null,
+        overview: Object.freeze({
+          chip: "Scenario preview",
+          title: "The 5 Traps of Power",
+          body: "Step into a rising leader’s shoes and navigate the five traps that come with power — Savior, Complacency, Avoidance, Friend, and Stress. Make the calls that build trust and grow your influence across the system instead of quietly eroding it.",
+        }),
         recap: Object.freeze({
-          lead: "Leading beyond your own scope means winning people who don’t report to you. Here’s what to take forward.",
+          lead: "Power changes how others see you — and how you show up. Here’s how to wield it so it works for you, not against you.",
           takeaways: Object.freeze([
             Object.freeze({
-              label: "Influence is a trust job, not an org-chart job.",
-              text: "In a matrix, the people you depend on don’t work for you. Alignment comes from trust — being credible, being clear, and showing you care about their outcome too.",
+              label: "Stop being the bottleneck.",
+              text: "Solving every problem yourself — the Savior Trap — makes you a single point of failure. Ask one question before you give the answer.",
             }),
             Object.freeze({
-              label: "Read the room before you make the case.",
-              text: "Name what each stakeholder actually cares about first. Your logic lands only when someone is ready to hear it.",
+              label: "Turn toward the hard stuff.",
+              text: "Dodging the tough conversation — the Avoidance Trap — quietly drains trust. Reliability is what earns you influence across the system.",
             }),
             Object.freeze({
-              label: "Trade rescuing for enabling.",
-              text: "The shift from top performer to leader is getting results through others — even when doing it yourself would be faster today.",
+              label: "Stay curious, not certain.",
+              text: "Assuming you already know — the Complacency Trap — is how you miss the truth. Ask “what am I missing?” and align the right experts instead of forcing your own answer.",
             }),
           ]),
         }),
@@ -183,6 +188,14 @@
   const personaImage = document.querySelector("#persona-image");
   const personaTitle = document.querySelector("#persona-title");
   const personaDescription = document.querySelector("#persona-description");
+  const personaScenarioChip = document.querySelector("#persona-scenario-chip");
+  const personaScenarioTitle = document.querySelector("#persona-scenario-title");
+  const personaScenarioBody = document.querySelector("#persona-scenario-body");
+  const personaScenarioDefaults = Object.freeze({
+    chip: personaScenarioChip ? personaScenarioChip.textContent : "",
+    title: personaScenarioTitle ? personaScenarioTitle.textContent : "",
+    body: personaScenarioBody ? personaScenarioBody.textContent.trim() : "",
+  });
   const feedbackEyebrow = document.querySelector("#feedback-eyebrow");
   const feedbackTitle = document.querySelector("#feedback-title");
   const feedbackSupport = document.querySelector("#feedback-support");
@@ -650,6 +663,16 @@
     personaImage.alt = `${persona.label} Cisco character illustration`;
     personaTitle.textContent = persona.label;
     personaDescription.textContent = persona.description;
+    const overview = persona.overview || personaScenarioDefaults;
+    if (personaScenarioChip) {
+      personaScenarioChip.textContent = overview.chip;
+    }
+    if (personaScenarioTitle) {
+      personaScenarioTitle.textContent = overview.title;
+    }
+    if (personaScenarioBody) {
+      personaScenarioBody.textContent = overview.body;
+    }
     feedbackTitle.textContent = `Thanks for exploring the ${persona.label} experience.`;
     routeStatus.textContent = "";
   }
