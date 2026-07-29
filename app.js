@@ -66,26 +66,31 @@
       Object.freeze({
         id: "people-leader",
         label: "People Leader",
-        theme: "Decision Discipline",
-        prompt: "Coach, align & decide",
+        theme: "The Reality Mirror",
+        prompt: "See your instincts, sharpen your call",
         description:
-          "Explore practical ways to coach, align, and support a team through change and opportunity.",
+          "Few calls come with a clear problem or a clean answer. Build the discipline to cut through competing priorities and incomplete information — and decide with speed and confidence.",
         image: "visual-assets/personas/people-leader.svg",
         destination: null,
+        overview: Object.freeze({
+          chip: "Scenario preview",
+          title: "The Reality Mirror",
+          body: "Step into a People Leader’s shoes mid-quarter, when a high-visibility initiative lands on an already-stretched team. Stakeholders are split, the information is incomplete, and everyone’s waiting on your call — practice separating signal from noise and making the decision that keeps execution moving.",
+        }),
         recap: Object.freeze({
-          lead: "Leading a team through a full quarter comes down to a few repeatable moves. Here’s what to carry back to your people.",
+          lead: "You just made the call under pressure. Here’s the decision discipline to carry back to your team.",
           takeaways: Object.freeze([
             Object.freeze({
-              label: "Decide on the real constraint.",
-              text: "When everyone wants your time, name what is actually blocking progress and solve that first — not the loudest request in your inbox.",
+              label: "Name the real problem first.",
+              text: "Most bad calls are fast answers to the wrong question. Frame the actual decision before you weigh a single option.",
             }),
             Object.freeze({
-              label: "Coach, don’t take over.",
-              text: "Jumping in wins today’s deal and keeps the rep dependent on you. Asking the sharp question builds someone who wins the next one without you.",
+              label: "Your instinct is a strength — until it’s overused.",
+              text: "Moving fast, gathering more input, driving alignment: each one solves a problem and quietly creates another. Match the instinct to what the moment actually needs.",
             }),
             Object.freeze({
-              label: "Protect what’s expensive to defer.",
-              text: "The quiet problems — a struggling rep, a deal you’re avoiding — are the ones that detonate in week 12. Give them weight now, not later.",
+              label: "Enough beats perfect.",
+              text: "Waiting for certainty stalls execution. Decide when you have enough to move, make the tradeoffs visible, and adjust as you learn.",
             }),
           ]),
         }),
