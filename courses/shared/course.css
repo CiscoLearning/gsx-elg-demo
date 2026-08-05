@@ -440,6 +440,208 @@ button {
   line-height: 1.45;
 }
 
+/* --- Framework panel (People Leader + Aspiring Director step 1) ---
+   These personas have no briefing video, so the right-hand column carries an
+   in-page framework list over a soft, text-free backdrop image. */
+.course-panel--framework {
+  display: grid;
+  min-height: 0;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.course-panel__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.62;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  /* Keep the glow strongest along the outer edges so the cards stay legible. */
+  mask-image: radial-gradient(
+    ellipse 78% 68% at 46% 44%,
+    rgba(0, 0, 0, 0.12) 0%,
+    rgba(0, 0, 0, 0.55) 58%,
+    rgba(0, 0, 0, 1) 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 78% 68% at 46% 44%,
+    rgba(0, 0, 0, 0.12) 0%,
+    rgba(0, 0, 0, 0.55) 58%,
+    rgba(0, 0, 0, 1) 100%
+  );
+}
+
+.course-framework {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-height: 0;
+  align-content: start;
+  gap: var(--space-4);
+  overflow-y: auto;
+}
+
+.course-framework__eyebrow {
+  margin: 0;
+  color: var(--sky-blue);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.course-framework__list {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+.course-framework__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+  padding: var(--space-4);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-small);
+  background: rgba(7, 28, 55, 0.55);
+}
+
+.course-framework__num {
+  display: grid;
+  min-width: 42px;
+  min-height: 42px;
+  place-items: center;
+  border: 1px solid rgba(0, 188, 235, 0.55);
+  border-radius: 50%;
+  color: var(--sky-blue);
+  background: rgba(0, 188, 235, 0.12);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.course-framework__copy {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.course-framework__title {
+  color: var(--white);
+  font-size: clamp(1.05rem, 1.15vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.course-framework__text {
+  color: rgba(255, 255, 255, 0.76);
+  font-size: clamp(0.95rem, 1vw, 1.12rem);
+  line-height: 1.5;
+}
+
+.course-framework__note {
+  margin: 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.82);
+  font-size: clamp(0.95rem, 1vw, 1.12rem);
+  line-height: 1.55;
+}
+
+/* Five-item lists (the Traps of Power) need a tighter rhythm to fit. */
+.course-framework--compact {
+  gap: var(--space-3);
+}
+
+.course-framework--compact .course-framework__list {
+  gap: var(--space-2);
+}
+
+.course-framework--compact .course-framework__item {
+  padding: var(--space-3) var(--space-4);
+}
+
+.course-framework--compact .course-framework__num {
+  min-width: 36px;
+  min-height: 36px;
+  font-size: 0.8rem;
+}
+
+.course-framework--compact .course-framework__text {
+  font-size: clamp(0.9rem, 0.92vw, 1.04rem);
+  line-height: 1.45;
+}
+
+/* Match the Director/IC intro treatment: full-width headline, roomier copy
+   column, and a summary with more presence. */
+#pl-framework-title,
+#ad-framework-title {
+  max-width: none;
+  font-size: clamp(2.1rem, 2.5vw, 3.3rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+#pl-framework-summary,
+#ad-framework-summary {
+  max-width: 42rem;
+  font-size: clamp(1.12rem, 1.3vw, 1.5rem);
+  line-height: 1.5;
+}
+
+#pl-framework-summary strong,
+#ad-framework-summary strong {
+  color: var(--white);
+  font-weight: 700;
+}
+
+@media (min-width: 1024px) {
+  .course-intro:has(#pl-framework-title),
+  .course-intro:has(#ad-framework-title) {
+    grid-template-columns: minmax(400px, 0.95fr) minmax(560px, 1.05fr);
+  }
+}
+
+@media (max-height: 820px) and (min-width: 1024px) {
+  #pl-framework-title,
+  #ad-framework-title {
+    font-size: clamp(1.8rem, 2.1vw, 2.6rem);
+  }
+
+  #pl-framework-summary,
+  #ad-framework-summary {
+    font-size: 1rem;
+    line-height: 1.42;
+  }
+
+  .course-framework__item {
+    padding: var(--space-3);
+  }
+
+  .course-framework__num {
+    min-width: 34px;
+    min-height: 34px;
+    font-size: 0.76rem;
+  }
+
+  .course-framework__text {
+    font-size: 0.92rem;
+    line-height: 1.42;
+  }
+
+  .course-framework--compact .course-framework__text {
+    font-size: 0.86rem;
+    line-height: 1.38;
+  }
+}
+
 .course-step {
   min-height: 0;
   animation: step-in 300ms var(--ease-cisco);

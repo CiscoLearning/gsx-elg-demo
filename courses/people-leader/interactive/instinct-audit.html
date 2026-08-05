@@ -1,0 +1,858 @@
+<!doctype html>
+<!-- Adapted from the People Leader "Instinct Audit" package (Rise block export). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Media must load from this origin, so the host iframe grants allow-same-origin
+     (see index.html) and 'self' resolves here. Everything else stays denied. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>The Instinct Audit</title>
+<style>
+  html,
+  body {
+    margin: 0;
+    height: 100%;
+    background: #07182d;
+  }
+
+  .ia {
+    --ia-midnight: #07182d;
+    --ia-white: #ffffff;
+    --ia-blue: #0a60ff;
+    --ia-cisco: #02c8ff;
+    --ia-magenta: #ff007f;
+    --ia-orange: #ff9000;
+    --ia-radius: 14px;
+    --ia-font: "CiscoSansTT", "CiscoSans", "Segoe UI", system-ui, -apple-system,
+      Roboto, "Helvetica Neue", Arial, sans-serif;
+    box-sizing: border-box;
+    display: grid;
+    height: 100%;
+    min-height: 100%;
+    padding: clamp(10px, 1.6vh, 20px) clamp(12px, 1.6vw, 26px);
+    color: var(--ia-white);
+    background: var(--ia-midnight);
+    font-family: var(--ia-font);
+    line-height: 1.5;
+  }
+
+  .ia *,
+  .ia *::before,
+  .ia *::after {
+    box-sizing: border-box;
+  }
+
+  .ia [hidden] {
+    display: none !important;
+  }
+
+  .ia-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* ── Stage: splash and simulation share the same slot ── */
+  .ia-stage {
+    display: grid;
+    min-height: 0;
+    align-content: center;
+    width: min(1500px, 100%);
+    margin: 0 auto;
+  }
+
+  /* ── Splash ── */
+  .ia-splash {
+    display: grid;
+    justify-items: center;
+    gap: clamp(14px, 2vh, 24px);
+    text-align: center;
+  }
+
+  .ia-splash__eyebrow {
+    margin: 0;
+    color: var(--ia-cisco);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .ia-splash__title {
+    margin: 0;
+    max-width: 24ch;
+    font-size: clamp(1.9rem, 3.4vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  .ia-splash__intro {
+    margin: 0;
+    max-width: 46rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: clamp(1rem, 1.15vw, 1.25rem);
+    line-height: 1.6;
+  }
+
+  .ia-splash__meta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    padding: 0 16px;
+    border: 1px solid rgba(2, 200, 255, 0.5);
+    border-radius: 999px;
+    color: var(--ia-cisco);
+    background: rgba(2, 200, 255, 0.1);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ── Buttons ── */
+  .ia-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 56px;
+    padding: 0 28px;
+    border: none;
+    border-radius: 10px;
+    color: var(--ia-midnight);
+    background: var(--ia-cisco);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: transform 200ms ease, box-shadow 200ms ease, background 200ms ease;
+  }
+
+  .ia-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(2, 200, 255, 0.44);
+  }
+
+  .ia-btn:focus-visible {
+    outline: 3px solid var(--ia-white);
+    outline-offset: 3px;
+  }
+
+  .ia-btn--quiet {
+    color: var(--ia-cisco);
+    background: transparent;
+    border: 2px solid rgba(2, 200, 255, 0.75);
+  }
+
+  .ia-btn--quiet:hover:not(:disabled) {
+    color: var(--ia-midnight);
+    background: var(--ia-cisco);
+  }
+
+  /* ── Simulation: video left, decision panel right ── */
+  .ia-sim {
+    display: grid;
+    min-height: 0;
+    gap: clamp(12px, 1.6vw, 22px);
+    grid-template-columns: minmax(0, 1.25fr) minmax(360px, 1fr);
+    align-items: stretch;
+    animation: ia-enter 360ms ease-out both;
+  }
+
+  .ia-panel {
+    position: relative;
+    isolation: isolate;
+    min-width: 0;
+    border: 1px solid rgba(2, 200, 255, 0.4);
+    border-radius: var(--ia-radius);
+    background: var(--ia-midnight);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 18px 40px rgba(0, 0, 0, 0.48);
+    overflow: hidden;
+  }
+
+  .ia-panel__glow {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 95% 42% at 50% 0%, rgba(10, 96, 255, 0.5) 0%, transparent 62%),
+      radial-gradient(ellipse 38% 88% at 100% 42%, rgba(2, 200, 255, 0.42) 0%, transparent 64%),
+      radial-gradient(ellipse 38% 88% at 0% 48%, rgba(255, 0, 127, 0.38) 0%, transparent 64%),
+      radial-gradient(ellipse 52% 38% at 12% 100%, rgba(255, 144, 0, 0.32) 0%, transparent 62%);
+    opacity: 0.8;
+    mask-image: radial-gradient(circle at 50% 50%, transparent 0%, transparent 44%, black 100%);
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 0%, transparent 44%, black 100%);
+  }
+
+  .ia-panel__inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    min-height: 0;
+    height: 100%;
+    gap: clamp(10px, 1.4vh, 16px);
+    padding: clamp(12px, 1.5vw, 20px);
+  }
+
+  .ia-panel--video .ia-panel__inner {
+    align-content: center;
+  }
+
+  .ia-panel--decision .ia-panel__inner {
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .ia-video-wrap {
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    background: #000;
+    overflow: hidden;
+  }
+
+  .ia-video {
+    display: block;
+    width: 100%;
+    max-height: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    object-fit: contain;
+  }
+
+  .ia-video-note {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 0.85rem;
+    line-height: 1.45;
+  }
+
+  /* ── Decision panel ── */
+  .ia-decision {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    gap: clamp(10px, 1.4vh, 16px);
+  }
+
+  .ia-decision__head {
+    display: grid;
+    gap: 4px;
+  }
+
+  .ia-decision__eyebrow {
+    margin: 0;
+    color: var(--ia-cisco);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .ia-decision__title {
+    margin: 0;
+    font-size: clamp(1.25rem, 1.7vw, 1.85rem);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+
+  .ia-decision__hint {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  .ia-waiting {
+    display: grid;
+    gap: 10px;
+    padding: clamp(14px, 2vh, 22px);
+    border: 1px dashed rgba(2, 200, 255, 0.4);
+    border-radius: 12px;
+    background: rgba(2, 200, 255, 0.05);
+    color: rgba(255, 255, 255, 0.76);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .ia-waiting strong {
+    color: var(--ia-white);
+  }
+
+  .ia-options {
+    display: grid;
+    gap: clamp(8px, 1.2vh, 12px);
+    align-content: start;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 4px;
+    animation: ia-enter 400ms ease-out both;
+  }
+
+  .ia-option {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+    gap: 10px;
+    width: 100%;
+    margin: 0;
+    padding: clamp(12px, 1.8vh, 18px) 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    color: var(--ia-white);
+    background: rgba(255, 255, 255, 0.05);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 180ms ease, border-color 180ms ease, background 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .ia-option:hover:not(:disabled) {
+    transform: translateY(-2px);
+    border-color: var(--ia-cisco);
+    background: rgba(2, 200, 255, 0.1);
+    box-shadow: 0 8px 22px rgba(2, 200, 255, 0.22);
+  }
+
+  .ia-option:focus-visible {
+    outline: 3px solid var(--ia-white);
+    outline-offset: 2px;
+  }
+
+  .ia-option:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+
+  .ia-option__label {
+    color: var(--ia-cisco);
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ia-option__text {
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+
+  /* ── Result card ── */
+  .ia-result {
+    display: grid;
+    gap: clamp(8px, 1.2vh, 14px);
+    padding: clamp(14px, 2vh, 22px);
+    border: 1px solid rgba(2, 200, 255, 0.5);
+    border-radius: 12px;
+    background: rgba(2, 200, 255, 0.08);
+    animation: ia-enter 400ms ease-out both;
+  }
+
+  .ia-result__badge {
+    justify-self: start;
+    padding: 4px 12px;
+    border-radius: 999px;
+    color: var(--ia-midnight);
+    background: var(--ia-cisco);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .ia-result__name {
+    margin: 0;
+    font-size: clamp(1.35rem, 1.9vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.12;
+  }
+
+  .ia-result__line {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .ia-result__line strong {
+    color: var(--ia-cisco);
+  }
+
+  .ia-result__lines {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+  }
+
+  .ia-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .ia-actions .ia-btn {
+    flex: 1 1 auto;
+    min-height: 50px;
+    font-size: 0.95rem;
+  }
+
+  @keyframes ia-enter {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Stack on narrow or portrait panels. */
+  @media (max-width: 900px) {
+    .ia-sim {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ia-options {
+      max-height: none;
+      overflow: visible;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .ia-option:nth-child(5) {
+      grid-column: 1 / -1;
+    }
+
+    .ia {
+      overflow-y: auto;
+    }
+  }
+
+  @media (min-width: 1921px) {
+    .ia-option__text,
+    .ia-decision__hint,
+    .ia-result__line {
+      font-size: 1.15rem;
+    }
+
+    .ia-btn {
+      min-height: 68px;
+      font-size: 1.15rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ia-sim,
+    .ia-options,
+    .ia-result {
+      animation: none;
+    }
+
+    .ia-option,
+    .ia-btn {
+      transition: none;
+    }
+
+    .ia-option:hover:not(:disabled),
+    .ia-btn:hover:not(:disabled) {
+      transform: none;
+    }
+  }
+</style>
+</head>
+<body>
+<main class="ia" id="ia-root">
+  <div class="ia-stage">
+    <!-- Splash: the tap also unlocks sound-on playback for the scenario video. -->
+    <section class="ia-splash" id="ia-splash" aria-labelledby="ia-splash-title">
+      <p class="ia-splash__eyebrow">People Leader · Activity</p>
+      <h1 class="ia-splash__title" id="ia-splash-title">The Instinct Audit</h1>
+      <p class="ia-splash__intro">
+        You are mid-quarter with high-priority work already in motion. Watch what lands on your
+        plate, then pick the response that feels most instinctive — not the one you think is
+        &ldquo;right.&rdquo; There is no score. The point is to see your own default.
+      </p>
+      <span class="ia-splash__meta">About 2 minutes</span>
+      <button type="button" class="ia-btn" id="ia-enter">
+        Start the audit
+        <span aria-hidden="true">→</span>
+      </button>
+    </section>
+
+    <section class="ia-sim" id="ia-sim" hidden aria-label="The Instinct Audit simulation">
+      <div class="ia-panel ia-panel--video">
+        <div class="ia-panel__glow" aria-hidden="true"></div>
+        <div class="ia-panel__inner">
+          <div class="ia-video-wrap">
+            <video
+              class="ia-video"
+              id="ia-video"
+              playsinline
+              controls
+              preload="auto"
+              poster="../media/instinct-audit-poster.jpg"
+              aria-label="Scenario and feedback video"
+            ></video>
+          </div>
+          <p class="ia-video-note" id="ia-video-note">
+            Captions are burned into the video. You can scrub ahead at any time.
+          </p>
+        </div>
+      </div>
+
+      <div class="ia-panel ia-panel--decision">
+        <div class="ia-panel__glow" aria-hidden="true"></div>
+        <div class="ia-panel__inner">
+          <div class="ia-decision">
+            <div class="ia-decision__head">
+              <p class="ia-decision__eyebrow" id="ia-decision-eyebrow">The situation</p>
+              <h2 class="ia-decision__title" id="ia-decision-title">Make the call</h2>
+            </div>
+
+            <p class="ia-decision__hint" id="ia-decision-hint">
+              Watch the scenario, then choose the response that feels most instinctive to you.
+            </p>
+
+            <div class="ia-waiting" id="ia-waiting">
+              <strong>Your options unlock as the scenario plays.</strong>
+              <span>Go with your gut when they appear — first instinct, not best answer.</span>
+            </div>
+
+            <div
+              class="ia-options"
+              id="ia-options"
+              role="group"
+              aria-label="Choose the response that feels most instinctive to you"
+              hidden
+            >
+              <button type="button" class="ia-option" data-option="A">
+                <span class="ia-option__label" aria-hidden="true">A</span>
+                <span class="ia-option__text">
+                  Commit to a direction quickly so your team stays responsive and aligned with
+                  Cisco&rsquo;s priorities.
+                </span>
+              </button>
+              <button type="button" class="ia-option" data-option="B">
+                <span class="ia-option__label" aria-hidden="true">B</span>
+                <span class="ia-option__text">
+                  Take the time to clarify details, priorities, implications, and available data.
+                </span>
+              </button>
+              <button type="button" class="ia-option" data-option="C">
+                <span class="ia-option__label" aria-hidden="true">C</span>
+                <span class="ia-option__text">
+                  Clearly define the dilemma and escalate it to ask senior leaders to help clarify
+                  tradeoffs and direction.
+                </span>
+              </button>
+              <button type="button" class="ia-option" data-option="D">
+                <span class="ia-option__label" aria-hidden="true">D</span>
+                <span class="ia-option__text">
+                  Try to absorb the new work into existing priorities without formally changing
+                  direction.
+                </span>
+              </button>
+              <button type="button" class="ia-option" data-option="E">
+                <span class="ia-option__label" aria-hidden="true">E</span>
+                <span class="ia-option__text">
+                  Wait to introduce the new work to your team until you have time to think it
+                  through and feel more confident about the path forward.
+                </span>
+              </button>
+            </div>
+
+            <div class="ia-result" id="ia-result" hidden>
+              <span class="ia-result__badge">Your default instinct</span>
+              <h3 class="ia-result__name" id="ia-result-name"></h3>
+              <div class="ia-result__lines">
+                <p class="ia-result__line">
+                  <strong>The strength:</strong>
+                  <span id="ia-result-strength"></span>
+                </p>
+                <p class="ia-result__line">
+                  <strong>The blind spot:</strong>
+                  <span id="ia-result-shadow"></span>
+                </p>
+              </div>
+            </div>
+
+            <div class="ia-actions" id="ia-actions" hidden>
+              <button type="button" class="ia-btn ia-btn--quiet" id="ia-restart">
+                Try a different instinct
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <p class="ia-visually-hidden" id="ia-status" role="status" aria-live="polite"></p>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var VIDEOS = {
+    intro: "../media/instinct-audit-intro.mp4",
+    A: "../media/instinct-audit-feedback-a.mp4",
+    B: "../media/instinct-audit-feedback-b.mp4",
+    C: "../media/instinct-audit-feedback-c.mp4",
+    D: "../media/instinct-audit-feedback-d.mp4",
+    E: "../media/instinct-audit-feedback-e.mp4"
+  };
+
+  // Each option maps to a decision instinct. `key` is shared with the host page
+  // so the completion recap can render a personalized takeaway.
+  var INSTINCTS = {
+    A: {
+      key: "decisive",
+      name: "The Accelerator",
+      strength: "You create momentum. Your team is never left waiting to know where you stand.",
+      shadow: "Speed can lock in a direction before the real problem has been named."
+    },
+    B: {
+      key: "analytical",
+      name: "The Analyst",
+      strength: "You respect evidence and rarely get blindsided by something knowable.",
+      shadow: "The search for certainty can cost you the window you were analyzing."
+    },
+    C: {
+      key: "escalating",
+      name: "The Aligner",
+      strength: "You surface tradeoffs to the people who own them instead of guessing.",
+      shadow: "Escalating can hand upward a call that was yours to make."
+    },
+    D: {
+      key: "absorbing",
+      name: "The Absorber",
+      strength: "You shield your team from churn and keep committed work on track.",
+      shadow: "Absorbing hides the tradeoff until capacity — or someone on your team — breaks."
+    },
+    E: {
+      key: "deferring",
+      name: "The Deliberator",
+      strength: "You stay composed and refuse to pass half-formed pressure to your team.",
+      shadow: "Waiting until you feel ready leaves your team without direction in the meantime."
+    }
+  };
+
+  // The scenario video ends by pointing at the option cards; unlock a few
+  // seconds early so a learner who scrubs ahead is never stuck waiting.
+  var UNLOCK_LEAD_SECONDS = 12;
+
+  var PHASE = { INTRO: "intro", FEEDBACK: "feedback" };
+
+  var splash = document.getElementById("ia-splash");
+  var sim = document.getElementById("ia-sim");
+  var enterBtn = document.getElementById("ia-enter");
+  var video = document.getElementById("ia-video");
+  var videoNote = document.getElementById("ia-video-note");
+  var waiting = document.getElementById("ia-waiting");
+  var optionsPanel = document.getElementById("ia-options");
+  var resultPanel = document.getElementById("ia-result");
+  var resultName = document.getElementById("ia-result-name");
+  var resultStrength = document.getElementById("ia-result-strength");
+  var resultShadow = document.getElementById("ia-result-shadow");
+  var actions = document.getElementById("ia-actions");
+  var restartBtn = document.getElementById("ia-restart");
+  var decisionEyebrow = document.getElementById("ia-decision-eyebrow");
+  var decisionTitle = document.getElementById("ia-decision-title");
+  var decisionHint = document.getElementById("ia-decision-hint");
+  var status = document.getElementById("ia-status");
+
+  var optionButtons = [].slice.call(optionsPanel.querySelectorAll(".ia-option"));
+  var phase = PHASE.INTRO;
+  var optionsUnlocked = false;
+
+  function notifyParent(type, extra) {
+    if (window.parent === window) {
+      return;
+    }
+    var message = { type: type };
+    if (extra) {
+      for (var prop in extra) {
+        if (Object.prototype.hasOwnProperty.call(extra, prop)) {
+          message[prop] = extra[prop];
+        }
+      }
+    }
+    // The parent authenticates by event.source rather than origin.
+    window.parent.postMessage(message, "*");
+  }
+
+  function announce(message) {
+    status.textContent = "";
+    window.requestAnimationFrame(function () {
+      status.textContent = message;
+    });
+  }
+
+  function playVideo() {
+    var attempt = video.play();
+    if (attempt && typeof attempt.catch === "function") {
+      attempt.catch(function () {
+        // Autoplay with sound can be blocked; fall back to muted so the
+        // burned-in captions still carry the scenario.
+        video.muted = true;
+        var muted = video.play();
+        if (muted && typeof muted.catch === "function") {
+          muted.catch(function () {});
+        }
+      });
+    }
+  }
+
+  function loadAndPlay(src) {
+    video.pause();
+    video.src = src;
+    video.load();
+    playVideo();
+  }
+
+  function unlockOptions() {
+    if (optionsUnlocked || phase !== PHASE.INTRO) {
+      return;
+    }
+    optionsUnlocked = true;
+    waiting.hidden = true;
+    // The hint has done its job; reclaim the space so all five options stay in view.
+    decisionHint.hidden = true;
+    optionsPanel.hidden = false;
+    optionButtons.forEach(function (btn) {
+      btn.disabled = false;
+    });
+    announce("Five response options are now available. Choose the one that feels most instinctive.");
+    notifyParent("course:activity");
+  }
+
+  function handleTimeUpdate() {
+    if (phase !== PHASE.INTRO || optionsUnlocked) {
+      return;
+    }
+    var duration = video.duration;
+    if (!isFinite(duration) || duration <= 0) {
+      return;
+    }
+    if (video.currentTime >= duration - UNLOCK_LEAD_SECONDS) {
+      unlockOptions();
+    }
+  }
+
+  function startIntro() {
+    phase = PHASE.INTRO;
+    optionsUnlocked = false;
+    optionsPanel.hidden = true;
+    resultPanel.hidden = true;
+    actions.hidden = true;
+    waiting.hidden = false;
+    decisionHint.hidden = false;
+    optionButtons.forEach(function (btn) {
+      btn.disabled = true;
+    });
+    decisionEyebrow.textContent = "The situation";
+    decisionTitle.textContent = "Make the call";
+    decisionHint.textContent =
+      "Watch the scenario, then choose the response that feels most instinctive to you.";
+    videoNote.textContent =
+      "Captions are burned into the video. You can scrub ahead at any time.";
+    loadAndPlay(VIDEOS.intro);
+  }
+
+  function handleOptionSelect(optionKey) {
+    var instinct = INSTINCTS[optionKey];
+    if (!instinct || phase !== PHASE.INTRO || !optionsUnlocked) {
+      return;
+    }
+
+    phase = PHASE.FEEDBACK;
+    optionsPanel.hidden = true;
+    waiting.hidden = true;
+    decisionHint.hidden = false;
+
+    decisionEyebrow.textContent = "Your instinct, examined";
+    decisionTitle.textContent = "What your gut just revealed";
+    decisionHint.textContent =
+      "There was no right answer here — every instinct on that list is a strength that casts a shadow.";
+    videoNote.textContent = "Feedback on the response you chose.";
+
+    resultName.textContent = instinct.name;
+    resultStrength.textContent = instinct.strength;
+    resultShadow.textContent = instinct.shadow;
+    resultPanel.hidden = false;
+    actions.hidden = false;
+
+    loadAndPlay(VIDEOS[optionKey]);
+
+    // Hand the result to the host page for the personalized recap takeaway.
+    notifyParent("course:value-result", { key: instinct.key });
+    notifyParent("course:interactive-complete");
+    announce("Your default instinct: " + instinct.name + ". " + instinct.shadow);
+  }
+
+  function handleEnded() {
+    if (phase === PHASE.INTRO) {
+      unlockOptions();
+      return;
+    }
+    announce("Feedback complete. Choose Recap and Finish when you are ready.");
+    notifyParent("course:interactive-complete");
+  }
+
+  enterBtn.addEventListener("click", function () {
+    splash.hidden = true;
+    sim.hidden = false;
+    startIntro();
+    notifyParent("course:activity");
+  });
+
+  restartBtn.addEventListener("click", function () {
+    startIntro();
+    notifyParent("course:activity");
+  });
+
+  optionButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      handleOptionSelect(btn.getAttribute("data-option"));
+    });
+  });
+
+  video.addEventListener("ended", handleEnded);
+  video.addEventListener("timeupdate", handleTimeUpdate);
+  video.addEventListener("error", function () {
+    if (phase === PHASE.INTRO) {
+      // Never trap the learner behind a missing video.
+      unlockOptions();
+      videoNote.textContent =
+        "The scenario video could not load. Your options are available below.";
+    }
+  });
+  video.addEventListener("play", function () {
+    notifyParent("course:activity");
+  });
+
+  document.addEventListener("pointerdown", function () {
+    notifyParent("course:activity");
+  }, { passive: true });
+  document.addEventListener("keydown", function () {
+    notifyParent("course:activity");
+  });
+})();
+</script>
+</body>
+</html>
