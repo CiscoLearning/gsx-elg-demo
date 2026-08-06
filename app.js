@@ -31,33 +31,33 @@
             }),
             Object.freeze({
               label: "Raise WTP with outcomes, not features.",
-              text: "Tie Cisco’s capabilities to the result customers actually care about — sell the outcome and the price talk gets easier.",
+              text: "Tie Cisco’s capabilities to the result customers actually care about. Sell the outcome and the price talk gets easier.",
             }),
             Object.freeze({
               label: "Lower WTS by removing friction.",
-              text: "Cleaner scoping, the right SE, an easier path to yes — every step you simplify cuts cost without discounting.",
+              text: "Cleaner scoping, the right SE, an easier path to yes: every step you simplify cuts cost without discounting.",
             }),
           ]),
           // Personalized takeaway, chosen from where the learner left the levers.
           dynamicByResult: Object.freeze({
             highWtpLowWts: Object.freeze({
-              label: "Your result — Durable Growth Zone.",
-              text: "You widened the gap from both ends: high customer value with lean delivery. That’s where durable growth lives — now make it repeatable across your accounts.",
+              label: "Your result: Durable Growth Zone.",
+              text: "You widened the gap from both ends: high customer value with lean delivery. That’s where durable growth lives. Now make it repeatable across your accounts.",
             }),
             highWtpHighWts: Object.freeze({
-              label: "Your result — High Value, High Cost.",
-              text: "Customers love it, but you’re paying dearly to deliver. Find the one process to simplify or automate so the margin — and your team — survive the win.",
+              label: "Your result: High Value, High Cost.",
+              text: "Customers love it, but you’re paying dearly to deliver. Find the one process to simplify or automate so the margin (and your team) survive the win.",
             }),
             lowWtpLowWts: Object.freeze({
-              label: "Your result — Efficient but Undifferentiated.",
+              label: "Your result: Efficient but Undifferentiated.",
               text: "You’re lean, but blending in. Pick one outcome customers would happily pay more for and make it unmistakably yours.",
             }),
             lowWtpHighWts: Object.freeze({
-              label: "Your result — Value Squeeze.",
-              text: "You landed in the toughest spot: low value, high cost. Don’t boil the ocean — start the flywheel with one small win on either lever.",
+              label: "Your result: Value Squeeze.",
+              text: "You landed in the toughest spot: low value, high cost. Don’t boil the ocean. Start the flywheel with one small win on either lever.",
             }),
             balanced: Object.freeze({
-              label: "Your result — Balanced, room to grow.",
+              label: "Your result: Balanced, room to grow.",
               text: "You’re at a neutral start. Pick a lever: raise WTP with better outcomes or lower WTS with smarter delivery. The strongest strategies eventually do both.",
             }),
           }),
@@ -66,17 +66,17 @@
       Object.freeze({
         id: "people-leader",
         label: "People Leader",
-        theme: "The Reality Mirror",
+        theme: "The Pressure Test",
         prompt: "See your instincts, sharpen your call",
         description:
-          "Few calls come with a clear problem or a clean answer. Build the discipline to cut through competing priorities and incomplete information — and decide with speed and confidence.",
+          "Few calls come with a clear problem or a clean answer. Build the discipline to cut through competing priorities and incomplete information, and decide with speed and confidence.",
         image: "visual-assets/personas/people-leader.svg",
         destination: "courses/people-leader/",
-        revisitLabel: "Back to the Instinct Audit",
+        revisitLabel: "Back to the Pressure Test",
         overview: Object.freeze({
           chip: "Scenario preview",
-          title: "The Reality Mirror",
-          body: "Step into a People Leader’s shoes mid-quarter, when a high-visibility initiative lands on an already-stretched team. Stakeholders are split, the information is incomplete, and everyone’s waiting on your call — practice separating signal from noise and making the decision that keeps execution moving.",
+          title: "The Pressure Test",
+          body: "Step into a People Leader’s shoes mid-quarter, when a high-visibility initiative lands on an already-stretched team. Stakeholders are split, the information is incomplete, and everyone’s waiting on your call. See which instinct you reach for under pressure, and what it costs your team’s execution.",
         }),
         recap: Object.freeze({
           lead: "You just made the call under pressure. Here’s the decision discipline to carry back to your team.",
@@ -86,7 +86,7 @@
               text: "Most bad calls are fast answers to the wrong question. Frame the actual decision before you weigh a single option.",
             }),
             Object.freeze({
-              label: "Your instinct is a strength — until it’s overused.",
+              label: "Your instinct is a strength, until it’s overused.",
               text: "Moving fast, gathering more input, driving alignment: each one solves a problem and quietly creates another. Match the instinct to what the moment actually needs.",
             }),
             Object.freeze({
@@ -95,27 +95,27 @@
             }),
           ]),
           // Personalized takeaway, chosen from the default instinct the learner
-          // reached for in the Instinct Audit.
+          // reached for in the Pressure Test.
           dynamicByResult: Object.freeze({
             decisive: Object.freeze({
-              label: "Your instinct — The Accelerator.",
+              label: "Your instinct: The Accelerator.",
               text: "You moved first, and your team always knows where you stand. Add one question before you commit: “what problem am I actually solving?” Speed is only an advantage when it’s pointed the right way.",
             }),
             analytical: Object.freeze({
-              label: "Your instinct — The Analyst.",
-              text: "You went looking for the missing data, which is why you rarely get blindsided. Name the decision deadline up front — otherwise the search for certainty quietly costs you the window you were analyzing.",
+              label: "Your instinct: The Analyst.",
+              text: "You went looking for the missing data, which is why you rarely get blindsided. Name the decision deadline up front. Otherwise the search for certainty quietly costs you the window you were analyzing.",
             }),
             escalating: Object.freeze({
-              label: "Your instinct — The Aligner.",
-              text: "You put the tradeoff in front of the people who own it instead of guessing. Before you escalate, ask whether the call was yours to make — and bring a recommendation, not just the dilemma.",
+              label: "Your instinct: The Aligner.",
+              text: "You put the tradeoff in front of the people who own it instead of guessing. Before you escalate, ask whether the call was yours to make, then bring a recommendation, not just the dilemma.",
             }),
             absorbing: Object.freeze({
-              label: "Your instinct — The Absorber.",
+              label: "Your instinct: The Absorber.",
               text: "You protected your team from the churn and kept committed work moving. But absorbing hides the tradeoff until capacity breaks. Make the cost visible now, while you still get to choose what gives.",
             }),
             deferring: Object.freeze({
-              label: "Your instinct — The Deliberator.",
-              text: "You refused to hand your team half-formed pressure, and that composure is real. Just remember they’re already working while you decide — share what you know now, and what you’re still weighing.",
+              label: "Your instinct: The Deliberator.",
+              text: "You refused to hand your team half-formed pressure, and that composure is real. Just remember they’re already working while you decide. Share what you know now, and what you’re still weighing.",
             }),
           }),
         }),
@@ -123,59 +123,59 @@
       Object.freeze({
         id: "aspiring-director",
         label: "Aspiring Director",
-        theme: "The 5 Traps of Power",
+        theme: "The Five Traps of Power",
         prompt: "Turn power into influence",
         description:
-          "Power changes how others see you — and how you lead. Spot the five traps that quietly derail rising leaders and turn power into influence across the system.",
+          "Power changes how others see you, and how you lead. Spot the five traps that quietly derail rising leaders and turn power into influence across the system.",
         image: "visual-assets/personas/aspiring-director.svg",
         destination: "courses/aspiring-director/",
         revisitLabel: "Back to the Inbox",
         overview: Object.freeze({
           chip: "Scenario preview",
-          title: "The 5 Traps of Power",
-          body: "Step into a rising leader’s shoes and navigate the five traps that come with power — Savior, Complacency, Avoidance, Friend, and Stress. Make the calls that build trust and grow your influence across the system instead of quietly eroding it.",
+          title: "The Five Traps of Power",
+          body: "Step into a rising leader’s shoes and navigate the five traps that come with power: Savior, Complacency, Avoidance, Friend, and Stress. Make the calls that build trust and grow your influence across the system instead of quietly eroding it.",
         }),
         recap: Object.freeze({
-          lead: "Power changes how others see you — and how you show up. Here’s how to wield it so it works for you, not against you.",
+          lead: "Power changes how others see you, and how you show up. Here’s how to wield it so it works for you, not against you.",
           takeaways: Object.freeze([
             Object.freeze({
               label: "Stop being the bottleneck.",
-              text: "Solving every problem yourself — the Savior Trap — makes you a single point of failure. Ask one question before you give the answer.",
+              text: "Solving every problem yourself (the Savior Trap) makes you a single point of failure. Ask one question before you give the answer.",
             }),
             Object.freeze({
               label: "Turn toward the hard stuff.",
-              text: "Dodging the tough conversation — the Avoidance Trap — quietly drains trust. Reliability is what earns you influence across the system.",
+              text: "Dodging the tough conversation (the Avoidance Trap) quietly drains trust. Reliability is what earns you influence across the system.",
             }),
             Object.freeze({
               label: "Stay curious, not certain.",
-              text: "Assuming you already know — the Complacency Trap — is how you miss the truth. Ask “what am I missing?” and align the right experts instead of forcing your own answer.",
+              text: "Assuming you already know (the Complacency Trap) is how you miss the truth. Ask “what am I missing?” and align the right experts instead of forcing your own answer.",
             }),
           ]),
-          // Personalized takeaway, chosen from how the learner left the Inbox —
+          // Personalized takeaway, chosen from how the learner left the Inbox:
           // either cleared as a Player-Coach, or the trap they sprung.
           dynamicByResult: Object.freeze({
             playerCoach: Object.freeze({
-              label: "Your result — Player-Coach.",
-              text: "Three rounds of rising pressure and you never took over the work or dodged the hard conversation. That’s influence that scales past what you can personally deliver — now do it when the deal, not the demo, is on the line.",
+              label: "Your result: Player-Coach.",
+              text: "Three rounds of rising pressure and you never took over the work or dodged the hard conversation. That’s influence that scales past what you can personally deliver. Now do it when the deal, not the demo, is on the line.",
             }),
             savior: Object.freeze({
-              label: "Your trap — Savior.",
+              label: "Your trap: Savior.",
               text: "You reached in to fix it yourself, and it would have worked. That’s the problem: it only works while you’re holding it. Ask one question before you give the answer.",
             }),
             avoidance: Object.freeze({
-              label: "Your trap — Avoidance.",
-              text: "You bought quiet instead of alignment. The friction you skipped doesn’t disappear — it compounds, and it spends trust you’ll need next quarter. Turn toward the hard conversation early, while it’s still small.",
+              label: "Your trap: Avoidance.",
+              text: "You bought quiet instead of alignment. The friction you skipped doesn’t disappear. It compounds, and it spends trust you’ll need next quarter. Turn toward the hard conversation early, while it’s still small.",
             }),
             complacency: Object.freeze({
-              label: "Your trap — Complacency.",
+              label: "Your trap: Complacency.",
               text: "You already had the answer, so you stopped asking. What you missed was never on your list to check. Make “what am I missing?” a standing question, not a last resort.",
             }),
             friend: Object.freeze({
-              label: "Your trap — Friend.",
-              text: "You gave ground to stay liked, and your own team noticed. Being trusted beats being agreeable — back your people, then explain the call to everyone else.",
+              label: "Your trap: Friend.",
+              text: "You gave ground to stay liked, and your own team noticed. Being trusted beats being agreeable. Back your people, then explain the call to everyone else.",
             }),
             stress: Object.freeze({
-              label: "Your trap — Stress.",
+              label: "Your trap: Stress.",
               text: "You passed the pressure along, and it arrived ahead of the facts. Your team reads your temperature before your message. Name the risk and the plan for it in the same breath.",
             }),
           }),
@@ -195,35 +195,35 @@
           lead: "You just ran a portfolio under pressure. Here’s the operating rhythm to take back to your team.",
           takeaways: Object.freeze([
             Object.freeze({
-              label: "Focus — audit before you add.",
+              label: "Focus: audit before you add.",
               text: "Pressure-test any bet with three questions: would I start it today, who’d notice if it stopped, am I still the right owner?",
             }),
             Object.freeze({
-              label: "Prioritize — pause to protect capacity.",
-              text: "You can’t do it all. Adding without sunsetting dilutes the team — decide what to pause. That’s reallocation, not failure.",
+              label: "Prioritize: pause to protect capacity.",
+              text: "You can’t do it all. Adding without sunsetting dilutes the team. Decide what to pause. That’s reallocation, not failure.",
             }),
             Object.freeze({
-              label: "Mobilize — sell the “why,” not the tasks.",
+              label: "Mobilize: sell the “why,” not the tasks.",
               text: "When people see how their work drives the platform, they stop waiting for permission. That’s your 2X multiplier.",
             }),
             Object.freeze({
-              label: "Adapt — be wrong fast.",
-              text: "Don’t wait for the quarterly review. Run rapid check-ins and pivot on the evidence — right sooner beats right late.",
+              label: "Adapt: be wrong fast.",
+              text: "Don’t wait for the quarterly review. Run rapid check-ins and pivot on the evidence. Right sooner beats right late.",
             }),
           ]),
           // Personalized takeaway, chosen from the tier the learner earned in
           // the Pacesetter Simulation (manager ≤6 pts, operator ≤10, else pacesetter).
           dynamicByResult: Object.freeze({
             pacesetter: Object.freeze({
-              label: "Your result — Pacesetter.",
-              text: "You refocused instead of absorbing every ask — that’s leading as a steward of complexity, not a manager of tasks. Keep defending the one outcome that matters most.",
+              label: "Your result: Pacesetter.",
+              text: "You refocused instead of absorbing every ask. That’s leading as a steward of complexity, not a manager of tasks. Keep defending the one outcome that matters most.",
             }),
             operator: Object.freeze({
-              label: "Your result — Operator.",
-              text: "Safe beat bold, so you left 2X moves on the table. Pick one place you hedged and go bigger — chase a visible win, not consensus.",
+              label: "Your result: Operator.",
+              text: "Safe beat bold, so you left 2X moves on the table. Pick one place you hedged and go bigger: chase a visible win, not consensus.",
             }),
             manager: Object.freeze({
-              label: "Your result — Manager.",
+              label: "Your result: Manager.",
               text: "You absorbed the pressure instead of redirecting it, and capacity paid the price. Cut your two lowest-value bets and back the outcome customers would notice.",
             }),
           }),

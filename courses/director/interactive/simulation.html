@@ -36,7 +36,7 @@
     margin: 0 auto;
 }
 
-/* —— Compact header —— */
+/* Compact header */
 .pls-header {
     position: relative;
     padding-bottom: 10px;
@@ -173,7 +173,7 @@
     color: rgba(255, 255, 255, 0.55);
 }
 
-/* —— Cards —— */
+/* Cards */
 .pls-main {
     position: relative;
 }
@@ -330,7 +330,7 @@
     outline-offset: 2px;
 }
 
-/* —— Round / step —— */
+/* Round / step */
 .pls-step-row {
     display: flex;
     align-items: center;
@@ -599,7 +599,7 @@
     margin-top: 4px;
 }
 
-/* —— Modal (feedback layer) —— */
+/* Modal (feedback layer) */
 .pls-modal {
     position: fixed;
     inset: 0;
@@ -732,7 +732,7 @@
     margin-top: 0;
 }
 
-/* —— Two-column layout: command board (narrow) + simulation (wide) —— */
+/* Two-column layout: command board (narrow) + simulation (wide) */
 @media (min-width: 760px) {
     /* Fit-to-size: the activity fills the pop-up and never scrolls; text scales
        with the available height so it is as large as will fit. */
@@ -925,7 +925,7 @@
     }
 }
 
-/* —— Large-format (e.g. Webex Board Pro at 4K/QHD) —— */
+/* Large-format (e.g. Webex Board Pro at 4K/QHD) */
 @media (min-width: 1921px) and (min-height: 1200px) {
     .pls {
         padding: 20px 24px 30px;
@@ -995,7 +995,7 @@
                 id="pls-hud-status"
                 class="pls-hud-status"
             >
-                Standby — HUD activates when you launch.
+                Standby. HUD activates when you launch.
             </p>
 
             <div
@@ -1054,7 +1054,7 @@
                 <span class="pls-mission-pill">Mission briefing</span>
                 <h2 class="pls-hero-title">The Portfolio Lead Simulation</h2>
                 <p class="pls-hero-lead">
-                    Rehearse brutal trade-offs on a live board—same pressure,
+                    Rehearse brutal trade-offs on a live board, same pressure,
                     none of the career blast radius.
                 </p>
 
@@ -1065,12 +1065,12 @@
                     <div class="pls-why">
                         <h3 class="pls-why-title">Why this matters</h3>
                         <p class="pls-why-body">
-                            Leaders rarely crash from laziness—they crash from
+                            Leaders rarely crash from laziness. They crash from
                             <strong>strategic overload</strong>. This is your
                             safe runway to feel the flywheel:
                             <strong
                                 >Focus · Prioritize · Mobilize · Adapt</strong
-                            >—with telemetry that tells the truth.
+                            >, with telemetry that tells the truth.
                         </p>
                     </div>
 
@@ -1084,7 +1084,7 @@
                             >
                             <p class="pls-rule-text">
                                 <strong>Value index</strong> rises when your
-                                choices compound outcomes—not activity.
+                                choices compound outcomes, not activity.
                             </p>
                         </div>
                         <div class="pls-rule-card">
@@ -1217,15 +1217,15 @@
                 <dl class="pls-stats">
                     <div>
                         <dt>Execution score</dt>
-                        <dd id="pls-stat-points">— / 12</dd>
+                        <dd id="pls-stat-points">- / 12</dd>
                     </div>
                     <div>
                         <dt>Pacesetter picks</dt>
-                        <dd id="pls-stat-wins">— / 4</dd>
+                        <dd id="pls-stat-wins">- / 4</dd>
                     </div>
                     <div>
                         <dt>Pacesetter index</dt>
-                        <dd id="pls-stat-engage">—%</dd>
+                        <dd id="pls-stat-engage">-%</dd>
                     </div>
                 </dl>
                 <p class="pls-footnote">
@@ -1413,15 +1413,15 @@
                 "You're adding noise, not value. Your team's capacity is hitting a wall.",
             overload: "Execution stalled: Too many competing priorities.",
             insight:
-                "When the board flashes red, ask what you will stop—not what you will stack. Noise reads as leadership in the moment, but it taxes the system for quarters.",
+                "When the board flashes red, ask what you will stop, not what you will stack. Noise reads as leadership in the moment, but it taxes the system for quarters.",
         },
         sat: {
             sub: "Telemetry update",
             title: "Capacity Yellow alert",
             body:
-                "You're keeping the lights on, but you're not moving the needle. A Pacesetter doesn't just manage—they accelerate.",
+                "You're keeping the lights on, but you're not moving the needle. A Pacesetter doesn't just manage. They accelerate.",
             insight:
-                "Yellow is the danger of 'reasonable.' If every stakeholder gets a little, no customer gets a memorable outcome—protect one narrative and ship it.",
+                "Yellow is the danger of 'reasonable.' If every stakeholder gets a little, no customer gets a memorable outcome. Protect one narrative and ship it.",
         },
         win: {
             sub: "Telemetry update",
@@ -1500,7 +1500,7 @@
         return Math.max(min, Math.min(max, n));
     }
 
-    /** Fisher–Yates shuffle of a shallow copy (keeps original ROUNDS data unchanged). */
+    /** Fisher-Yates shuffle of a shallow copy (keeps original ROUNDS data unchanged). */
     function shuffleChoices(items) {
         var a = items.slice();
         for (var i = a.length - 1; i > 0; i--) {
@@ -1557,8 +1557,8 @@
             band === "green"
                 ? "Capacity: healthy band"
                 : band === "yellow"
-                    ? "Capacity: stretched — watch overload"
-                    : "Capacity: critical — execution risk";
+                    ? "Capacity: stretched (watch overload)"
+                    : "Capacity: critical (execution risk)";
     }
 
     function formatPillarLens(htmlish) {
@@ -1589,11 +1589,11 @@
         }
         if (el.hudStatus) {
             if (name === "intro") {
-                el.hudStatus.textContent = "Standby — HUD activates when you launch.";
+                el.hudStatus.textContent = "Standby. HUD activates when you launch.";
             } else if (name === "round") {
-                el.hudStatus.textContent = "Live — each move updates Value and Capacity.";
+                el.hudStatus.textContent = "Live. Each move updates Value and Capacity.";
             } else {
-                el.hudStatus.textContent = "Complete — debrief below.";
+                el.hudStatus.textContent = "Complete. Debrief below.";
             }
         }
         if (name === "intro") {

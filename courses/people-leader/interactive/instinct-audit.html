@@ -1,5 +1,7 @@
 <!doctype html>
-<!-- Adapted from the People Leader "Instinct Audit" package (Rise block export). -->
+<!-- Adapted from the People Leader "Instinct Audit" package (Rise block export).
+     Presented to learners as "The Pressure Test"; the filename, ia-* prefixes, and
+     media names keep the original package naming so assets stay traceable. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -7,7 +9,7 @@
 <!-- Media must load from this origin, so the host iframe grants allow-same-origin
      (see index.html) and 'self' resolves here. Everything else stays denied. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>The Instinct Audit</title>
+<title>The Pressure Test</title>
 <style>
   html,
   body {
@@ -480,20 +482,20 @@
     <!-- Splash: the tap also unlocks sound-on playback for the scenario video. -->
     <section class="ia-splash" id="ia-splash" aria-labelledby="ia-splash-title">
       <p class="ia-splash__eyebrow">People Leader · Activity</p>
-      <h1 class="ia-splash__title" id="ia-splash-title">The Instinct Audit</h1>
+      <h1 class="ia-splash__title" id="ia-splash-title">The Pressure Test</h1>
       <p class="ia-splash__intro">
         You are mid-quarter with high-priority work already in motion. Watch what lands on your
-        plate, then pick the response that feels most instinctive — not the one you think is
+        plate, then pick the response that feels most instinctive, not the one you think is
         &ldquo;right.&rdquo; There is no score. The point is to see your own default.
       </p>
       <span class="ia-splash__meta">About 2 minutes</span>
       <button type="button" class="ia-btn" id="ia-enter">
-        Start the audit
+        Pressure test my instincts
         <span aria-hidden="true">→</span>
       </button>
     </section>
 
-    <section class="ia-sim" id="ia-sim" hidden aria-label="The Instinct Audit simulation">
+    <section class="ia-sim" id="ia-sim" hidden aria-label="The Pressure Test simulation">
       <div class="ia-panel ia-panel--video">
         <div class="ia-panel__glow" aria-hidden="true"></div>
         <div class="ia-panel__inner">
@@ -529,7 +531,7 @@
 
             <div class="ia-waiting" id="ia-waiting">
               <strong>Your options unlock as the scenario plays.</strong>
-              <span>Go with your gut when they appear — first instinct, not best answer.</span>
+              <span>Go with your gut when they appear: first instinct, not best answer.</span>
             </div>
 
             <div
@@ -642,7 +644,7 @@
       key: "absorbing",
       name: "The Absorber",
       strength: "You shield your team from churn and keep committed work on track.",
-      shadow: "Absorbing hides the tradeoff until capacity — or someone on your team — breaks."
+      shadow: "Absorbing hides the tradeoff until capacity (or someone on your team) breaks."
     },
     E: {
       key: "deferring",
@@ -788,7 +790,7 @@
     decisionEyebrow.textContent = "Your instinct, examined";
     decisionTitle.textContent = "What your gut just revealed";
     decisionHint.textContent =
-      "There was no right answer here — every instinct on that list is a strength that casts a shadow.";
+      "There was no right answer here. Every instinct on that list is a strength that casts a shadow.";
     videoNote.textContent = "Feedback on the response you chose.";
 
     resultName.textContent = instinct.name;

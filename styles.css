@@ -498,13 +498,32 @@ h2 {
   font-size: clamp(2.7rem, 3.4vw, 4.15rem);
 }
 
-.journey-heading > p {
+.journey-heading__prompt {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.journey-heading__prompt p {
   max-width: 26rem;
   margin-bottom: 0;
   color: rgba(255, 255, 255, 0.72);
   font-size: clamp(1rem, 1.05vw, 1.22rem);
   line-height: 1.45;
   text-align: right;
+}
+
+/* Tap affordance, sitting with the prompt it belongs to. */
+.journey-heading__pulse {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--cisco-sky-blue);
+  box-shadow: 0 0 0 0 rgba(0, 188, 235, 0.45);
+  animation: touchPulse 2.2s ease-out infinite;
 }
 
 .journey-shortcut {
@@ -691,7 +710,7 @@ h2 {
 
 /* "Runway lights": thin static pills positioned along the path by app.js.
    Each pill only animates opacity (GPU-composited), and staggered negative
-   delays make a brightness wave sweep from the start of the path to the end —
+   delays make a brightness wave sweep from the start of the path to the end,
    far cheaper than animating an SVG stroke-dashoffset every frame. */
 .journey-runway {
   position: absolute;
@@ -918,15 +937,6 @@ h2 {
   bottom: 0;
 }
 
-.journey-footer__pulse {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--cisco-sky-blue);
-  box-shadow: 0 0 0 0 rgba(0, 188, 235, 0.45);
-  animation: touchPulse 2.2s ease-out infinite;
-}
-
 /* Performance: when the journey screen is fully covered by the attract screen
    or the persona/course overlay, its continuous decorative animations are not
    visible. Pausing them stops the GPU from compositing (and re-blurring behind
@@ -934,10 +944,10 @@ h2 {
    snappy on the board. No visual change in any of these states. */
 .kiosk-shell[data-attract="true"] .journey-runway__pill,
 .kiosk-shell[data-attract="true"] .persona-card__pulse,
-.kiosk-shell[data-attract="true"] .journey-footer__pulse,
+.kiosk-shell[data-attract="true"] .journey-heading__pulse,
 .kiosk-shell[data-persona-open="true"] .journey-runway__pill,
 .kiosk-shell[data-persona-open="true"] .persona-card__pulse,
-.kiosk-shell[data-persona-open="true"] .journey-footer__pulse {
+.kiosk-shell[data-persona-open="true"] .journey-heading__pulse {
   animation-play-state: paused;
 }
 
@@ -1681,7 +1691,7 @@ h2 {
   font-weight: 600;
 }
 
-/* Personalized (dynamic) takeaway — accentuated against the static ones. */
+/* Personalized (dynamic) takeaway, accentuated against the static ones. */
 .completion-recap__list li.is-dynamic {
   padding: var(--space-3);
   padding-left: var(--space-3);
@@ -2243,7 +2253,7 @@ h2 {
     flex-wrap: wrap;
   }
 
-  .journey-heading > p {
+  .journey-heading__prompt {
     display: none;
   }
 
@@ -2264,11 +2274,6 @@ h2 {
   .journey-footer {
     min-height: 124px;
     justify-content: flex-start;
-  }
-
-  .journey-footer__pulse,
-  .journey-footer > span:not(.journey-footer__pulse) {
-    display: none;
   }
 
   .journey-shortcut--feedback {
