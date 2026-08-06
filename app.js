@@ -6,6 +6,9 @@
     attractLoopPauseMs: 5_000,
     attractSubRotateMs: 7_000,
     introVideoUrl: "media/leading-edge-gsx-intro.mp4",
+    // Bust the browser/CDN cache when course HTML changes. Bump whenever a
+    // course page is updated so the persona iframe always loads fresh copy.
+    courseCacheVersion: "20260806-6",
     feedbackSurveys: Object.freeze({
       general: "https://ciscocx.qualtrics.com/jfe/form/SV_ebqub48tVxwyFLg",
       completion: "https://ciscocx.qualtrics.com/jfe/form/SV_5iGFbFto9ZIYKPk",
@@ -756,6 +759,7 @@
       if (step) {
         url.searchParams.set("step", step);
       }
+      url.searchParams.set("v", CONFIG.courseCacheVersion);
       return url;
     } catch {
       return null;
