@@ -66,28 +66,58 @@
       Object.freeze({
         id: "people-leader",
         label: "People Leader",
-        theme: "Decision Discipline",
-        prompt: "Coach, align & decide",
+        theme: "The Reality Mirror",
+        prompt: "See your instincts, sharpen your call",
         description:
-          "Explore practical ways to coach, align, and support a team through change and opportunity.",
+          "Few calls come with a clear problem or a clean answer. Build the discipline to cut through competing priorities and incomplete information — and decide with speed and confidence.",
         image: "visual-assets/personas/people-leader.svg",
-        destination: null,
+        destination: "courses/people-leader/",
+        revisitLabel: "Back to the Instinct Audit",
+        overview: Object.freeze({
+          chip: "Scenario preview",
+          title: "The Reality Mirror",
+          body: "Step into a People Leader’s shoes mid-quarter, when a high-visibility initiative lands on an already-stretched team. Stakeholders are split, the information is incomplete, and everyone’s waiting on your call — practice separating signal from noise and making the decision that keeps execution moving.",
+        }),
         recap: Object.freeze({
-          lead: "Leading a team through a full quarter comes down to a few repeatable moves. Here’s what to carry back to your people.",
+          lead: "You just made the call under pressure. Here’s the decision discipline to carry back to your team.",
           takeaways: Object.freeze([
             Object.freeze({
-              label: "Decide on the real constraint.",
-              text: "When everyone wants your time, name what is actually blocking progress and solve that first — not the loudest request in your inbox.",
+              label: "Name the real problem first.",
+              text: "Most bad calls are fast answers to the wrong question. Frame the actual decision before you weigh a single option.",
             }),
             Object.freeze({
-              label: "Coach, don’t take over.",
-              text: "Jumping in wins today’s deal and keeps the rep dependent on you. Asking the sharp question builds someone who wins the next one without you.",
+              label: "Your instinct is a strength — until it’s overused.",
+              text: "Moving fast, gathering more input, driving alignment: each one solves a problem and quietly creates another. Match the instinct to what the moment actually needs.",
             }),
             Object.freeze({
-              label: "Protect what’s expensive to defer.",
-              text: "The quiet problems — a struggling rep, a deal you’re avoiding — are the ones that detonate in week 12. Give them weight now, not later.",
+              label: "Enough beats perfect.",
+              text: "Waiting for certainty stalls execution. Decide when you have enough to move, make the tradeoffs visible, and adjust as you learn.",
             }),
           ]),
+          // Personalized takeaway, chosen from the default instinct the learner
+          // reached for in the Instinct Audit.
+          dynamicByResult: Object.freeze({
+            decisive: Object.freeze({
+              label: "Your instinct — The Accelerator.",
+              text: "You moved first, and your team always knows where you stand. Add one question before you commit: “what problem am I actually solving?” Speed is only an advantage when it’s pointed the right way.",
+            }),
+            analytical: Object.freeze({
+              label: "Your instinct — The Analyst.",
+              text: "You went looking for the missing data, which is why you rarely get blindsided. Name the decision deadline up front — otherwise the search for certainty quietly costs you the window you were analyzing.",
+            }),
+            escalating: Object.freeze({
+              label: "Your instinct — The Aligner.",
+              text: "You put the tradeoff in front of the people who own it instead of guessing. Before you escalate, ask whether the call was yours to make — and bring a recommendation, not just the dilemma.",
+            }),
+            absorbing: Object.freeze({
+              label: "Your instinct — The Absorber.",
+              text: "You protected your team from the churn and kept committed work moving. But absorbing hides the tradeoff until capacity breaks. Make the cost visible now, while you still get to choose what gives.",
+            }),
+            deferring: Object.freeze({
+              label: "Your instinct — The Deliberator.",
+              text: "You refused to hand your team half-formed pressure, and that composure is real. Just remember they’re already working while you decide — share what you know now, and what you’re still weighing.",
+            }),
+          }),
         }),
       }),
       Object.freeze({
@@ -98,7 +128,8 @@
         description:
           "Power changes how others see you — and how you lead. Spot the five traps that quietly derail rising leaders and turn power into influence across the system.",
         image: "visual-assets/personas/aspiring-director.svg",
-        destination: null,
+        destination: "courses/aspiring-director/",
+        revisitLabel: "Back to the Inbox",
         overview: Object.freeze({
           chip: "Scenario preview",
           title: "The 5 Traps of Power",
@@ -120,6 +151,34 @@
               text: "Assuming you already know — the Complacency Trap — is how you miss the truth. Ask “what am I missing?” and align the right experts instead of forcing your own answer.",
             }),
           ]),
+          // Personalized takeaway, chosen from how the learner left the Inbox —
+          // either cleared as a Player-Coach, or the trap they sprung.
+          dynamicByResult: Object.freeze({
+            playerCoach: Object.freeze({
+              label: "Your result — Player-Coach.",
+              text: "Three rounds of rising pressure and you never took over the work or dodged the hard conversation. That’s influence that scales past what you can personally deliver — now do it when the deal, not the demo, is on the line.",
+            }),
+            savior: Object.freeze({
+              label: "Your trap — Savior.",
+              text: "You reached in to fix it yourself, and it would have worked. That’s the problem: it only works while you’re holding it. Ask one question before you give the answer.",
+            }),
+            avoidance: Object.freeze({
+              label: "Your trap — Avoidance.",
+              text: "You bought quiet instead of alignment. The friction you skipped doesn’t disappear — it compounds, and it spends trust you’ll need next quarter. Turn toward the hard conversation early, while it’s still small.",
+            }),
+            complacency: Object.freeze({
+              label: "Your trap — Complacency.",
+              text: "You already had the answer, so you stopped asking. What you missed was never on your list to check. Make “what am I missing?” a standing question, not a last resort.",
+            }),
+            friend: Object.freeze({
+              label: "Your trap — Friend.",
+              text: "You gave ground to stay liked, and your own team noticed. Being trusted beats being agreeable — back your people, then explain the call to everyone else.",
+            }),
+            stress: Object.freeze({
+              label: "Your trap — Stress.",
+              text: "You passed the pressure along, and it arrived ahead of the facts. Your team reads your temperature before your message. Name the risk and the plan for it in the same breath.",
+            }),
+          }),
         }),
       }),
       Object.freeze({

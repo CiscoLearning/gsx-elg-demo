@@ -284,6 +284,19 @@
           "manager",
           "operator",
           "pacesetter",
+          // People Leader · Instinct Audit defaults
+          "decisive",
+          "analytical",
+          "escalating",
+          "absorbing",
+          "deferring",
+          // Aspiring Director · Inbox outcome (cleared, or the trap sprung)
+          "playerCoach",
+          "savior",
+          "avoidance",
+          "complacency",
+          "friend",
+          "stress",
         ];
         const key = allowedKeys.includes(event.data.key) ? event.data.key : null;
         if (key && personaId) {
