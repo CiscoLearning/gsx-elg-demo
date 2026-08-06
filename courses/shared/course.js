@@ -17,7 +17,7 @@
 
   let activeStep = shell?.dataset.initialStep || steps.keys().next().value;
 
-  // Allow the home page to deep-link straight to a step — e.g. when a learner
+  // Allow the home page to deep-link straight to a step, e.g. when a learner
   // chooses "Back to the activity" from the completion recap and wants to
   // revisit the interactive. `?step=activity` maps to the final (interactive)
   // step; a specific step name is honored when it exists.
@@ -284,7 +284,7 @@
           "manager",
           "operator",
           "pacesetter",
-          // People Leader · Instinct Audit defaults
+          // People Leader · Pressure Test defaults
           "decisive",
           "analytical",
           "escalating",
