@@ -1225,6 +1225,21 @@
     return attractVideo.play();
   }
 
+  /**
+   * Browsers block autoplay-with-sound until the visitor interacts with the
+   * page at all (not necessarily the mute button). If we fell back to a
+   * silent loop, unlock real audio on the first interaction anywhere.
+   */
+  function unlockAttractAudioOnInteraction() {
+    if (!attractActive || attractMutedByUser || !attractVideo || !attractVideo.muted) {
+      return;
+    }
+
+    tryPlayAttractUnmuted()?.catch?.(() => {
+      /* Still blocked; a later interaction will retry. */
+    });
+  }
+
   function playAttractVideo() {
     if (!attractVideo) {
       return;
@@ -1470,6 +1485,15 @@
     );
     void loadAttractCaptions();
     syncAttractMuteButton();
+
+    // Browsers block autoplay-with-sound until the visitor interacts with
+    // the page at all. Unlock real audio on the first interaction anywhere,
+    // not just the dedicated mute button, so the video only plays silently
+    // for the brief moment before someone touches the board.
+    document.addEventListener("pointerdown", unlockAttractAudioOnInteraction, {
+      passive: true,
+    });
+    document.addEventListener("keydown", unlockAttractAudioOnInteraction);
   }
 
   renderPersonaCards();
