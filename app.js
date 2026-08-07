@@ -296,6 +296,7 @@
   const attractVideo = document.querySelector("#attract-video");
   const attractCaptionsEl = document.querySelector("#attract-captions");
   const attractMuteButton = document.querySelector(".attract__mute");
+  const attractSoundPromptButton = document.querySelector(".attract__sound-prompt");
   const attractSubLines = Array.from(document.querySelectorAll(".attract__enter-sub-line"));
   const videoShortcut = document.querySelector(".journey-shortcut--video");
   const personaOverlay = document.querySelector("#persona-overlay");
@@ -312,8 +313,10 @@
   let attractLoopTimer = null;
   let attractSubTimer = null;
   let attractSubIndex = 0;
-  /** True only when the learner explicitly chose mute. Drives the button label. */
-  let attractMutedByUser = false;
+  /** True until the visitor taps "No Sound?" or the Mute button explicitly unmutes. */
+  let attractMutedByUser = true;
+  /** True once the sound prompt has been actioned; controls which pill is shown. */
+  let attractSoundPromptDismissed = false;
   let attractCaptionCues = [];
   let personaOverlayActive = false;
   let personaOverlayCard = null;
@@ -957,6 +960,9 @@
       case "enter-experience":
         exitAttract();
         break;
+      case "enable-attract-sound":
+        enableAttractSound();
+        break;
       case "toggle-attract-mute":
         toggleAttractMute();
         break;
@@ -1225,19 +1231,43 @@
     return attractVideo.play();
   }
 
+  /** Show the "No Sound?" prompt and hide the Mute/Unmute control. */
+  function showAttractSoundPrompt() {
+    if (attractSoundPromptButton) {
+      attractSoundPromptButton.hidden = false;
+    }
+    if (attractMuteButton) {
+      attractMuteButton.hidden = true;
+    }
+  }
+
+  /** Hide the "No Sound?" prompt and reveal the persistent Mute/Unmute control. */
+  function showAttractMuteControl() {
+    if (attractSoundPromptButton) {
+      attractSoundPromptButton.hidden = true;
+    }
+    if (attractMuteButton) {
+      attractMuteButton.hidden = false;
+    }
+  }
+
   /**
-   * Browsers block autoplay-with-sound until the visitor interacts with the
-   * page at all (not necessarily the mute button). If we fell back to a
-   * silent loop, unlock real audio on the first interaction anywhere.
+   * Called when a visitor taps the "No Sound?" pill. This click is a direct
+   * user gesture, so the browser will allow unmuted playback here even
+   * though autoplay-with-sound was never attempted on load.
    */
-  function unlockAttractAudioOnInteraction() {
-    if (!attractActive || attractMutedByUser || !attractVideo || !attractVideo.muted) {
+  function enableAttractSound() {
+    if (!attractVideo) {
       return;
     }
 
+    attractSoundPromptDismissed = true;
+    attractMutedByUser = false;
+    showAttractMuteControl();
     tryPlayAttractUnmuted()?.catch?.(() => {
-      /* Still blocked; a later interaction will retry. */
+      /* Still blocked; the Mute control remains available to retry. */
     });
+    announce("Welcome video sound enabled.");
   }
 
   function playAttractVideo() {
@@ -1260,9 +1290,11 @@
         return;
       }
 
-      tryPlayAttractUnmuted()?.catch?.(() => {
-        /* Kiosk boards allow unmuted autoplay; dev browsers may block until media is ready. */
-        if (!attractMutedByUser && attractVideo) {
+      attractVideo.play()?.catch?.(() => {
+        /* Loop restart after sound was enabled can still be blocked; fall
+           back to muted so playback keeps moving and the Mute control can
+           recover it. */
+        if (!attractVideo.muted) {
           attractVideo.muted = true;
           attractVideo.play()?.catch?.(() => {});
         }
@@ -1370,7 +1402,12 @@
 
     attractActive = true;
     shell.dataset.attract = "true";
-    attractMutedByUser = false;
+    // Reset to muted with the "No Sound?" prompt every time attract mode is
+    // (re)entered. A fresh loop after inactivity likely means a different
+    // visitor is approaching, so we never surprise them with sudden audio.
+    attractMutedByUser = true;
+    attractSoundPromptDismissed = false;
+    showAttractSoundPrompt();
     if (attractCaptionsEl) {
       attractCaptionsEl.textContent = "";
     }
@@ -1456,7 +1493,6 @@
       return;
     }
 
-    attractVideo.muted = false;
     attractVideo.addEventListener("ended", () => {
       if (!attractActive) {
         return;
@@ -1474,26 +1510,9 @@
     });
 
     attractVideo.addEventListener("timeupdate", updateAttractCaptions);
-    attractVideo.addEventListener(
-      "canplaythrough",
-      () => {
-        if (attractActive && !attractMutedByUser && attractVideo.paused) {
-          tryPlayAttractUnmuted()?.catch?.(() => {});
-        }
-      },
-      { passive: true },
-    );
     void loadAttractCaptions();
+    showAttractSoundPrompt();
     syncAttractMuteButton();
-
-    // Browsers block autoplay-with-sound until the visitor interacts with
-    // the page at all. Unlock real audio on the first interaction anywhere,
-    // not just the dedicated mute button, so the video only plays silently
-    // for the brief moment before someone touches the board.
-    document.addEventListener("pointerdown", unlockAttractAudioOnInteraction, {
-      passive: true,
-    });
-    document.addEventListener("keydown", unlockAttractAudioOnInteraction);
   }
 
   renderPersonaCards();

@@ -1299,6 +1299,46 @@ h2 {
   display: none;
 }
 
+.attract__sound-prompt {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 clamp(14px, 1.2vw, 18px);
+  border: 1px solid rgba(0, 188, 235, 0.55);
+  border-radius: var(--radius-pill);
+  background: rgba(0, 188, 235, 0.16);
+  color: var(--white);
+  font-size: clamp(0.95rem, 1vw, 1.1rem);
+  font-weight: 600;
+  cursor: pointer;
+  animation: touchPulse 2.4s ease-out infinite;
+  transition:
+    border-color 180ms var(--ease-cisco),
+    background 180ms var(--ease-cisco),
+    transform 180ms var(--ease-cisco);
+}
+
+.attract__sound-prompt:hover {
+  border-color: rgba(0, 188, 235, 0.85);
+  background: rgba(0, 188, 235, 0.26);
+}
+
+.attract__sound-prompt:active {
+  transform: scale(0.98);
+}
+
+.attract__sound-prompt:focus-visible {
+  outline: 2px solid var(--cisco-sky-blue);
+  outline-offset: 3px;
+}
+
+.attract__sound-prompt-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: 0 0 auto;
+}
+
 .attract__enter {
   position: relative;
   display: grid;
