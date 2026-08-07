@@ -1197,7 +1197,9 @@ h2 {
 
 .attract__video-wrap {
   position: relative;
+  display: grid;
   overflow: hidden;
+  grid-template-rows: minmax(0, 1fr) auto;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: clamp(22px, 2.1vw, 36px);
   background: var(--cisco-midnight-blue);
@@ -1210,9 +1212,91 @@ h2 {
 .attract__video {
   display: block;
   width: 100%;
-  height: 100%;
+  min-height: 0;
+  grid-row: 1;
+  grid-column: 1;
   background: var(--cisco-midnight-blue);
   object-fit: contain;
+}
+
+.attract__captions {
+  position: absolute;
+  z-index: 2;
+  top: clamp(12px, 1.4vw, 22px);
+  right: clamp(14px, 1.6vw, 24px);
+  left: clamp(14px, 1.6vw, 24px);
+  margin: 0;
+  color: var(--white);
+  font-size: clamp(0.95rem, 1.15vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.35;
+  pointer-events: none;
+  text-align: center;
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.85),
+    0 0 12px rgba(0, 0, 0, 0.65);
+}
+
+.attract__video-controls {
+  grid-row: 2;
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: clamp(10px, 1.1vw, 14px) clamp(14px, 1.4vw, 20px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--cisco-midnight-blue);
+}
+
+.attract__mute {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 clamp(14px, 1.2vw, 18px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--white);
+  font-size: clamp(0.95rem, 1vw, 1.1rem);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 180ms var(--ease-cisco),
+    background 180ms var(--ease-cisco),
+    transform 180ms var(--ease-cisco);
+}
+
+.attract__mute:hover {
+  border-color: rgba(0, 188, 235, 0.55);
+  background: rgba(0, 188, 235, 0.12);
+}
+
+.attract__mute:active {
+  transform: scale(0.98);
+}
+
+.attract__mute:focus-visible {
+  outline: 2px solid var(--cisco-sky-blue);
+  outline-offset: 3px;
+}
+
+.attract__mute-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: 0 0 auto;
+}
+
+.attract__mute[aria-pressed="true"] .attract__mute-icon--on {
+  display: none;
+}
+
+.attract__mute[aria-pressed="true"] .attract__mute-icon--off {
+  display: block;
+}
+
+.attract__mute[aria-pressed="false"] .attract__mute-icon--off {
+  display: none;
 }
 
 .attract__enter {

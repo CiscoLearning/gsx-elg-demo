@@ -8,7 +8,7 @@
     introVideoUrl: "media/leading-edge-gsx-intro.mp4",
     // Bust the browser/CDN cache when course HTML changes. Bump whenever a
     // course page is updated so the persona iframe always loads fresh copy.
-    courseCacheVersion: "20260806-6",
+    courseCacheVersion: "20260807-4",
     feedbackSurveys: Object.freeze({
       general: "https://ciscocx.qualtrics.com/jfe/form/SV_ebqub48tVxwyFLg",
       completion: "https://ciscocx.qualtrics.com/jfe/form/SV_5iGFbFto9ZIYKPk",
@@ -294,6 +294,8 @@
   const attract = document.querySelector("#attract");
   const attractStage = document.querySelector("#attract-stage");
   const attractVideo = document.querySelector("#attract-video");
+  const attractCaptionsEl = document.querySelector("#attract-captions");
+  const attractMuteButton = document.querySelector(".attract__mute");
   const attractSubLines = Array.from(document.querySelectorAll(".attract__enter-sub-line"));
   const videoShortcut = document.querySelector(".journey-shortcut--video");
   const personaOverlay = document.querySelector("#persona-overlay");
@@ -310,7 +312,11 @@
   let attractLoopTimer = null;
   let attractSubTimer = null;
   let attractSubIndex = 0;
-  let attractAudioBlocked = false;
+  /** True only when the learner explicitly chose mute. Drives the button label. */
+  let attractMutedByUser = false;
+  /** Silent autoplay fallback; keeps video moving without flipping the button to Unmute. */
+  let attractAutoplayMuted = false;
+  let attractCaptionCues = [];
   let personaOverlayActive = false;
   let personaOverlayCard = null;
   let personaOverlayTimer = null;
@@ -953,6 +959,9 @@
       case "enter-experience":
         exitAttract();
         break;
+      case "toggle-attract-mute":
+        toggleAttractMute();
+        break;
       case "play-video":
         openDialog(videoDialog, "GSX introduction video displayed.");
         break;
@@ -1109,6 +1118,129 @@
     videoDialog?.addEventListener("close", resetIntroVideo);
   }
 
+  function parseVttTimestamp(value) {
+    const parts = value.trim().split(":");
+    if (parts.length === 3) {
+      return Number(parts[0]) * 3600 + Number(parts[1]) * 60 + Number(parts[2]);
+    }
+    return Number(parts[0]) * 60 + Number(parts[1]);
+  }
+
+  function parseWebVtt(source) {
+    const cues = [];
+    const blocks = source.replace(/\r/g, "").split(/\n\n+/);
+
+    for (const block of blocks) {
+      const trimmed = block.trim();
+      if (!trimmed || trimmed.startsWith("WEBVTT") || trimmed.startsWith("STYLE")) {
+        continue;
+      }
+
+      const lines = trimmed.split("\n");
+      const timing = lines[0].match(
+        /(\d{1,2}:\d{2}(?::\d{2})?\.\d{3})\s*-->\s*(\d{1,2}:\d{2}(?::\d{2})?\.\d{3})/,
+      );
+      if (!timing) {
+        continue;
+      }
+
+      const text = lines.slice(1).join(" ").trim();
+      if (!text) {
+        continue;
+      }
+
+      cues.push({
+        start: parseVttTimestamp(timing[1]),
+        end: parseVttTimestamp(timing[2]),
+        text,
+      });
+    }
+
+    return cues;
+  }
+
+  async function loadAttractCaptions() {
+    const trackEl = attractVideo?.querySelector("track[kind='captions'], track[kind='subtitles']");
+    if (!trackEl?.src) {
+      return;
+    }
+
+    try {
+      const response = await fetch(trackEl.src);
+      if (!response.ok) {
+        return;
+      }
+      attractCaptionCues = parseWebVtt(await response.text());
+      if (trackEl.track) {
+        trackEl.track.mode = "hidden";
+      }
+    } catch {
+      attractCaptionCues = [];
+    }
+  }
+
+  function updateAttractCaptions() {
+    if (!attractCaptionsEl || !attractVideo || !attractActive) {
+      return;
+    }
+
+    const currentTime = attractVideo.currentTime;
+    const activeCue = attractCaptionCues.find(
+      (cue) => currentTime >= cue.start && currentTime < cue.end,
+    );
+    attractCaptionsEl.textContent = activeCue?.text ?? "";
+  }
+
+  function syncAttractMuteButton() {
+    if (!attractMuteButton || !attractVideo) {
+      return;
+    }
+
+    const isMuted = attractMutedByUser;
+    attractMuteButton.setAttribute("aria-pressed", String(isMuted));
+    attractMuteButton.setAttribute(
+      "aria-label",
+      isMuted ? "Unmute welcome video" : "Mute welcome video",
+    );
+    const label = attractMuteButton.querySelector(".attract__mute-label");
+    if (label) {
+      label.textContent = isMuted ? "Unmute" : "Mute";
+    }
+  }
+
+  function applyAttractMuteState() {
+    if (!attractVideo) {
+      return;
+    }
+
+    attractVideo.muted = attractMutedByUser || attractAutoplayMuted;
+    syncAttractMuteButton();
+  }
+
+  function toggleAttractMute() {
+    if (!attractVideo) {
+      return;
+    }
+
+    attractMutedByUser = !attractMutedByUser;
+    if (!attractMutedByUser) {
+      attractAutoplayMuted = false;
+    }
+    applyAttractMuteState();
+
+    if (!attractMutedByUser && attractActive) {
+      attractVideo.play().catch(() => {
+        attractAutoplayMuted = true;
+        applyAttractMuteState();
+        attractVideo.play().catch(() => {
+          /* Poster remains visible until playback is allowed. */
+        });
+      });
+    }
+
+    announce(attractMutedByUser ? "Welcome video muted." : "Welcome video unmuted.");
+  }
+
   function playAttractVideo() {
     if (!attractVideo) {
       return;
@@ -1123,13 +1255,14 @@
     }
 
     // Prefer playing with sound. If the browser blocks autoplay-with-audio,
-    // fall back to a muted loop so the video still runs on the board.
-    attractVideo.muted = attractAudioBlocked;
+    // keep the button on Mute and loop silently until someone taps Unmute or the screen.
+    attractAutoplayMuted = false;
+    applyAttractMuteState();
     const played = attractVideo.play();
     if (played && typeof played.catch === "function") {
       played.catch(() => {
-        attractAudioBlocked = true;
-        attractVideo.muted = true;
+        attractAutoplayMuted = true;
+        applyAttractMuteState();
         attractVideo.play().catch(() => {
           /* Poster remains visible until a user gesture allows playback. */
         });
@@ -1145,15 +1278,16 @@
   }
 
   function enableAttractAudio() {
-    if (!attractVideo || !attractAudioBlocked) {
+    if (!attractVideo || attractMutedByUser || !attractAutoplayMuted) {
       return;
     }
 
-    attractAudioBlocked = false;
+    attractAutoplayMuted = false;
     if (attractActive) {
-      attractVideo.muted = false;
+      applyAttractMuteState();
       attractVideo.play().catch(() => {
-        /* Keep looping muted if the gesture still is not enough. */
+        attractAutoplayMuted = true;
+        applyAttractMuteState();
       });
     }
   }
@@ -1228,6 +1362,12 @@
 
     attractActive = true;
     shell.dataset.attract = "true";
+    attractMutedByUser = false;
+    attractAutoplayMuted = false;
+    if (attractCaptionsEl) {
+      attractCaptionsEl.textContent = "";
+    }
+    syncAttractMuteButton();
     if (experienceEl) {
       experienceEl.inert = true;
     }
@@ -1264,6 +1404,9 @@
 
     attractActive = false;
     shell.dataset.attract = "false";
+    if (attractCaptionsEl) {
+      attractCaptionsEl.textContent = "";
+    }
     if (experienceEl) {
       experienceEl.inert = false;
     }
@@ -1322,7 +1465,11 @@
       announce("The welcome video could not load.");
     });
 
-    // If the browser blocked audio on load, unmute on the first user gesture.
+    attractVideo.addEventListener("timeupdate", updateAttractCaptions);
+    void loadAttractCaptions();
+    syncAttractMuteButton();
+
+    // If autoplay-with-audio was blocked, restore sound on the first user gesture.
     document.addEventListener("pointerdown", enableAttractAudio, { passive: true });
     document.addEventListener("keydown", enableAttractAudio);
   }
