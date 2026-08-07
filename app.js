@@ -8,7 +8,7 @@
     introVideoUrl: "media/leading-edge-gsx-intro.mp4",
     // Bust the browser/CDN cache when course HTML changes. Bump whenever a
     // course page is updated so the persona iframe always loads fresh copy.
-    courseCacheVersion: "20260807-4",
+    courseCacheVersion: "20260807-5",
     feedbackSurveys: Object.freeze({
       general: "https://ciscocx.qualtrics.com/jfe/form/SV_ebqub48tVxwyFLg",
       completion: "https://ciscocx.qualtrics.com/jfe/form/SV_5iGFbFto9ZIYKPk",
@@ -314,8 +314,6 @@
   let attractSubIndex = 0;
   /** True only when the learner explicitly chose mute. Drives the button label. */
   let attractMutedByUser = false;
-  /** Silent autoplay fallback; keeps video moving without flipping the button to Unmute. */
-  let attractAutoplayMuted = false;
   let attractCaptionCues = [];
   let personaOverlayActive = false;
   let personaOverlayCard = null;
@@ -1213,32 +1211,18 @@
       return;
     }
 
-    attractVideo.muted = attractMutedByUser || attractAutoplayMuted;
+    attractVideo.muted = attractMutedByUser;
     syncAttractMuteButton();
   }
 
-  function toggleAttractMute() {
-    if (!attractVideo) {
-      return;
+  function tryPlayAttractUnmuted() {
+    if (!attractVideo || attractMutedByUser) {
+      return Promise.resolve();
     }
 
-    attractMutedByUser = !attractMutedByUser;
-    if (!attractMutedByUser) {
-      attractAutoplayMuted = false;
-    }
-    applyAttractMuteState();
-
-    if (!attractMutedByUser && attractActive) {
-      attractVideo.play().catch(() => {
-        attractAutoplayMuted = true;
-        applyAttractMuteState();
-        attractVideo.play().catch(() => {
-          /* Poster remains visible until playback is allowed. */
-        });
-      });
-    }
-
-    announce(attractMutedByUser ? "Welcome video muted." : "Welcome video unmuted.");
+    attractVideo.muted = false;
+    syncAttractMuteButton();
+    return attractVideo.play();
   }
 
   function playAttractVideo() {
@@ -1254,41 +1238,50 @@
       /* readyState may be too low to seek yet */
     }
 
-    // Prefer playing with sound. If the browser blocks autoplay-with-audio,
-    // keep the button on Mute and loop silently until someone taps Unmute or the screen.
-    attractAutoplayMuted = false;
     applyAttractMuteState();
-    const played = attractVideo.play();
-    if (played && typeof played.catch === "function") {
-      played.catch(() => {
-        attractAutoplayMuted = true;
-        applyAttractMuteState();
-        attractVideo.play().catch(() => {
-          /* Poster remains visible until a user gesture allows playback. */
-        });
+
+    const startPlayback = () => {
+      if (!attractActive || !attractVideo) {
+        return;
+      }
+
+      tryPlayAttractUnmuted()?.catch?.(() => {
+        /* Kiosk boards allow unmuted autoplay; dev browsers may block until media is ready. */
+        if (!attractMutedByUser && attractVideo) {
+          attractVideo.muted = true;
+          attractVideo.play()?.catch?.(() => {});
+        }
+      });
+    };
+
+    if (attractVideo.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) {
+      startPlayback();
+    } else {
+      attractVideo.addEventListener("canplay", startPlayback, { once: true });
+    }
+  }
+
+  function toggleAttractMute() {
+    if (!attractVideo) {
+      return;
+    }
+
+    attractMutedByUser = !attractMutedByUser;
+    applyAttractMuteState();
+
+    if (!attractMutedByUser && attractActive) {
+      tryPlayAttractUnmuted()?.catch?.(() => {
+        /* Leave paused if the browser still blocks audio. */
       });
     }
+
+    announce(attractMutedByUser ? "Welcome video muted." : "Welcome video unmuted.");
   }
 
   function pauseAttractVideo() {
     window.clearTimeout(attractLoopTimer);
     if (attractVideo) {
       attractVideo.pause();
-    }
-  }
-
-  function enableAttractAudio() {
-    if (!attractVideo || attractMutedByUser || !attractAutoplayMuted) {
-      return;
-    }
-
-    attractAutoplayMuted = false;
-    if (attractActive) {
-      applyAttractMuteState();
-      attractVideo.play().catch(() => {
-        attractAutoplayMuted = true;
-        applyAttractMuteState();
-      });
     }
   }
 
@@ -1363,7 +1356,6 @@
     attractActive = true;
     shell.dataset.attract = "true";
     attractMutedByUser = false;
-    attractAutoplayMuted = false;
     if (attractCaptionsEl) {
       attractCaptionsEl.textContent = "";
     }
@@ -1449,6 +1441,7 @@
       return;
     }
 
+    attractVideo.muted = false;
     attractVideo.addEventListener("ended", () => {
       if (!attractActive) {
         return;
@@ -1466,12 +1459,17 @@
     });
 
     attractVideo.addEventListener("timeupdate", updateAttractCaptions);
+    attractVideo.addEventListener(
+      "canplaythrough",
+      () => {
+        if (attractActive && !attractMutedByUser && attractVideo.paused) {
+          tryPlayAttractUnmuted()?.catch?.(() => {});
+        }
+      },
+      { passive: true },
+    );
     void loadAttractCaptions();
     syncAttractMuteButton();
-
-    // If autoplay-with-audio was blocked, restore sound on the first user gesture.
-    document.addEventListener("pointerdown", enableAttractAudio, { passive: true });
-    document.addEventListener("keydown", enableAttractAudio);
   }
 
   renderPersonaCards();
