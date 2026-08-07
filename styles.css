@@ -876,23 +876,23 @@ h2 {
 .persona-card__copy {
   display: grid;
   width: 100%;
-  min-height: 116px;
+  min-height: 124px;
   align-content: center;
-  gap: 6px;
+  gap: 7px;
   padding: 17px 22px 19px;
   border-top: 1px solid var(--night-border-soft);
 }
 
 .persona-card__copy small {
   color: var(--cisco-sky-blue);
-  font-size: 0.7rem;
+  font-size: clamp(0.8rem, 0.85vw, 0.9rem);
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .persona-card__copy strong {
-  font-size: clamp(1.1rem, 1.3vw, 1.45rem);
+  font-size: clamp(1.25rem, 1.5vw, 1.65rem);
   font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.12;
@@ -2301,7 +2301,7 @@ h2 {
   }
 
   .persona-card__copy {
-    min-height: 102px;
+    min-height: 110px;
     padding: 14px 16px;
   }
 
