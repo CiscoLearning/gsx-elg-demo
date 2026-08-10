@@ -8,7 +8,7 @@
     introVideoUrl: "media/leading-edge-gsx-intro.mp4",
     // Bust the browser/CDN cache when course HTML changes. Bump whenever a
     // course page is updated so the persona iframe always loads fresh copy.
-    courseCacheVersion: "20260807-5",
+    courseCacheVersion: "20260810-1",
     feedbackSurveys: Object.freeze({
       general: "https://ciscocx.qualtrics.com/jfe/form/SV_ebqub48tVxwyFLg",
       completion: "https://ciscocx.qualtrics.com/jfe/form/SV_5iGFbFto9ZIYKPk",
