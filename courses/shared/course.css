@@ -844,6 +844,43 @@ button {
   font-size: clamp(1.2rem, 1.5vw, 1.7rem) !important;
 }
 
+/* The bridge from the framework to the activity is a set of pairs, so it reads
+   as a list. Booth visitors scan these boards; they do not read them. */
+.course-connection__list {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 58rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.course-connection__list li {
+  position: relative;
+  padding-left: var(--space-5);
+  color: rgba(255, 255, 255, 0.82);
+  font-size: clamp(1.02rem, 1.22vw, 1.38rem);
+  line-height: 1.5;
+}
+
+.course-connection__list li::before {
+  position: absolute;
+  top: 0.04em;
+  left: 0;
+  color: var(--sky-blue);
+  content: "▸";
+}
+
+.course-connection__term {
+  color: var(--white);
+  font-weight: 700;
+}
+
+.course-connection__kicker {
+  color: rgba(255, 255, 255, 0.66) !important;
+  font-size: clamp(0.96rem, 1.05vw, 1.2rem) !important;
+}
+
 /* Fullscreen kiosk boards give this frame 940px or more, which the copy fits at the
    normal rhythm. Below ~800px (a desktop browser with tab and address bars) it no
    longer does, so tighten spacing there rather than let the copy scroll. Keep the
@@ -855,6 +892,10 @@ button {
 
   .course-connection__body {
     gap: var(--space-4);
+  }
+
+  .course-connection__list {
+    gap: var(--space-3);
   }
 }
 
