@@ -1,0 +1,130 @@
+===========================================================================
+ LEADING EDGE GSX - OFFLINE KIOSK - BOOTH RUNBOOK
+===========================================================================
+
+ This is the BACKUP setup. The primary setup is the GitHub Pages site.
+ Use this when the VPN, the network, or the Webex Board browser gets in
+ the way. It needs no internet, no VPN, and no software installation.
+
+
+---------------------------------------------------------------------------
+ NORMAL STARTUP
+---------------------------------------------------------------------------
+
+ 1. Copy this whole folder from the USB stick to the Windows Desktop.
+    It will run from the stick, but video loads noticeably faster from
+    the internal drive. Copy it if you have two spare minutes.
+
+ 2. Connect the Windows laptop to the Webex Board with USB-C.
+    Confirm touch works before the doors open. See TOUCH below.
+
+ 3. Double-click START-KIOSK.bat.
+
+ 4. A small black console window appears, then the site opens fullscreen.
+    LEAVE THE CONSOLE WINDOW OPEN. Closing it stops the web server.
+
+ To exit: press Alt+F4 on the display, or close the console window and
+ then run STOP-KIOSK.bat.
+
+
+---------------------------------------------------------------------------
+ IMPORTANT: THE SURVEYS NEED INTERNET
+---------------------------------------------------------------------------
+
+ The feedback and post-learning panels load Qualtrics from the internet:
+
+   https://ciscocx.qualtrics.com/jfe/form/SV_ebqub48tVxwyFLg   (general)
+   https://ciscocx.qualtrics.com/jfe/form/SV_5iGFbFto9ZIYKPk   (post-course)
+
+ With NO internet, those two panels will show an error or stay blank.
+ Everything else - all four persona paths, both interactive lessons, every
+ video, and the completion recap - works completely offline.
+
+ RECOMMENDED WORKAROUND: print those two links as QR codes and put the
+ card on the podium next to the Board. Attendees scan with their phone and
+ complete the survey over their own cell data. You still get real Qualtrics
+ responses, the kiosk needs no connectivity, and it frees the Board up for
+ the next visitor instead of parking someone in front of it typing.
+
+ If you do get usable internet, the surveys will simply start working. No
+ change to this package is needed.
+
+
+---------------------------------------------------------------------------
+ TOUCH ON THE WEBEX BOARD
+---------------------------------------------------------------------------
+
+ The Board acts as an external touchscreen monitor for the laptop. All the
+ rendering happens on the LAPTOP, which is why this setup runs smoothly
+ even though the site can feel sluggish running on the Board itself.
+
+ - Use USB-C. An HDMI-only connection carries video but NOT touch.
+ - Windows only. macOS has no native touchscreen input support, so touch
+   will not work from a Mac no matter how it is cabled.
+ - Set the Board as the primary display, or extend and drag the kiosk
+   window onto it. If touch lands in the wrong place, Windows is mapping
+   touch to the wrong screen: open "Tablet PC Settings" -> Setup, and
+   follow the prompt to identify which screen is the touchscreen.
+ - Test a full lesson end to end, including the sliders and the video
+   scrubber, before the event starts.
+
+
+---------------------------------------------------------------------------
+ SPECIFIC PROBLEMS
+---------------------------------------------------------------------------
+
+ "Could not find site\index.html"
+   You copied only the .bat file. Copy the entire folder: it needs the
+   site and server subfolders next to the .bat files.
+
+ "The web server never came up on port 4173"
+   Something else is using that port. Right-click START-KIOSK.bat, choose
+   Edit, change the line   set "PORT=4173"   to   set "PORT=4174"
+   then save and run it again.
+
+ "Neither Google Chrome nor Microsoft Edge was found"
+   Very unusual, since Edge ships with Windows. Install Chrome, or edit
+   START-KIOSK.bat and point BROWSER at any Chromium-based browser.
+
+ Windows SmartScreen or antivirus blocks the server
+   caddy.exe is an unsigned open-source web server, so this can happen on
+   a locked-down corporate laptop. Click "More info" -> "Run anyway", or
+   have IT allow it. It only listens on 127.0.0.1, meaning nothing outside
+   the laptop can reach it. If IT will not allow it at all, fall back to
+   the GitHub Pages site or ask IT to whitelist the folder in advance.
+
+ A video shows a black box or will not play
+   Confirm the media files actually copied. site\media\ should contain
+   two .mp4 files, and site\courses\ should contain seven more across the
+   director, people-leader, and individual-contributor folders. If any are
+   0 KB, the USB copy was interrupted; recopy the folder.
+
+ The screen goes to sleep mid-demo
+   Windows Settings -> System -> Power & battery -> Screen and sleep.
+   Set both "Screen" and "Sleep" to Never while on AC power. Do this
+   before the event; it is the single most common live-demo failure.
+
+ The page looks zoomed or cut off
+   Press Ctrl+0 to reset zoom. The site is designed for 1920x1080. If the
+   Board reports a different resolution, set the laptop's display output
+   for that screen to 1920x1080 at 100% scaling.
+
+ The kiosk resets itself while someone is mid-lesson
+   That is intentional: there is an inactivity timer (about 4 minutes
+   inside a lesson, 3 minutes elsewhere) so the kiosk returns to the
+   attract screen between visitors.
+
+
+---------------------------------------------------------------------------
+ PRE-EVENT CHECKLIST
+---------------------------------------------------------------------------
+
+ [ ] Folder copied to the Windows laptop's internal drive
+ [ ] START-KIOSK.bat runs and the attract screen appears fullscreen
+ [ ] USB-C connected; touch tested on the Board
+ [ ] Sleep and screensaver disabled on AC power
+ [ ] All four persona paths open
+ [ ] Both interactive lessons complete end to end
+ [ ] Every video plays and can be scrubbed
+ [ ] Survey QR code card printed and on the podium
+ [ ] Laptop charger packed, plus a spare USB-C cable
