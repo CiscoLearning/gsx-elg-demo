@@ -112,7 +112,7 @@
                 <span class="journey-shortcut__icon journey-shortcut__icon--feedback"></span>
               </span>
               <span class="journey-shortcut__copy">
-                <strong>Leave feedback</strong>
+                <strong>Like to leave detailed feedback?</strong>
               </span>
               <span class="journey-shortcut__arrow" aria-hidden="true">→</span>
             </button>
@@ -374,29 +374,33 @@
               hidden
             >
               <div class="survey-qr__header">
-                <span class="status-chip">Survey</span>
-                <span class="feedback-placeholder__time">About 1 minute</span>
+                <span class="status-chip status-chip--accent">Keep going</span>
               </div>
-              <h2 id="survey-qr-title">Scan to share your feedback</h2>
+              <h2 id="survey-qr-title">Continue in Skills Studio</h2>
               <div class="survey-qr__body">
                 <div
                   class="survey-qr__code"
                   id="survey-qr-code"
                   role="img"
-                  aria-label="QR code linking to the post-learning survey"
+                  aria-label="QR code to the Leading Edge channel in Skills Studio"
                 >
-                  <span class="survey-qr__code-note">QR code</span>
+                  <img
+                    class="survey-qr__image"
+                    src="visual-assets/skills-studio-channel-qr.svg"
+                    alt="QR code to the Leading Edge channel in Skills Studio"
+                    width="176"
+                    height="176"
+                  />
                 </div>
                 <p class="survey-qr__text">
-                  Scan with your phone to open the survey. No need to fill it out here, so the next
-                  guest can jump right in.
+                  Scan with your phone to open the Leading Edge channel and enroll after GSX.
                   <a
                     id="survey-qr-link"
-                    href="https://ciscocx.qualtrics.com/jfe/form/SV_5iGFbFto9ZIYKPk"
+                    href="https://cisco.edcast.com/channel/leading-edge/167913"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Open the survey
+                    Open the channel
                   </a>.
                 </p>
               </div>
@@ -412,6 +416,44 @@
                 What’s one leadership move you’ll make differently when you’re back in your
                 role, and carry with you beyond GSX?
               </h2>
+            </section>
+            <section
+              class="experience-vote"
+              id="experience-vote"
+              aria-labelledby="experience-vote-title"
+              hidden
+            >
+              <h2 class="experience-vote__title" id="experience-vote-title">
+                Was this worth your time?
+              </h2>
+              <div
+                class="experience-vote__buttons"
+                id="experience-vote-buttons"
+                role="group"
+                aria-labelledby="experience-vote-title"
+              >
+                <button
+                  class="experience-vote__btn experience-vote__btn--up"
+                  type="button"
+                  data-action="vote-up"
+                  aria-label="Thumbs up — this was worth my time"
+                >
+                  <span class="experience-vote__icon" aria-hidden="true">👍</span>
+                  <span class="experience-vote__label">Yes</span>
+                </button>
+                <button
+                  class="experience-vote__btn experience-vote__btn--down"
+                  type="button"
+                  data-action="vote-down"
+                  aria-label="Thumbs down — not worth my time"
+                >
+                  <span class="experience-vote__icon" aria-hidden="true">👎</span>
+                  <span class="experience-vote__label">Not really</span>
+                </button>
+              </div>
+              <p class="experience-vote__thanks" id="experience-vote-thanks" role="status" hidden>
+                Thanks — your feedback is in.
+              </p>
             </section>
             <button class="button button--quiet" type="button" data-action="close-dialog">
               <span class="button__arrow button__arrow--back" aria-hidden="true">←</span>
@@ -543,6 +585,48 @@
           </form>
           <p class="completion-thanks" id="completion-thanks" hidden></p>
           </div>
+        </div>
+      </dialog>
+
+      <!--
+        Hidden operator access. Five quick taps in the top-left corner opens the
+        thumbs-vote tally. Off-screen/transparent so guests never see it.
+      -->
+      <button
+        class="operator-hotspot"
+        id="operator-hotspot"
+        type="button"
+        data-action="operator-tap"
+        tabindex="-1"
+        aria-hidden="true"
+      ></button>
+
+      <dialog class="experience-dialog experience-dialog--tally" id="tally-dialog" aria-labelledby="tally-title">
+        <button
+          class="dialog-close dialog-close--floating"
+          type="button"
+          data-action="close-dialog"
+          aria-label="Close tally"
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+        <div class="tally-layout">
+          <p class="eyebrow">Operator view</p>
+          <h1 id="tally-title">Experience feedback tally</h1>
+          <p class="tally-subhead" id="tally-subhead">Thumbs votes captured on this device.</p>
+          <div class="tally-table" id="tally-table" role="table" aria-label="Thumbs votes by pathway"></div>
+          <div class="tally-actions">
+            <button class="button button--primary" type="button" data-action="tally-copy">
+              Copy summary
+            </button>
+            <button class="button button--quiet" type="button" data-action="tally-download">
+              Download CSV
+            </button>
+            <button class="button button--quiet tally-reset" type="button" data-action="tally-reset">
+              Reset counts
+            </button>
+          </div>
+          <p class="tally-status" id="tally-status" role="status"></p>
         </div>
       </dialog>
 

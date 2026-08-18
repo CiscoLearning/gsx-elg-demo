@@ -4,6 +4,10 @@
 context/
 learning-content/
 
+# Generated offline kiosk package and its cached server binary
+kiosk-usb/
+kiosk-backup/.cache/
+
 # Local visual-review captures
 gsx-*.png
 
