@@ -17,7 +17,10 @@ set "ROOT=%~dp0"
 set "SITE=%ROOT%site"
 set "CADDY=%ROOT%server\caddy.exe"
 set "URL=http://127.0.0.1:%PORT%"
-set "PROFILE=%TEMP%\gsx-kiosk-profile"
+rem Persistent profile INSIDE the package so the thumbs-vote tally (stored in
+rem the browser) survives restarts and crashes for the whole event. Do not put
+rem this in %TEMP%; Windows can purge that between runs.
+set "PROFILE=%ROOT%kiosk-profile"
 
 echo.
 echo   Leading Edge GSX - offline kiosk
@@ -67,8 +70,10 @@ echo   Address : %URL%
 echo.
 
 rem ------------------------------------------- clear any previous run
+rem Only stop a stray server. The browser profile is intentionally KEPT so the
+rem thumbs-vote tally persists across restarts. To clear votes, use the operator
+rem tally screen's "Reset counts" button, or delete the kiosk-profile folder.
 taskkill /F /IM caddy.exe >nul 2>&1
-if exist "%PROFILE%" rd /s /q "%PROFILE%" >nul 2>&1
 
 rem ------------------------------------------------ start the server
 echo   Starting local web server...

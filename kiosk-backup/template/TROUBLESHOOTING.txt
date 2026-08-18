@@ -51,6 +51,32 @@
 
 
 ---------------------------------------------------------------------------
+ THUMBS FEEDBACK TALLY (works fully offline)
+---------------------------------------------------------------------------
+
+ Each Recap & Finish screen asks "Was this worth your time?" with a thumbs
+ up / thumbs down. Every tap is counted and stored on this laptop - no
+ internet needed. The count now SURVIVES restarts, because this launcher
+ keeps the browser profile between runs.
+
+ To see the running totals at any point (e.g. end of day):
+
+   - Tap the very TOP-LEFT CORNER of the screen five times quickly, OR
+   - if you have a keyboard, open  http://127.0.0.1:4173/?tally=1
+
+ The operator screen shows thumbs up/down per pathway and overall, with:
+   - Copy summary   -> puts a text summary on the clipboard
+   - Download CSV   -> saves one row per vote (pathway + timestamp)
+   - Reset counts   -> clears the tally (asks to confirm)
+
+ Download the CSV before you tear down the booth. To move totals off the
+ laptop, download the CSV to the USB stick.
+
+ NOTE: the tally is per-laptop. If you run more than one kiosk, download
+ each one's CSV and add them together afterward.
+
+
+---------------------------------------------------------------------------
  TOUCH ON THE WEBEX BOARD
 ---------------------------------------------------------------------------
 

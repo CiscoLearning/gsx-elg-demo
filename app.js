@@ -13,6 +13,9 @@
       general: "https://ciscocx.qualtrics.com/jfe/form/SV_ebqub48tVxwyFLg",
       completion: "https://ciscocx.qualtrics.com/jfe/form/SV_5iGFbFto9ZIYKPk",
     }),
+    // Skills Studio (EdCast) channel for the Leading Edge program. Shown as a QR
+    // on every Recap & Finish screen so learners can continue after GSX.
+    skillsStudioChannelUrl: "https://cisco.edcast.com/channel/leading-edge/167913",
     allowedCourseOrigins: new Set([window.location.origin]),
     personas: Object.freeze([
       Object.freeze({
@@ -27,6 +30,8 @@
         revisitLabel: "Back to the Value Stick",
         recap: Object.freeze({
           lead: "You just worked the two levers of Harvard’s Value Stick. Here’s what to carry back to your accounts.",
+          reflectionQuestion:
+            "What’s one way you’ll widen the value gap — raising a customer’s willingness to pay, or lowering your cost to serve — in your next conversation?",
           takeaways: Object.freeze([
             Object.freeze({
               label: "Value lives in the gap.",
@@ -83,6 +88,8 @@
         }),
         recap: Object.freeze({
           lead: "You just made the call under pressure. Here’s the decision discipline to carry back to your team.",
+          reflectionQuestion:
+            "What’s one decision on your plate right now where you’ll name the real problem before reaching for your default instinct?",
           takeaways: Object.freeze([
             Object.freeze({
               label: "Name the real problem first.",
@@ -140,6 +147,8 @@
         }),
         recap: Object.freeze({
           lead: "Power changes how others see you, and how you show up. Here’s how to wield it so it works for you, not against you.",
+          reflectionQuestion:
+            "Which of the five traps are you most likely to fall into — and what’s one move to turn your power into influence instead?",
           takeaways: Object.freeze([
             Object.freeze({
               label: "Stop being the bottleneck.",
@@ -196,6 +205,8 @@
         revisitLabel: "Back to the simulation",
         recap: Object.freeze({
           lead: "You just ran a portfolio under pressure. Here’s the operating rhythm to take back to your team.",
+          reflectionQuestion:
+            "What’s one bet you’ll pause or sunset to protect your team’s capacity for the outcome that matters most?",
           takeaways: Object.freeze([
             Object.freeze({
               label: "Focus: audit before you add.",
@@ -283,13 +294,23 @@
   const qualtricsSurveyLink = document.querySelector("#qualtrics-survey-link");
   const surveyQr = document.querySelector("#survey-qr");
   const surveyQrLink = document.querySelector("#survey-qr-link");
+  const completionReflectionTitle = document.querySelector("#completion-reflection-title");
+  const defaultReflectionQuestion = completionReflectionTitle
+    ? completionReflectionTitle.textContent.trim()
+    : "";
+  const experienceVote = document.querySelector("#experience-vote");
+  const experienceVoteButtons = document.querySelector("#experience-vote-buttons");
+  const experienceVoteThanks = document.querySelector("#experience-vote-thanks");
+  const tallyTable = document.querySelector("#tally-table");
+  const tallyStatus = document.querySelector("#tally-status");
   const routeStatus = document.querySelector("#route-status");
   const screenStatus = document.querySelector("#screen-status");
   const videoDialog = document.querySelector("#video-dialog");
   const introVideo = document.querySelector("#intro-video");
   const introVideoStatus = document.querySelector("#intro-video-status");
   const feedbackDialog = document.querySelector("#feedback-dialog");
-  const dialogs = [videoDialog, feedbackDialog].filter(Boolean);
+  const tallyDialogEl = document.querySelector("#tally-dialog");
+  const dialogs = [videoDialog, feedbackDialog, tallyDialogEl].filter(Boolean);
   const experienceEl = document.querySelector("#experience");
   const attract = document.querySelector("#attract");
   const attractStage = document.querySelector("#attract-stage");
@@ -488,7 +509,7 @@
       surveyQr.hidden = true;
     }
     if (surveyQrLink) {
-      surveyQrLink.href = CONFIG.feedbackSurveys.completion;
+      surveyQrLink.href = CONFIG.skillsStudioChannelUrl;
     }
     feedbackTitle.hidden = false;
     if (completionThanks) {
@@ -508,6 +529,256 @@
       url.searchParams.set("personaLabel", selectedPersona.label);
     }
     return url.href;
+  }
+
+  // ---- Experience thumbs votes (offline tally) ------------------------------
+  // The thumbs up/down on each Recap & Finish screen replaces the overall
+  // survey. Votes are stored locally in the browser so the booth can total them
+  // at the end of the event with no network. Each vote is one timestamped record
+  // tagged with the pathway. The operator tally (five taps top-left, or the
+  // ?tally=1 URL) reads them back and exports a summary or CSV.
+  const VOTE_STORAGE_KEY = "le:experienceVotes:v1";
+  const VOTE_LOG_LIMIT = 100_000;
+  let experienceVoteSubmitted = false;
+  let operatorTapCount = 0;
+  let operatorTapTimer = 0;
+
+  function readVoteLog() {
+    try {
+      const raw = window.localStorage.getItem(VOTE_STORAGE_KEY);
+      if (!raw) {
+        return [];
+      }
+      const data = JSON.parse(raw);
+      return Array.isArray(data) ? data : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function writeVoteLog(log) {
+    try {
+      window.localStorage.setItem(VOTE_STORAGE_KEY, JSON.stringify(log));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function recordVote(personaId, vote) {
+    if (vote !== "up" && vote !== "down") {
+      return false;
+    }
+    const log = readVoteLog();
+    log.push({
+      p: typeof personaId === "string" && personaId ? personaId : "unknown",
+      v: vote,
+      t: new Date().toISOString(),
+    });
+    // Guard against unbounded growth over a multi-day event.
+    if (log.length > VOTE_LOG_LIMIT) {
+      log.splice(0, log.length - VOTE_LOG_LIMIT);
+    }
+    return writeVoteLog(log);
+  }
+
+  function resetExperienceVote() {
+    experienceVoteSubmitted = false;
+    if (experienceVoteButtons) {
+      experienceVoteButtons.querySelectorAll("button").forEach((btn) => {
+        btn.disabled = false;
+        btn.classList.remove("is-selected");
+      });
+    }
+    if (experienceVoteThanks) {
+      experienceVoteThanks.hidden = true;
+    }
+  }
+
+  function handleExperienceVote(vote) {
+    if (!completionFeedbackActive || experienceVoteSubmitted) {
+      return;
+    }
+    const personaId = selectedPersona ? selectedPersona.id : "unknown";
+    recordVote(personaId, vote);
+    experienceVoteSubmitted = true;
+    if (experienceVoteButtons) {
+      experienceVoteButtons.querySelectorAll("button").forEach((btn) => {
+        btn.disabled = true;
+        btn.classList.toggle("is-selected", btn.dataset.action === `vote-${vote}`);
+      });
+    }
+    if (experienceVoteThanks) {
+      experienceVoteThanks.hidden = false;
+    }
+    announce("Thanks, your feedback was recorded.");
+  }
+
+  function personaDisplayName(id) {
+    const persona = personaById.get(id);
+    if (persona) {
+      return persona.label;
+    }
+    return id === "unknown" ? "Unknown pathway" : id;
+  }
+
+  function aggregateVotes(log) {
+    const byPersona = new Map();
+    let up = 0;
+    let down = 0;
+    log.forEach((entry) => {
+      if (!entry) {
+        return;
+      }
+      const key = typeof entry.p === "string" && entry.p ? entry.p : "unknown";
+      const rec = byPersona.get(key) || { up: 0, down: 0 };
+      if (entry.v === "up") {
+        rec.up += 1;
+        up += 1;
+      } else if (entry.v === "down") {
+        rec.down += 1;
+        down += 1;
+      }
+      byPersona.set(key, rec);
+    });
+    return { byPersona, up, down, total: up + down };
+  }
+
+  function setTallyStatus(message) {
+    if (tallyStatus) {
+      tallyStatus.textContent = message || "";
+    }
+  }
+
+  function renderTally() {
+    if (!tallyTable) {
+      return;
+    }
+    const agg = aggregateVotes(readVoteLog());
+    tallyTable.replaceChildren();
+
+    const makeRow = (cells, variant) => {
+      const row = createElement(
+        "div",
+        `tally-row${variant ? ` tally-row--${variant}` : ""}`,
+      );
+      row.setAttribute("role", "row");
+      cells.forEach((value, index) => {
+        const cell = createElement(
+          "span",
+          `tally-cell${index === 0 ? " tally-cell--label" : ""}`,
+          String(value),
+        );
+        cell.setAttribute("role", variant === "head" ? "columnheader" : "cell");
+        row.append(cell);
+      });
+      return row;
+    };
+
+    tallyTable.append(makeRow(["Pathway", "👍", "👎", "Total"], "head"));
+
+    const seen = new Set();
+    CONFIG.personas.forEach((persona) => {
+      seen.add(persona.id);
+      const rec = agg.byPersona.get(persona.id) || { up: 0, down: 0 };
+      tallyTable.append(makeRow([persona.label, rec.up, rec.down, rec.up + rec.down]));
+    });
+    // Any votes tagged before a persona was known land in an extra bucket.
+    Array.from(agg.byPersona.keys())
+      .filter((key) => !seen.has(key))
+      .forEach((key) => {
+        const rec = agg.byPersona.get(key);
+        tallyTable.append(
+          makeRow([personaDisplayName(key), rec.up, rec.down, rec.up + rec.down]),
+        );
+      });
+
+    tallyTable.append(makeRow(["All pathways", agg.up, agg.down, agg.total], "total"));
+  }
+
+  function csvCell(value) {
+    const text = String(value == null ? "" : value);
+    return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+  }
+
+  function buildVoteCsv() {
+    const rows = ["persona_id,pathway,vote,timestamp"];
+    readVoteLog().forEach((entry) => {
+      const id = entry && typeof entry.p === "string" ? entry.p : "unknown";
+      rows.push(
+        [csvCell(id), csvCell(personaDisplayName(id)), csvCell(entry.v), csvCell(entry.t)].join(
+          ",",
+        ),
+      );
+    });
+    return rows.join("\r\n");
+  }
+
+  function buildVoteSummary() {
+    const agg = aggregateVotes(readVoteLog());
+    const lines = ["Leading Edge GSX — thumbs feedback", ""];
+    CONFIG.personas.forEach((persona) => {
+      const rec = agg.byPersona.get(persona.id) || { up: 0, down: 0 };
+      lines.push(`${persona.label}: up ${rec.up} / down ${rec.down}`);
+    });
+    lines.push("", `All pathways: up ${agg.up} / down ${agg.down} (total ${agg.total})`);
+    lines.push(`Exported ${new Date().toLocaleString()}`);
+    return lines.join("\n");
+  }
+
+  function downloadVoteCsv() {
+    const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-");
+    const blob = new Blob([buildVoteCsv()], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = `gsx-thumbs-votes-${stamp}.csv`;
+    document.body.append(anchor);
+    anchor.click();
+    anchor.remove();
+    URL.revokeObjectURL(url);
+    setTallyStatus("CSV downloaded.");
+  }
+
+  async function copyVoteSummary() {
+    const text = buildVoteSummary();
+    try {
+      await navigator.clipboard.writeText(text);
+      setTallyStatus("Summary copied to the clipboard.");
+    } catch {
+      setTallyStatus(text);
+    }
+  }
+
+  function resetVotes() {
+    const confirmed = window.confirm(
+      "Clear all thumbs vote counts on this device? This cannot be undone.",
+    );
+    if (!confirmed) {
+      return;
+    }
+    writeVoteLog([]);
+    renderTally();
+    setTallyStatus("Counts reset.");
+  }
+
+  function openTally() {
+    renderTally();
+    setTallyStatus("");
+    openDialog(tallyDialogEl, "Operator feedback tally displayed.");
+  }
+
+  function handleOperatorTap() {
+    operatorTapCount += 1;
+    window.clearTimeout(operatorTapTimer);
+    operatorTapTimer = window.setTimeout(() => {
+      operatorTapCount = 0;
+    }, 2000);
+    if (operatorTapCount >= 5) {
+      operatorTapCount = 0;
+      window.clearTimeout(operatorTapTimer);
+      openTally();
+    }
   }
 
   function readRecapResult(persona) {
@@ -554,6 +825,13 @@
     }
 
     completionRecapLead.textContent = recap.lead || "";
+
+    // Point the reflection prompt at what this pathway actually taught, falling
+    // back to the generic question if a persona has none configured.
+    if (completionReflectionTitle) {
+      completionReflectionTitle.textContent =
+        recap.reflectionQuestion || defaultReflectionQuestion;
+    }
 
     // Personalized takeaway first (accentuated), based on the learner's result.
     const result = readRecapResult(persona);
@@ -619,6 +897,12 @@
     if (surveyQr) {
       surveyQr.hidden = !isCompletion;
     }
+    if (experienceVote) {
+      experienceVote.hidden = !isCompletion;
+    }
+    if (isCompletion) {
+      resetExperienceVote();
+    }
     feedbackFormContent.hidden = true;
     feedbackForm.setAttribute(
       "aria-label",
@@ -640,8 +924,9 @@
     feedbackFields.disabled = true;
     const surveyUrl = getFeedbackSurveyUrl(isCompletion);
     if (isCompletion) {
+      // The recap QR now points to the Skills Studio channel, not the survey.
       if (surveyQrLink) {
-        surveyQrLink.href = surveyUrl;
+        surveyQrLink.href = CONFIG.skillsStudioChannelUrl;
       }
       qualtricsSurveyFrame.src = "about:blank";
     } else {
@@ -1004,6 +1289,24 @@
         break;
       case "return-home":
         returnHome();
+        break;
+      case "vote-up":
+        handleExperienceVote("up");
+        break;
+      case "vote-down":
+        handleExperienceVote("down");
+        break;
+      case "operator-tap":
+        handleOperatorTap();
+        break;
+      case "tally-copy":
+        void copyVoteSummary();
+        break;
+      case "tally-download":
+        downloadVoteCsv();
+        break;
+      case "tally-reset":
+        resetVotes();
         break;
       default:
         break;
@@ -1543,7 +1846,20 @@
     return true;
   }
 
+  // ?tally=1 opens the operator vote readout directly (useful when a keyboard is
+  // available); the URL is scrubbed so a guest never sees it.
+  function consumeTallyView() {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("tally") !== "1") {
+      return false;
+    }
+    url.searchParams.delete("tally");
+    window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+    return true;
+  }
+
   const requestedPersonas = consumePersonasView();
+  const requestedTally = consumeTallyView();
   const startedInCompletion = showCompletionFromQuery();
   configureIntroVideo();
   configureAttract();
@@ -1563,4 +1879,7 @@
     }
   }
   resetIdleTimer();
+  if (requestedTally) {
+    openTally();
+  }
 })();
