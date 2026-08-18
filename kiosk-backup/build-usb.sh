@@ -127,6 +127,16 @@ for f in "${SCRIPT_DIR}"/template/*; do
   info "${name}"
 done
 
+# Ship the printable runbook alongside the launchers so booth staff have the
+# instructions in the same folder. Regenerate it with make-quickstart-docx.py.
+quickstart="${SCRIPT_DIR}/GSX Kiosk Quickstart.docx"
+if [[ -f "${quickstart}" ]]; then
+  cp "${quickstart}" "${OUT_DIR}/"
+  info "GSX Kiosk Quickstart.docx"
+else
+  info "(no Quickstart .docx found - skipping)"
+fi
+
 # ------------------------------------------------------------------ summary
 step "Done"
 
