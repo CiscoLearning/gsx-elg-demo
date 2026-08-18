@@ -2023,6 +2023,102 @@ h2 {
   font-weight: 700;
 }
 
+/* No-scroll safety net for the Recap & Finish screen.
+
+   At a full 1080p board the completion view fits with margin, but a Webex
+   Board's usable web viewport can be shorter than 1080. These height-based
+   rules only engage on shorter screens and progressively reclaim vertical
+   space (QR block, reflection margins, thumbs-button height) so the QR,
+   reflection question, thumbs vote, and back button all stay on screen
+   without anyone needing to scroll. The 1080p layout is left untouched. */
+@media (max-height: 1000px) {
+  .experience-dialog--feedback.is-completion {
+    padding: clamp(20px, 2.2vw, 36px);
+  }
+
+  .experience-dialog--feedback.is-completion .feedback-side {
+    gap: var(--space-3);
+  }
+
+  .experience-dialog--feedback.is-completion .survey-qr {
+    margin-bottom: var(--space-3);
+    padding: clamp(12px, 1.2vw, 18px);
+  }
+
+  .experience-dialog--feedback.is-completion .survey-qr h2 {
+    margin-bottom: var(--space-2);
+  }
+
+  .experience-dialog--feedback.is-completion .survey-qr__code {
+    width: clamp(92px, 8vw, 112px);
+    height: clamp(92px, 8vw, 112px);
+  }
+
+  .experience-dialog--feedback.is-completion .completion-reflection {
+    margin-bottom: var(--space-3);
+  }
+
+  .experience-dialog--feedback.is-completion .completion-reflection__cta {
+    margin-bottom: var(--space-2);
+  }
+
+  .experience-dialog--feedback.is-completion .completion-reflection h2 {
+    font-size: clamp(1.3rem, 1.6vw, 1.75rem);
+    line-height: 1.2;
+  }
+
+  .experience-dialog--feedback.is-completion .experience-vote {
+    margin: var(--space-3) 0;
+    padding: clamp(12px, 1.2vw, 18px);
+  }
+
+  .experience-dialog--feedback.is-completion .experience-vote__title {
+    margin-bottom: var(--space-3);
+  }
+
+  .experience-dialog--feedback.is-completion .experience-vote__btn {
+    min-height: 76px;
+    padding: var(--space-3);
+  }
+
+  .experience-dialog--feedback.is-completion .experience-vote__icon {
+    font-size: clamp(1.6rem, 2vw, 2.1rem);
+  }
+}
+
+@media (max-height: 820px) {
+  .experience-dialog--feedback.is-completion {
+    padding: clamp(14px, 1.6vw, 24px);
+  }
+
+  .experience-dialog--feedback.is-completion .survey-qr__code {
+    width: 88px;
+    height: 88px;
+  }
+
+  .experience-dialog--feedback.is-completion .survey-qr,
+  .experience-dialog--feedback.is-completion .completion-reflection,
+  .experience-dialog--feedback.is-completion .experience-vote {
+    margin-bottom: var(--space-2);
+  }
+
+  .experience-dialog--feedback.is-completion .completion-reflection h2 {
+    font-size: clamp(1.15rem, 1.5vw, 1.5rem);
+  }
+
+  .experience-dialog--feedback.is-completion .experience-vote {
+    margin-top: var(--space-2);
+  }
+
+  .experience-dialog--feedback.is-completion .experience-vote__btn {
+    min-height: 64px;
+  }
+
+  .experience-dialog--feedback.is-completion .experience-vote__icon {
+    font-size: 1.6rem;
+  }
+}
+
 /* Invisible operator access: five quick taps top-left opens the tally. */
 .operator-hotspot {
   position: fixed;
