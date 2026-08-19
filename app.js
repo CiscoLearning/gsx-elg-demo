@@ -22,7 +22,7 @@
         id: "individual-contributor",
         label: "Individual Contributor",
         theme: "The Value Stick",
-        prompt: "Create & capture value",
+        prompt: "Widen the gap between what customers pay and what it costs to deliver.",
         description:
           "Strengthen the habits, conversations, and decisions that help you lead through your everyday work.",
         image: "visual-assets/personas/individual-contributor.svg",
@@ -75,7 +75,7 @@
         id: "people-leader",
         label: "People Leader",
         theme: "The Pressure Test",
-        prompt: "See your instincts, sharpen your call",
+        prompt: "Make a tough call under pressure and see your default instinct.",
         description:
           "Few calls come with a clear problem or a clean answer. Build the discipline to cut through competing priorities and incomplete information, and decide with speed and confidence.",
         image: "visual-assets/personas/people-leader.svg",
@@ -134,7 +134,7 @@
         id: "aspiring-director",
         label: "Aspiring Director",
         theme: "The Five Traps of Power",
-        prompt: "Turn power into influence",
+        prompt: "Spot the traps that quietly derail rising leaders.",
         description:
           "Power changes how others see you, and how you lead. Spot the five traps that quietly derail rising leaders and turn power into influence across the system.",
         image: "visual-assets/personas/aspiring-director.svg",
@@ -197,7 +197,7 @@
         id: "director",
         label: "Director",
         theme: "The Pacesetter Framework",
-        prompt: "Turn strategy into execution",
+        prompt: "Run a portfolio under pressure and turn strategy into execution.",
         description:
           "Consider how direction, culture, and enterprise-wide choices come together to create lasting impact.",
         image: "visual-assets/personas/director.svg",
