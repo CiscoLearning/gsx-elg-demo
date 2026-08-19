@@ -22,7 +22,7 @@
         id: "individual-contributor",
         label: "Individual Contributor",
         theme: "The Value Stick",
-        prompt: "Widen the gap between what customers pay and what it costs to deliver.",
+        prompt: "Raise what customers will pay and lower what it costs to deliver.",
         description:
           "Strengthen the habits, conversations, and decisions that help you lead through your everyday work.",
         image: "visual-assets/personas/individual-contributor.svg",
