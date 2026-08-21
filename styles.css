@@ -162,6 +162,53 @@ button {
   display: inline-flex;
 }
 
+/* Fills the whole panel and drops the browser's address bar. Deliberately
+   quiet: it is an operator control, so it should read as chrome rather than
+   compete with the persona cards for a guest's attention. Hidden by script
+   when the browser is already chromeless (Chrome --kiosk, RoomOS kiosk mode)
+   or when the Fullscreen API is unavailable. */
+.brand-bar__fullscreen {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 clamp(12px, 1vw, 18px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition:
+    color 180ms var(--ease-cisco),
+    background 180ms var(--ease-cisco),
+    border-color 180ms var(--ease-cisco);
+  touch-action: manipulation;
+}
+
+.brand-bar__fullscreen:hover {
+  border-color: rgba(255, 255, 255, 0.36);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+}
+
+.brand-bar__fullscreen-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+
+.brand-bar__fullscreen-icon--exit,
+.brand-bar__fullscreen[aria-pressed="true"] .brand-bar__fullscreen-icon--enter {
+  display: none;
+}
+
+.brand-bar__fullscreen[aria-pressed="true"] .brand-bar__fullscreen-icon--exit {
+  display: block;
+}
+
 .experience,
 .screen {
   width: 100%;
@@ -243,6 +290,7 @@ h2 {
 .persona-card:focus-visible,
 .back-button:focus-visible,
 .brand-bar__back:focus-visible,
+.brand-bar__fullscreen:focus-visible,
 .journey-shortcut:focus-visible,
 .dialog-close:focus-visible,
 .intro-video:focus-visible {
@@ -555,7 +603,7 @@ h2 {
   touch-action: manipulation;
 }
 
-.journey-shortcut:hover {
+.journey-shortcut:not(.journey-shortcut--static):hover {
   border-color: var(--cisco-sky-blue);
   background:
     linear-gradient(145deg, rgba(30, 68, 113, 0.98), rgba(13, 39, 77, 0.96)),
@@ -567,8 +615,14 @@ h2 {
   transform: translateY(-2px);
 }
 
-.journey-shortcut:active {
+.journey-shortcut:not(.journey-shortcut--static):active {
   transform: translateY(0) scale(0.98);
+}
+
+/* Display-only variant: same tile chrome as the tappable shortcuts, but it is
+   read, not pressed, so it must not advertise itself as a target. */
+.journey-shortcut--static {
+  cursor: default;
 }
 
 .journey-shortcut__visual {
@@ -636,30 +690,6 @@ h2 {
   border-bottom: 8px solid transparent;
   border-left: 13px solid var(--cisco-midnight-blue);
   content: "";
-}
-
-.journey-shortcut__icon--feedback {
-  border-radius: 14px;
-}
-
-.journey-shortcut__icon--feedback::before {
-  width: 20px;
-  height: 14px;
-  border: 2px solid var(--cisco-midnight-blue);
-  border-radius: 5px;
-  content: "";
-}
-
-.journey-shortcut__icon--feedback::after {
-  position: absolute;
-  bottom: 10px;
-  left: 12px;
-  width: 7px;
-  height: 7px;
-  border-bottom: 2px solid var(--cisco-midnight-blue);
-  border-left: 2px solid var(--cisco-midnight-blue);
-  content: "";
-  transform: skewY(-35deg);
 }
 
 .journey-shortcut__arrow {
@@ -925,7 +955,7 @@ h2 {
   position: relative;
   z-index: 2;
   display: flex;
-  min-height: 112px;
+  min-height: 132px;
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
@@ -935,10 +965,29 @@ h2 {
   letter-spacing: 0.04em;
 }
 
-.journey-shortcut--feedback {
+/* Skills Studio QR tile: copy on the left, code on the right, no icon well.
+   Same tile chrome as the video shortcut so the footer reads as one family. */
+.journey-shortcut--learn-more {
   position: absolute;
   right: 0;
   bottom: 0;
+  width: clamp(300px, 23vw, 420px);
+  min-height: 132px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-4);
+}
+
+.journey-shortcut--learn-more .journey-shortcut__copy strong {
+  font-size: clamp(1.05rem, 1.15vw, 1.32rem);
+}
+
+.journey-shortcut__qr {
+  width: clamp(92px, 7vw, 108px);
+  height: clamp(92px, 7vw, 108px);
+  border-radius: 10px;
+  /* The SVG carries its own white quiet zone; this only backs the rounded
+     corners so no dark tile shows through at the edges. */
+  background: var(--white);
 }
 
 /* Performance: when the journey screen is fully covered by the attract screen
@@ -2521,16 +2570,6 @@ h2 {
     border-left-width: 10px;
   }
 
-  .journey-shortcut__icon--feedback::before {
-    width: 17px;
-    height: 12px;
-  }
-
-  .journey-shortcut__icon--feedback::after {
-    bottom: 8px;
-    left: 9px;
-  }
-
   .journey-shortcut__copy > span {
     display: none;
   }
@@ -2574,12 +2613,20 @@ h2 {
     padding: 14px 16px;
   }
 
-  .journey-shortcut--feedback {
-    min-height: 92px;
+  .journey-shortcut--learn-more {
+    width: clamp(260px, 26vw, 330px);
+    min-height: 108px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-3);
+  }
+
+  .journey-shortcut__qr {
+    width: 84px;
+    height: 84px;
   }
 
   .journey-footer {
-    min-height: 92px;
+    min-height: 108px;
   }
 
   .attract {
@@ -2669,7 +2716,7 @@ h2 {
     justify-content: flex-start;
   }
 
-  .journey-shortcut--feedback {
+  .journey-shortcut--learn-more {
     right: auto;
     left: 0;
   }
@@ -2737,6 +2784,17 @@ h2 {
     min-height: 72px;
     padding: 0 clamp(28px, 1.8vw, 40px);
     font-size: clamp(1.15rem, 0.95vw, 1.5rem);
+  }
+
+  .brand-bar__fullscreen {
+    min-height: 64px;
+    padding: 0 clamp(20px, 1.4vw, 30px);
+    font-size: clamp(1rem, 0.8vw, 1.2rem);
+  }
+
+  .brand-bar__fullscreen-icon {
+    width: 24px;
+    height: 24px;
   }
 
   .persona-overlay {

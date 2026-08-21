@@ -324,6 +324,8 @@
   const personaOverlayStage = document.querySelector("#persona-overlay-stage");
   const personaOverlayFrame = document.querySelector("#persona-overlay-frame");
   const personaOverlayPanel = document.querySelector("#persona-overlay-panel");
+  const fullscreenToggle = document.querySelector("#fullscreen-toggle");
+  const fullscreenToggleLabel = document.querySelector("#fullscreen-toggle-label");
 
   let activeScreen = "journey";
   let selectedPersona = null;
@@ -356,6 +358,80 @@
       element.textContent = text;
     }
     return element;
+  }
+
+  // ---- Full screen (booth display) -----------------------------------------
+  // On a Webex Board the definitive fix is RoomOS kiosk mode, which serves the
+  // URL with no browser chrome at all. This control covers every other way the
+  // page gets shown (a laptop driving the panel, an ad-hoc browser session) by
+  // letting an operator drop the address bar on the spot. Entering full screen
+  // needs a real user gesture, so it cannot be done automatically on load.
+
+  function getFullscreenElement() {
+    return document.fullscreenElement || document.webkitFullscreenElement || null;
+  }
+
+  function fullscreenAvailable() {
+    const root = document.documentElement;
+    const enabled = document.fullscreenEnabled ?? document.webkitFullscreenEnabled ?? false;
+    return Boolean(enabled && (root.requestFullscreen || root.webkitRequestFullscreen));
+  }
+
+  function syncFullscreenToggle() {
+    if (!fullscreenToggle) {
+      return;
+    }
+
+    const active = Boolean(getFullscreenElement());
+    fullscreenToggle.setAttribute("aria-pressed", String(active));
+    fullscreenToggle.setAttribute("aria-label", active ? "Exit full screen" : "Enter full screen");
+    fullscreenToggle.title = active ? "Exit full screen" : "Full screen";
+    if (fullscreenToggleLabel) {
+      fullscreenToggleLabel.textContent = active ? "Exit full screen" : "Full screen";
+    }
+  }
+
+  async function toggleFullscreen() {
+    const root = document.documentElement;
+
+    try {
+      if (getFullscreenElement()) {
+        const exit = document.exitFullscreen || document.webkitExitFullscreen;
+        if (exit) {
+          await exit.call(document);
+        }
+      } else {
+        const request = root.requestFullscreen || root.webkitRequestFullscreen;
+        if (request) {
+          await request.call(root, { navigationUI: "hide" });
+        }
+      }
+    } catch {
+      announce("This display did not allow full screen. Use the browser's own full-screen key.");
+    }
+
+    syncFullscreenToggle();
+  }
+
+  function configureFullscreenToggle() {
+    if (!fullscreenToggle) {
+      return;
+    }
+
+    // Chrome's --kiosk flag and RoomOS kiosk mode already fill the panel, so
+    // showing a redundant control there would only invite a guest to break it.
+    const alreadyChromeless =
+      window.matchMedia("(display-mode: fullscreen)").matches ||
+      window.matchMedia("(display-mode: standalone)").matches;
+
+    if (!fullscreenAvailable() || alreadyChromeless) {
+      return;
+    }
+
+    fullscreenToggle.hidden = false;
+    document.addEventListener("fullscreenchange", syncFullscreenToggle);
+    document.addEventListener("webkitfullscreenchange", syncFullscreenToggle);
+    syncFullscreenToggle();
   }
 
   function renderPersonaCards() {
@@ -1251,6 +1327,9 @@
       case "toggle-attract-mute":
         toggleAttractMute();
         break;
+      case "toggle-fullscreen":
+        void toggleFullscreen();
+        break;
       case "play-video":
         openDialog(videoDialog, "GSX introduction video displayed.");
         break;
@@ -1863,6 +1942,7 @@
   const startedInCompletion = showCompletionFromQuery();
   configureIntroVideo();
   configureAttract();
+  configureFullscreenToggle();
   honorReducedMotion();
   if (!startedInCompletion && !requestedPersonas) {
     enterAttract({ animate: false });
