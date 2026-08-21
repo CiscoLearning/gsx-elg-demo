@@ -296,13 +296,21 @@ button {
   color: var(--midnight-blue);
 }
 
+/* Two content columns over a full-width action footer, so the forward button
+   lands in the same bottom-right spot as it does on every later step. */
 .course-intro {
   display: grid;
   height: 100%;
   min-height: 0;
   grid-template-columns: minmax(360px, 0.8fr) minmax(620px, 1.2fr);
-  gap: clamp(40px, 5vw, 88px);
+  grid-template-rows: minmax(0, 1fr) auto;
+  column-gap: clamp(40px, 5vw, 88px);
   align-items: center;
+  overflow: hidden;
+}
+
+.course-intro > .course-step__footer {
+  grid-column: 1 / -1;
 }
 
 .course-copy {
@@ -795,6 +803,13 @@ button {
   margin-top: 0;
 }
 
+/* First step of a pathway: nothing to go back to, so the single forward button
+   still has to sit hard right rather than fall to the left under
+   `justify-content: space-between`. */
+.course-step__footer--end {
+  justify-content: flex-end;
+}
+
 /* --- Connection / transition page --- */
 .course-step--connection {
   display: grid;
@@ -994,6 +1009,9 @@ button {
   .course-intro {
     height: auto;
     grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    row-gap: clamp(40px, 5vw, 88px);
+    overflow: visible;
   }
 
   .course-stage {
@@ -1093,8 +1111,7 @@ button {
     line-height: 1.4;
   }
 
-  .course-meta,
-  .course-copy .course-actions {
+  .course-meta {
     margin-top: var(--space-4);
   }
 

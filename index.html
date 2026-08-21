@@ -7,8 +7,8 @@
     <meta name="color-scheme" content="dark" />
     <title>Cisco Leading Edge | GSX</title>
     <link rel="icon" href="visual-assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=20260807-9" />
-    <script src="app.js?v=20260807-8" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20260821-1" />
+    <script src="app.js?v=20260821-1" defer></script>
   </head>
   <body>
     <div class="kiosk-shell">
@@ -19,6 +19,42 @@
           alt="Leading Edge"
         />
         <div class="brand-bar__end">
+          <button
+            class="brand-bar__fullscreen"
+            id="fullscreen-toggle"
+            type="button"
+            data-action="toggle-fullscreen"
+            aria-pressed="false"
+            aria-label="Enter full screen"
+            title="Full screen"
+            hidden
+          >
+            <svg
+              class="brand-bar__fullscreen-icon brand-bar__fullscreen-icon--enter"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 0h2v6h-6v-2h4v-4z"
+                fill="currentColor"
+              />
+            </svg>
+            <svg
+              class="brand-bar__fullscreen-icon brand-bar__fullscreen-icon--exit"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M8 4h2v6H4V8h4V4zm6 0h2v4h4v2h-6V4zM4 14h6v6H8v-4H4v-2zm10 0h6v2h-4v4h-2v-6z"
+                fill="currentColor"
+              />
+            </svg>
+            <span class="brand-bar__fullscreen-label" id="fullscreen-toggle-label">
+              Full screen
+            </span>
+          </button>
           <button class="brand-bar__back" type="button" data-action="close-persona">
             <span aria-hidden="true">←</span>
             All personas
@@ -100,22 +136,20 @@
           </div>
 
           <div class="journey-footer">
-            <button
-              class="journey-shortcut journey-shortcut--feedback"
-              type="button"
-              data-action="leave-feedback"
-            >
-              <span
-                class="journey-shortcut__visual journey-shortcut__visual--feedback"
-                aria-hidden="true"
-              >
-                <span class="journey-shortcut__icon journey-shortcut__icon--feedback"></span>
-              </span>
+            <div class="journey-shortcut journey-shortcut--static journey-shortcut--learn-more">
               <span class="journey-shortcut__copy">
-                <strong>Like to leave detailed feedback?</strong>
+                <small>Scan with your phone</small>
+                <strong>Learn more about Leading Edge</strong>
               </span>
-              <span class="journey-shortcut__arrow" aria-hidden="true">→</span>
-            </button>
+              <img
+                class="journey-shortcut__qr"
+                src="visual-assets/skills-studio-channel-qr.svg"
+                alt="QR code to the Leading Edge channel in Skills Studio"
+                width="784"
+                height="784"
+                decoding="async"
+              />
+            </div>
           </div>
         </section>
 
