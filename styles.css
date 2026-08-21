@@ -1436,17 +1436,12 @@ h2 {
   font-size: clamp(1.35rem, 1.9vw, 2.15rem);
 }
 
-.attract__lockup-word--the {
-  margin-bottom: 2px;
-  color: rgba(255, 255, 255, 0.68);
-  font-size: clamp(0.82rem, 0.95vw, 1.05rem);
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
 .attract__lockup-word--leading {
-  color: var(--cisco-sky-blue);
+  background: linear-gradient(90deg, #02c8ff 0%, #0a60ff 100%);
+  background-clip: text;
+  color: transparent;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .attract__lockup-word--edge {
