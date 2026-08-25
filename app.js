@@ -13,9 +13,9 @@
       general: "https://ciscocx.qualtrics.com/jfe/form/SV_ebqub48tVxwyFLg",
       completion: "https://ciscocx.qualtrics.com/jfe/form/SV_5iGFbFto9ZIYKPk",
     }),
-    // Skills Studio (EdCast) channel for the Leading Edge program. Shown as a QR
+    // Skills Studio (CSOD) channel for the Leading Edge program. Shown as a QR
     // on every Recap & Finish screen so learners can continue after GSX.
-    skillsStudioChannelUrl: "https://cisco.edcast.com/channel/leading-edge/167913",
+    skillsStudioChannelUrl: "https://cisco.csod.com/lx/web/channel/leading-edge/50",
     allowedCourseOrigins: new Set([window.location.origin]),
     personas: Object.freeze([
       Object.freeze({
